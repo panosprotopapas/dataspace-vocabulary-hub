@@ -1,0 +1,22 @@
+<div class="more-row">
+    <button type="button" (click)="toggle()">
+        <i class="pi pi-fw" [class.pi-caret-right]="!expanded" [class.pi-caret-down]="expanded"></i>
+        {{ codelist?.Codelist?.Name }}
+    </button>
+
+    @if (expanded && codelist) {
+        <button type="button" [routerLink]="['/codelist', id]">
+            <span i18n>View full </span>
+            <i class="pi pi-external-link"></i>
+        </button>
+    }
+</div>
+
+@if (expanded && codelist) {
+    <div>
+        <app-codelist-entries
+            [list]="codelist.Codelist.List"
+            listStyle="small"
+        ></app-codelist-entries>
+    </div>
+}

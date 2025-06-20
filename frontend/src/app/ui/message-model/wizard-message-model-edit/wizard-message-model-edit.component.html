@@ -1,0 +1,7 @@
+<app-wizard-bar [activeStep]="1" [messageId]="messageId"> </app-wizard-bar>
+
+<main>
+    @if (messageModelVersionId) {
+        <app-edit-message-model-version [resourceId]="messageModelVersionId" />
+    }
+</main>

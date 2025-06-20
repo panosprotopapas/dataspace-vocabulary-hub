@@ -1,0 +1,51 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col();
+
+  .header-row {
+    @include flex-row($center-y: true);
+    justify-content: space-between;
+
+    .search {
+      max-width: 150px;
+    }
+  }
+
+  .entry-removed {
+    .maybe-faded {
+      opacity: 0.5;
+    }
+    .maybe-strike-through {
+      text-decoration: line-through;
+    }
+  }
+}
+
+.description-wrap {
+  @include flex-col(5px);
+
+  > :not(.description) {
+    color: var(--grey-800);
+  }
+
+  .secondary {
+    color: var(--text-secondary);
+  }
+}
+
+.code-cell {
+  min-width: 25%;
+}
+
+.pill {
+  display: inline-block;
+  background: var(--sth-accent);
+  color: white;
+  border-radius: 40px;
+  padding: 2px 6px;
+}
+
+table.test {
+  table-layout: fixed;
+}

@@ -1,0 +1,29 @@
+@use "../../abstracts" as *;
+
+/* Spinner */
+.spinner {
+  height: 30px;
+  width: 30px;
+  animation: rotation 1s infinite linear;
+  border: 6px solid var(--primary-color-100);
+  border-top-color: var(--primary-color-400);
+  border-radius: 100%;
+  box-sizing: border-box;
+}
+
+.spinner.absolute {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: -21px;
+  margin-top: -21px;
+}
+
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(359deg);
+  }
+}

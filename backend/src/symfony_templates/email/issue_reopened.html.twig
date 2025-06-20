@@ -1,0 +1,7 @@
+{% extends 'email/layout.html.twig' %}
+
+{% block content %}
+    <p><strong>Issue was reopened:</strong> {{ issueTitle }}</p>
+    
+    {% include "email/_btn.html.twig" with { href: issueUrl, label: 'View issue' } %}
+{% endblock %}

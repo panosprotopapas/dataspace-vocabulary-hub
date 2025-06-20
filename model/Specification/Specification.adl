@@ -1,0 +1,115 @@
+CONTEXT "SemanticTreehouse"
+
+--[MODEL]------------------------------------------------------------------------------------------
+  CONCEPT Specification "A specification often refers to a set of documented requirements to be satisfied by a material, design, product, or service. A specification is often a type of technical standard"
+    IDENT "Specification identity" : Specification (specId, specProject)
+
+  VIEW "SpecificationDefault" : Specification DEFAULT {
+    label : specName
+  } ENDVIEW
+
+  VIEW SpecificationLink : Specification {
+    id            : I,
+    label         : specName,
+    messageModel  : I[MessageModel],
+    ontology      : I[Ontology],
+    technicalSpec : I[TechnicalStandard],
+    externalSpec  : I[ExternalSpecification],
+    taxonomySpec  : I[Taxonomy],
+    jsonSchemaSpec : I[JsonSchemaSpecification]
+  } HTML TEMPLATE "View-SpecificationLink.html" ENDVIEW
+
+  RELATION specProject[Specification*Project] [UNI,TOT]
+    ROLE Beheerder MAINTAINS "Every specification MUST be part of a project"
+    RULE "Every specification MUST be part of a project": I[Specification] |- specProject;specProject~
+
+  RELATION specId[Specification*Identifier] [UNI,TOT]
+    REPRESENT Identifier TYPE ALPHANUMERIC
+    RULE "Every specification MUST have a specification identifier": I[Specification] |- specId;specId~
+
+  RELATION specName[Specification*Name] [UNI,TOT]
+    REPRESENT Name TYPE ALPHANUMERIC
+    
+    ROLE ExecEngine MAINTAINS "Autofill specName based on specification identifier"
+    RULE "Autofill specName based on specification identifier": (I-(specName;specName~));specId |- -V -- TODO: rewrite with Diamond operator, I don't know how anymore
+    VIOLATION (TXT "{EX}InsPair;specName;Specification;", SRC I, TXT ";Name;", TGT I)
+
+  RELATION specShortDescription[Specification*Description] [UNI] MEANING "The shorter description to be used in the front-end as a primer text."
+    REPRESENT Description TYPE BIGALPHANUMERIC
+
+  RELATION specDescription[Specification*Description] [UNI] MEANING "The full description of the spec, longer than the short."
+    REPRESENT Description TYPE BIGALPHANUMERIC
+
+  RELATION specSeqNr[Specification*SeqNr] [UNI] MEANING "The spec sequence number determines the order of data models within a project"
+    REPRESENT SeqNr TYPE INTEGER
+
+  RELATION specIconFile [Specification*FilePath] [UNI] -- This is the old way, we'll replace it with the file object for custom upload.
+    REPRESENT FilePath TYPE ALPHANUMERIC
+
+  RELATION isHighlighted[Specification] [PROP]
+
+  RELATION specIconFileObject [Specification*FileObject] [UNI] -- Custom uploaded Icon for Spec.
+
+  RELATION specDocumentation[Specification*FileObject] MEANING "Related documentation to the specification, e.g. examples or business process descriptions"
+
+  RELATION specCreatedByOrg[Specification*Organization] MEANING "Organization that created this specification"
+
+--[MODEL VERSION]----------------------------------------------------------------------------------
+  CONCEPT SpecVersion ""
+
+  VIEW "SpecVersionDefault" : SpecVersion DEFAULT {
+    name : isVersionOf;specName,
+    txt1 : TXT " v",
+    versionId : versionId
+  } ENDVIEW
+
+  VIEW SpecVersionLink : SpecVersion {
+    specification : isVersionOf,
+    specName      : isVersionOf;specName,
+    versionId     : versionId,
+    messageModel  : I[MessageModelVersion],
+    ontology      : I[OntologyVersion],
+    technicalSpec : I[TechStandardVersion],
+    externalSpec  : I[ExternalSpecificationVersion],
+    taxonomySpec  : I[TaxonomyVersion],
+    jsonSchemaSpec : I[JsonSchemaSpecVersion]
+  } ENDVIEW
+
+  RELATION isVersionOf[SpecVersion*Specification] [UNI,TOT]
+
+  RELATION versionId[SpecVersion*VersionId] [UNI]
+    REPRESENT VersionId TYPE ALPHANUMERIC
+  RELATION versionStatus[SpecVersion*VersionStatus] [UNI]
+    REPRESENT VersionStatus TYPE ALPHANUMERIC
+
+  RELATION prefLanguage[SpecVersion*Language] [UNI,TOT] DEFAULT TGT VALUE "en"
+  
+  RELATION hasPredecessor[SpecVersion] [UNI,ASY,IRF,INJ] MEANING "Specifies the previous (predecessor) version of a version"
+    RULE "Successive versions must be of the same specification" : hasPredecessor;isVersionOf |- isVersionOf
+
+  RELATION relatedSpecVersion[SpecVersion] [IRF] MEANING "Related specifcations, e.g. supporting technical standard, return message models, status messages, etc"
+  
+  -- RELATION lockReq[SpecVersion] [PROP] -- Not used anymore
+  RELATION isLocked[SpecVersion] [PROP]
+  RELATION isBackwardsCompatible[SpecVersion] [PROP] MEANING "Specifies that the version must be backwards compatible with its predecessor"
+  RELATION isPublished[SpecVersion] [PROP] MEANING "Determines visibility to users for several of the views. Unpublished versions may be edited, but will not be shown publicly."
+  RELATION publicationDate[SpecVersion*Date] [UNI]
+  RELATION releaseNotes[SpecVersion*Note] [UNI]
+    REPRESENT Note TYPE BIGALPHANUMERIC
+  
+  RELATION isHighlighted[SpecVersion] [PROP]
+  
+  RULE "isHighlighted integrity 1" : isHighlighted;isVersionOf;isVersionOf~;isHighlighted |- I[SpecVersion]
+  MESSAGE "There can be at most one highlighted version. First you need to uncheck the other hightlighted version"
+  VIOLATION (TXT "Version '", SRC versionId, TXT "' is marked as highlighted")
+  
+  RULE "isHighlighted integrity 2" : isHighlighted |- isPublished
+  MESSAGE "A highlighted version must be published. First you need to mark the version as published"
+  VIOLATION (TXT "Version '", SRC versionId, TXT "' is not marked as published") 
+  
+  --TODO: move these meta relations to Artefact concept
+  RELATION specVersionAuthor[SpecVersion*Person]
+  RELATION specVersionContributor[SpecVersion*Person]
+  RELATION specVersionDocumentation[SpecVersion*FileObject]
+
+ENDCONTEXT

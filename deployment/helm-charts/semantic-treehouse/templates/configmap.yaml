@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: {{ .Release.Namespace | quote }}
+  name: {{ include "semantic-treehouse.php-config-volume" . }}
+  labels:
+    {{- include "semantic-treehouse.labels" . | nindent 4 }}
+data:
+  php.ini: |-
+{{ .Values.sth.phpIni | indent 4 }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: {{ .Release.Namespace | quote }}
+  name: {{ include "semantic-treehouse.sth-config-volume" . }}
+  labels:
+    {{- include "semantic-treehouse.labels" . | nindent 4 }}
+data:
+  customizations.yaml: |-
+{{ .Values.sth.config | indent 4 }}

@@ -1,0 +1,73 @@
+<form #form>
+    <h4 i18n>Validator</h4>
+    <div class="form-group">
+        <label for="projectSelect" i18n>Project</label>
+        <select
+            [(ngModel)]="selectedProject"
+            name="projectSelect"
+            id="projectSelect"
+            (ngModelChange)="onProjectSelected()"
+        >
+            <option [ngValue]="undefined"></option>
+            @for (project of enabledProjects(); track project._id_) {
+                <option [ngValue]="project">
+                    {{ project.name }}
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="specSelect" i18n>Message model</label>
+        <select
+            [(ngModel)]="selectedSpec"
+            name="specSelect"
+            id="specSelect"
+            (ngModelChange)="onSpecificationSelected()"
+        >
+            <option [ngValue]="undefined"></option>
+            @for (specification of enabledSpecifications(); track specification._id_) {
+                <option [ngValue]="specification">
+                    {{ specification.label }}
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="versionSelect" i18n>Version</label>
+        <select
+            [(ngModel)]="selectedVersion"
+            name="versionSelect"
+            id="versionSelect"
+            (ngModelChange)="onVersionSelected()"
+        >
+            @for (version of enabledVersions(); track version._id_) {
+                <option [ngValue]="version">
+                    <span>{{ version.versionId }} {{ version.versionStatus }}</span>
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="syntaxSelect" i18n>Syntax</label>
+        <select
+            [(ngModel)]="selectedSyntax"
+            name="syntaxSelect"
+            id="syntaxSelect"
+            (ngModelChange)="onSyntaxSelected()"
+        >
+            @for (syntax of selectedVersion?.syntaxBindings; track syntax._id_) {
+                @if (syntax.enabled || auth.hasActiveRoleMaintainer()) {
+                    <option [ngValue]="syntax" [disabled]="!syntax.enabled">
+                        <span>{{ syntax.name }}</span>
+                        @if (!syntax.enabled) {
+                            <span i18n> (disabled)</span>
+                        }
+                    </option>
+                }
+            }
+        </select>
+    </div>
+</form>

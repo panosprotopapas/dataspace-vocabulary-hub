@@ -1,0 +1,7 @@
+module.exports = {
+  "/api/**": {
+    target: "http://localhost:80/api",
+    secure: false,
+    pathRewrite: { "^/api": "" },
+  },
+};

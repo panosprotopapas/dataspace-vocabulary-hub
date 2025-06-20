@@ -1,0 +1,59 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        login-history/login-history.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>Login history</h3>
+<!-- Box-TABLE.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-table
+        isRootBox
+        crud="cRud"
+        [interfaceComponent]="this"
+        [resource]="resource"
+        propertyName="Login_32_history"
+        [data]="[resource.data]"
+        tgtResourceType="Account"
+        placeholder="Add existing Account"
+        isUni
+        isTot
+    >
+        <ng-template boxTableHeader>
+            <th>Latest login</th>
+            <th>Login timestamps</th>
+        </ng-template>
+        <ng-template [boxTableRow]="[resource.data]" let-resource>
+            <td>
+                <!-- Atomic-DATETIME.html -->
+                <app-atomic-datetime
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Latest_32_login"
+                    propertyName="Latest_32_login"
+                    label="Latest login"
+                    crud="cRud"
+                    isUni
+                    
+                ></app-atomic-datetime>
+            </td>
+            <td>
+                <!-- Atomic-DATETIME.html -->
+                <app-atomic-datetime
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Login_32_timestamps"
+                    propertyName="Login_32_timestamps"
+                    label="Login timestamps"
+                    crud="cRud"
+                    
+                    
+                ></app-atomic-datetime>
+            </td>
+        </ng-template>
+    </app-box-table>
+</div>
+
+<ng-template #loading>
+    <app-box-table-loading [nrOfRows]="10"></app-box-table-loading>
+</ng-template>

@@ -1,0 +1,22 @@
+framework:
+    messenger:
+        # Send failed messages to this transport for later handling.
+        failure_transport: failed
+
+        transports:
+            async:
+                dsn: 'doctrine://default'
+                retry_strategy:
+                    max_retries: 5
+                    # 5 minutes delay for first retry
+                    delay: 300000
+                    multiplier: 5
+                    max_delay: 0
+
+            failed: 'doctrine://default?queue_name=failed'
+            # sync: 'sync://'
+
+        routing:
+            # Route your messages to the transports
+            'SemanticTreehouse\Message\BaseAsync': async
+            'Symfony\Component\Mime\Email': async

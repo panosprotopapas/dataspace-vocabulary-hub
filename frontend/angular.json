@@ -1,0 +1,347 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "sth-frontend": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "i18n": {
+        "sourceLocale": {
+          "code": "en"
+        },
+        "locales": {
+          "nl": {
+            "translation": "src/locale/messages.nl.xlf"
+          },
+          "nl-default": {
+            "translation": "src/locale/messages.nl.xlf",
+            "baseHref": "/"
+          }
+        }
+      },
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/sth-frontend",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "polyfills": ["src/polyfills.ts"],
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": ["src/favicon.ico", "src/assets"],
+            "styles": ["src/styles.scss"],
+            "scripts": [],
+            "outputHashing": "bundles"
+          },
+          "configurations": {
+            "default": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1mb",
+                  "maximumError": "3mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "5kb",
+                  "maximumError": "10kb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
+            "nl": {
+              "localize": ["nl"]
+            },
+            "bdi-dil": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.bdi-dil.ts"
+                }
+              ],
+              "styles": [
+                "src/styles.scss",
+                "src/environments/bdi-dil/theme.scss"
+              ],
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                {
+                  "glob": "**/*",
+                  "input": "src/environments/bdi-dil/assets",
+                  "output": "/assets"
+                }
+              ]
+            },
+            "dpp": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.dpp.ts"
+                }
+              ],
+              "styles": ["src/styles.scss", "src/environments/dpp/theme.scss"],
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                {
+                  "glob": "**/*",
+                  "input": "src/environments/dpp/assets",
+                  "output": "/assets"
+                }
+              ]
+            },
+            "nen": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.nen.ts"
+                }
+              ],
+              "localize": ["nl-default", "en"],
+              "styles": ["src/styles.scss", "src/environments/nen/theme.scss"],
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                {
+                  "glob": "**/*",
+                  "input": "src/environments/nen/assets",
+                  "output": "/assets"
+                }
+              ]
+            },
+            "ketenstandaard": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.ketenstandaard.ts"
+                }
+              ],
+              "styles": [
+                "src/styles.scss",
+                "src/environments/ketenstandaard/theme.scss"
+              ],
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                {
+                  "glob": "**/*",
+                  "input": "src/environments/ketenstandaard/assets",
+                  "output": "/assets"
+                }
+              ]
+            },
+            "setu": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.setu.ts"
+                }
+              ],
+              "styles": ["src/styles.scss", "src/environments/setu/theme.scss"],
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                {
+                  "glob": "**/*",
+                  "input": "src/environments/setu/assets",
+                  "output": "/assets"
+                }
+              ]
+            },
+            "federated": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.federated.ts"
+                }
+              ],
+              "styles": [
+                "src/styles.scss",
+                "src/environments/federated/theme.scss"
+              ],
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                {
+                  "glob": "**/*",
+                  "input": "src/environments/federated/assets",
+                  "output": "/assets"
+                }
+              ]
+            },
+            "sutc": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.sutc.ts"
+                }
+              ],
+              "styles": ["src/styles.scss", "src/environments/sutc/theme.scss"],
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                {
+                  "glob": "**/*",
+                  "input": "src/environments/sutc/assets",
+                  "output": "/assets"
+                }
+              ]
+            },
+            "stpe": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.stpe.ts"
+                }
+              ],
+              "styles": ["src/styles.scss", "src/environments/stpe/theme.scss"],
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                {
+                  "glob": "**/*",
+                  "input": "src/environments/stpe/assets",
+                  "output": "/assets"
+                }
+              ]
+            },
+            "evh": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.evh.ts"
+                }
+              ],
+              "styles": ["src/styles.scss"],
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                {
+                  "glob": "**/*",
+                  "input": "src/environments/evh/assets",
+                  "output": "/assets"
+                }
+              ]
+            },
+            "scsn": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.scsn.ts"
+                }
+              ],
+              "styles": ["src/styles.scss", "src/environments/scsn/theme.scss"],
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                {
+                  "glob": "**/*",
+                  "input": "src/environments/scsn/assets",
+                  "output": "/assets"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": "default"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "development": {
+              "proxyConfig": "proxy.conf.js",
+              "buildTarget": "sth-frontend:build:development"
+            },
+            "bdi-dil": {
+              "proxyConfig": "proxy.conf.js",
+              "buildTarget": "sth-frontend:build:development,bdi-dil"
+            },
+            "dpp": {
+              "proxyConfig": "proxy.conf.js",
+              "buildTarget": "sth-frontend:build:development,dpp"
+            },
+            "nen": {
+              "proxyConfig": "proxy.conf.js",
+              "buildTarget": "sth-frontend:build:development,nen"
+            },
+            "ketenstandaard": {
+              "proxyConfig": "proxy.conf.js",
+              "buildTarget": "sth-frontend:build:development,ketenstandaard"
+            },
+            "setu": {
+              "proxyConfig": "proxy.conf.js",
+              "buildTarget": "sth-frontend:build:development,setu"
+            },
+            "federated": {
+              "proxyConfig": "proxy.conf.js",
+              "buildTarget": "sth-frontend:build:development,federated"
+            },
+            "sutc": {
+              "proxyConfig": "proxy.conf.js",
+              "buildTarget": "sth-frontend:build:development,sutc"
+            },
+            "stpe": {
+              "proxyConfig": "proxy.conf.js",
+              "buildTarget": "sth-frontend:build:development,stpe"
+            },
+            "evh": {
+              "proxyConfig": "proxy.conf.js",
+              "buildTarget": "sth-frontend:build:development,evh"
+            },
+            "scsn": {
+              "proxyConfig": "proxy.conf.js",
+              "buildTarget": "sth-frontend:build:development,scsn"
+            },
+            "nl": {
+              "proxyConfig": "proxy.conf.js",
+              "buildTarget": "sth-frontend:build:development,nl"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+
+        "extract-i18n": {
+          "builder": "ng-extract-i18n-merge:ng-extract-i18n-merge",
+          "options": {
+            "buildTarget": "sth-frontend:build",
+            "outputPath": "src/locale",
+            "targetFiles": ["messages.nl.xlf"]
+          }
+        },
+
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "src/test.ts",
+            "polyfills": "src/polyfills.ts",
+            "tsConfig": "tsconfig.spec.json",
+            "karmaConfig": "karma.conf.js",
+            "inlineStyleLanguage": "scss",
+            "assets": ["src/favicon.ico", "src/assets"],
+            "styles": ["src/styles.scss"],
+            "scripts": []
+          }
+        }
+      }
+    }
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "style": "scss",
+      "skipTests": true
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

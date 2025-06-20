@@ -1,0 +1,45 @@
+@use "../../../../styles/abstracts" as *;
+@import "../../canvas/styles/tree.scss";
+
+.tree-item-row {
+  .cardinality {
+    opacity: 0.6;
+  }
+
+  .is-attribute {
+    font-size: 12px;
+    width: 24px;
+    text-align: center;
+  }
+}
+
+.target-class {
+  opacity: 0.5;
+}
+
+.add-free-child {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.tree-item-children {
+  &.editSelected {
+    border-color: var(--primary-color-500);
+    border-width: 1px;
+    border-top: 0;
+    border-style: solid;
+
+    &.possible-sub-elements {
+      border-style: dashed;
+    }
+  }
+}
+
+/**
+ * Drag and drop dropzone styling.
+ * This is glitchy due to: https://stackoverflow.com/questions/7110353,
+ * but better than nothing
+ */
+:host ::ng-deep .p-draggable-enter {
+  outline: 1px dashed var(--primary-color-400);
+}

@@ -1,0 +1,17 @@
+<a class="logo-row">
+    <!-- Mobile only -->
+    <button class="mobile-menu-button" type="button" (click)="open = !open">
+        <i class="pi pi-bars"></i>
+    </button>
+
+    <img [src]="configVars.headerImgPath" [routerLink]="['/']" />
+</a>
+
+<div class="menus" (click)="closeMenu()">
+    <app-nav-menu></app-nav-menu>
+</div>
+
+<div class="sidebar-bottom">
+    <app-locale-switcher></app-locale-switcher>
+    <app-account-and-settings></app-account-and-settings>
+</div>

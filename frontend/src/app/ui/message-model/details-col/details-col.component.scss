@@ -1,0 +1,52 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-row(0);
+  overflow: hidden;
+  position: relative; // for drop shadow
+
+  /* Drop shadow */
+  &:after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.13) 0%,
+      rgba(0, 0, 0, 0.04) 7.5%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  .border {
+    width: 100px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow-y: auto;
+    border: 1px solid var(--grey-400);
+    border-left-width: 0;
+    border-radius: 0 5px 5px 0;
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      overflow-y: auto;
+
+      ::ng-deep > *:not(:last-child) {
+        border-bottom: 1px solid var(--grey-400);
+      }
+    }
+  }
+
+  .drag-btn {
+    position: static;
+    flex-shrink: 0;
+  }
+}

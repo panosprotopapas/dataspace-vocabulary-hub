@@ -1,0 +1,91 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col();
+  height: 100%;
+  width: 300px;
+  border: 1px solid var(--grey-400);
+  overflow: hidden; // prevent header background going over border
+  border-radius: 5px;
+  position: relative;
+}
+
+.header {
+  @include flex-row($center-y: true);
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--grey-400);
+  min-height: 60px;
+  position: relative;
+
+  &.primary {
+    background: var(--primary-color-50);
+  }
+
+  .spinner {
+    height: 20px;
+    width: 20px;
+    position: absolute;
+    right: 10px;
+  }
+
+  .label {
+    flex: 1;
+    font-weight: bold;
+  }
+
+  .buttons {
+    @include flex-row(0);
+    align-self: stretch;
+    margin-top: -10px;
+    margin-right: -20px;
+
+    button {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+    }
+  }
+}
+
+.filters {
+  @include flex-col();
+  padding: 0 20px;
+
+  .search {
+    flex: 1;
+  }
+
+  .num-search-results {
+    padding: 0 10px;
+    color: var(--text-secondary);
+  }
+}
+
+.dropdown {
+  @include flex-col;
+
+  button,
+  label,
+  a {
+    @include flex-row(5px);
+    color: var(--primary-color-800);
+
+    img,
+    input[type="checkbox"],
+    .pi {
+      width: 14px;
+      height: 14px;
+    }
+
+    .pi {
+      color: var(--primary-color-500);
+      font-size: 14px;
+    }
+  }
+}
+
+.concepts {
+  font-size: 14px;
+  flex: 1;
+  overflow: auto;
+}

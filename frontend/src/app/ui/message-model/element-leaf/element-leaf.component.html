@@ -1,0 +1,175 @@
+@if (options.isEditor()) {
+    <div
+        pDraggable="dnd-element-mapping"
+        (onDragStart)="drag($event)"
+        pDroppable="dnd-element-mapping"
+        (onDrop)="drop($event)"
+    >
+        <ng-template [ngTemplateOutlet]="elementLeaf"></ng-template>
+    </div>
+} @else {
+    <ng-template [ngTemplateOutlet]="elementLeaf"></ng-template>
+}
+
+<ng-template #elementLeaf>
+    <div
+        class="tree-item-row"
+        [class.is-root]="element.isRoot()"
+        [class.bold-label]="
+            element.matches(options.searchQuery) ||
+            (options.highlightMapped && element.hasVisibleMapping)
+        "
+        [class.fade-out]="
+            (options.searchQuery && !element.matches(options.searchQuery)) ||
+            (options.onlyGDRP && !element.isGdprFlagged()) ||
+            (options.highlightMapped &&
+                !element.hasVisibleMapping &&
+                !element.childHasVisibleMapping()) ||
+            (options.onlyWithLabels.length && !element.hasLabels(options.onlyWithLabels)) ||
+            !element.data.visible
+        "
+        [class.selected]="isSelected"
+        [class.related]="element.isRelatedTo(options.selectedElementIds)"
+    >
+        <i
+            class="pi pi-fw"
+            [ngClass]="element.getCollapseIcon(options)"
+            (click)="toggle($event)"
+        ></i>
+
+        <div class="label-wrap" (click)="onSelect($event)">
+            <div class="cardinality">{{ element.data.min }}…{{ element.data.max }}</div>
+
+            <div
+                #label
+                class="label"
+                [pTooltip]="getLabel()"
+                tooltipPosition="bottom"
+                [tooltipDisabled]="tooltipDisabled"
+                (mouseenter)="mouseEnterLabel()"
+            >
+                {{ getLabel() }}
+                @if (options.showTargetClass) {
+                    <span class="target-class"> ({{ element.shortClassUri }}) </span>
+                }
+            </div>
+
+            @if (isPrimary && options.isEditor()) {
+                @for (labelObject of getLabelObjects() | async; track labelObject) {
+                    <app-label-pill
+                        [label]="labelObject.label"
+                        [color]="labelObject.color"
+                        [description]="labelObject.description"
+                    ></app-label-pill>
+                }
+            }
+
+            @if (element.isGdprFlagged()) {
+                <i class="pi pi-fw pi-user" title="GDPR flagged" i18n-title></i>
+            }
+
+            @if (
+                element.hasOpenIssues() ||
+                (auth.hasActiveRoleReviewer() && element.hasOpenDiscussionPosts())
+            ) {
+                <i
+                    class="pi pi-fw pi-comments"
+                    title="Has open issues / review comments"
+                    i18n-title
+                ></i>
+            }
+
+            @if (element.isAttribute()) {
+                <i title="Is attribute" i18n-title class="is-attribute">&#64;</i>
+            }
+
+            @if (!element.data.visible) {
+                <i title="Not visible in viewing mode" i18n-title class="pi pi-fw pi-eye-slash"></i>
+            }
+        </div>
+    </div>
+</ng-template>
+
+@if (element.showAsOpen(options)) {
+    <div
+        class="tree-item-children"
+        [class.editSelected]="isSelected && isPrimary && options.isEditor()"
+    >
+        @for (child of element.getDisplayedChildren(options); track child) {
+            <app-element-leaf
+                [element]="child"
+                [options]="options"
+                [mode]="mode"
+                [treeComponent]="treeComponent"
+                (selectElement)="selectElement.emit($event)"
+                (addSubElementEmitter)="addSubElementEmitter.emit($event)"
+                (leafDrop)="leafDrop.emit($event)"
+            ></app-element-leaf>
+        }
+    </div>
+}
+
+<!-- Editing mode -->
+@if (isPrimary && options.isEditor() && isSelected) {
+    <div
+        class="tree-item-children possible-sub-elements"
+        [class.editSelected]="isSelected && isPrimary && options.isEditor()"
+    >
+        <!-- divider -->
+        <div class="divider">
+            <span i18n>Add new sub elements</span>
+        </div>
+
+        <!-- Possible child props -->
+        @if (element.getClassDto(); as classDTO) {
+            <app-class-tree-item
+                [classDTO]="classDTO"
+                [options]="options"
+                [showList]="true"
+                [filterPropertyUris]="element.getSubElementUris()"
+                (selectPropertyEmitter)="onSelectPropertyEvent($event)"
+            ></app-class-tree-item>
+        }
+
+        @if (treeComponent.owlThingClassDTO) {
+            <app-class-tree-item
+                [classDTO]="treeComponent.owlThingClassDTO"
+                [options]="options"
+                [showList]="false"
+                [filterPropertyUris]="element.getSubElementUris()"
+                (selectPropertyEmitter)="onSelectPropertyEvent($event)"
+            ></app-class-tree-item>
+        }
+
+        <!-- Add free (not linked to ontology/json schema/etc) subelement -->
+        <div class="tree-item-row add-free-child">
+            @if (element.addingFreeChild) {
+                <i class="pi pi-fw pi-spin pi-spinner"></i>
+            } @else {
+                <i class="pi pi-fw pi-plus-circle"></i>
+            }
+
+            <input
+                i18n-placeholder
+                placeholder="Add sub element"
+                [(ngModel)]="freeChildName"
+                (keydown)="onFreeChildKeyDown($event, element)"
+            />
+        </div>
+
+        <!-- Add next level descendants -->
+        @if (element.children.length) {
+            <div class="tree-item-row" (click)="addNextLevelDescendants()">
+                @if (element.addingNextLevelDescendants) {
+                    <i class="pi pi-fw pi-spin pi-spinner"></i>
+                } @else {
+                    <i class="pi pi-fw pi-plus-circle"></i>
+                }
+
+                <div class="label-wrap">
+                    <div class="label" i18n>Add next level descendants</div>
+                </div>
+            </div>
+        }
+    </div>
+}

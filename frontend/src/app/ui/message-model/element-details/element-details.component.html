@@ -1,0 +1,319 @@
+@if (loading) {
+    <div class="spinner"></div>
+}
+
+@if (element) {
+    <div class="top-row">
+        <div class="titles">
+            <h3 class="name">{{ element.Label }}</h3>
+            <div class="breadcrumb">
+                <app-path-breadcrumb
+                    [path]="element.Semantics._label_"
+                    [hasCopyButton]="true"
+                ></app-path-breadcrumb>
+            </div>
+            <!-- <div class="uri" [title]="element.namespace">{{ element.namespace }}</div> -->
+        </div>
+
+        <button
+            type="button"
+            pButton
+            class="close-btn p-button-rounded p-button-text p-button-icon-only p-button-sm"
+            icon="pi pi-times-circle"
+            (click)="closeClicked.emit()"
+        ></button>
+    </div>
+
+    @if (element.Semantics.Definition) {
+        <div class="row">
+            <div class="label" i18n>Definition</div>
+            <div class="value">{{ element.Semantics.Definition }}</div>
+        </div>
+    }
+
+    <!-- @if (element.Semantics.propertyUri) {
+        <div class="row">
+            <div class="label" i18n>Property type</div>
+            <div class="value">
+                {{ getLocalName(element.Semantics.propertyUri) }}
+
+                <div class="grey-uri">
+                    {{ element.Semantics.propertyUri }}
+                </div>
+            </div>
+        </div>
+    } -->
+
+    @if (element.Semantics.classUri) {
+        <div class="row">
+            <div class="label" i18n>Type</div>
+            <div class="value">
+                <div>
+                    <!-- <a
+                        (click)="classUriClicked.emit()"
+                        style="cursor: pointer"
+                        i18n-title
+                        title="Explore ontologies"
+                    > -->
+                    {{ getLocalName(element.Semantics.classUri) }}
+                    <!-- </a> -->
+                    @if (element.Semantics.baseDatatypeUri) {
+                        <span class="grey-uri"
+                            >({{ getLocalName(element.Semantics.baseDatatypeUri) }})</span
+                        >
+                    }
+                </div>
+
+                <div class="grey-uri">
+                    {{ element.Semantics.classUri }}
+                </div>
+            </div>
+        </div>
+    }
+
+    <!--
+    @if (element.Semantics.baseDatatypeUri) {
+        <div class="row">
+            <div class="label" i18n>Data type</div>
+            <div class="value">
+                {{ getLocalName(element.Semantics.baseDatatypeUri) }}
+
+                <div class="grey-uri">
+                    {{ element.Semantics.baseDatatypeUri }}
+                </div>
+            </div>
+        </div>
+    } -->
+
+    <!-- The project specific metadata fields -->
+    @for (field of element.metaData | orderBy: "seqNr" : "asc"; track field) {
+        <div class="row">
+            @if (field.description) {
+                <div class="label" [pTooltip]="field.description" tooltipPosition="top">
+                    <span>{{ field.label }}</span>
+                    <i class="pi pi-info-circle"></i>
+                </div>
+            } @else {
+                <div class="label">
+                    <span>{{ field.label }}</span>
+                </div>
+            }
+            <div class="value">{{ field.value }}</div>
+        </div>
+    }
+
+    @for (row of valueContraintsToShow; track $index) {
+        @if (element.Semantics[row.key]) {
+            <div class="row">
+                <div class="label">{{ row.label }}</div>
+                <div class="value">
+                    {{ element.Semantics[row.key] }}
+                </div>
+            </div>
+        }
+    }
+
+    <!-- Restrictions contain value constraints expressed in natural language -->
+    @if (element.Semantics.Restrictions.length) {
+        <div class="row">
+            <div class="label" i18n>Restrictions</div>
+            <div class="value">
+                @for (value of element.Semantics.Restrictions; track value) {
+                    <div>{{ value }}</div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (element.Semantics.Example_32_values.length) {
+        <div class="row">
+            <div class="label" i18n>Example values</div>
+            <div class="value">
+                @for (value of element.Semantics.Example_32_values; track value) {
+                    <div>{{ value }}</div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (element.Semantics.Allowed_32_values.length) {
+        <div class="row">
+            <div class="label" i18n>Allowed values</div>
+            <div class="value">
+                @for (value of element.Semantics.Allowed_32_values; track value) {
+                    <div>{{ value }}</div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (element.Semantics.Codelist_40_s_41_.length) {
+        <div class="row">
+            <div class="label" i18n>Code lists</div>
+            <div class="value">
+                @for (list of element.Semantics.Codelist_40_s_41_; track list) {
+                    <app-codelist-expandable [id]="list._id_"></app-codelist-expandable>
+                }
+            </div>
+        </div>
+    }
+
+    @if (element.Semantics.Business_32_rules.length) {
+        <div class="row">
+            <div class="label" i18n>Business rules</div>
+            <div class="value">
+                @for (rule of element.Semantics.Business_32_rules; track rule) {
+                    <div class="business-rule">
+                        <div class="left">
+                            <a [routerLink]="['/business-rule', rule._id_]">{{ rule._view_.id }}</a>
+
+                            <div class="text">{{ rule._view_.text }}</div>
+                        </div>
+
+                        <app-ifcs-dropdown size="small" [resource]="rule"></app-ifcs-dropdown>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (element.Usage_32_notes.length) {
+        <div class="row">
+            <div class="label" i18n>Usage notes</div>
+            <div class="value">
+                @for (note of element.Usage_32_notes; track note) {
+                    <div class="usage-note">
+                        <div class="user-text" [appMarkdown]="note"></div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (element.isAttribute) {
+        <div class="row">
+            <div class="label" i18n>Is attribute (&#64;)</div>
+            <div class="value" i18n>yes</div>
+        </div>
+    }
+
+    @if (element.Semantics.gdprFlag) {
+        <div class="row">
+            <div class="label" i18n>GDPR flagged</div>
+            <div class="value">
+                @if (element.Semantics.gdprNote) {
+                    <div class="user-text" [appMarkdown]="element.Semantics.gdprNote"></div>
+                } @else {
+                    <div i18n>yes</div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Code examples (e.g. XML/JSON snippets) -->
+    @if (element.examples.length) {
+        <div class="row">
+            <div class="label" i18n>Example data</div>
+            <div class="value">
+                @for (example of element.examples | orderBy: "syntaxName" : "asc"; track example) {
+                    <app-code-example
+                        class="code-example"
+                        [label]="example.label"
+                        [code]="example.content"
+                        [maxHeight]="element.examples.length <= 3 ? '200px' : '0px'"
+                    ></app-code-example>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Element mappings -->
+    @if (element.mapping.length) {
+        <div class="row">
+            <div
+                class="label"
+                pTooltip="This element is mapped to an element in a related message model"
+                tooltipPosition="top"
+            >
+                <span i18n>Element mapping</span>
+                <i class="pi pi-info-circle"></i>
+            </div>
+
+            <div class="value mappings">
+                @for (mapping of element.mapping; track mapping) {
+                    <div class="mapping">
+                        <app-path-breadcrumb
+                            [path]="mapping.tgtElement?._label_"
+                            [lastClickable]="true"
+                            (lastClicked)="emitElementMapping(mapping)"
+                        ></app-path-breadcrumb>
+
+                        <div class="annotations">
+                            @for (ann of mapping.annotation; track ann) {
+                                <div class="annotation">
+                                    <span class="bigalphanumeric wordwrap">{{
+                                        ann.description
+                                    }}</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Issues -->
+    <div class="row">
+        <div class="label">Issues</div>
+        <div class="value">
+            @if (element.artefact.issues.length === 0) {
+                <div class="no-issues" i18n>No issues</div>
+            }
+
+            <app-issues-small-list
+                #smallIssueList
+                [issues]="element.artefact.issues"
+            ></app-issues-small-list>
+
+            <div>
+                @if (!newIssue) {
+                    <button
+                        (click)="newIssue = true"
+                        type="button"
+                        pButton
+                        class="p-button-rounded p-button-outlined p-button-sm"
+                        icon="pi pi-plus"
+                        i18n-label
+                        label="Create new"
+                    ></button>
+                }
+
+                @if (newIssue) {
+                    <app-issue-form
+                        (createIssue)="onCreateIssue($event)"
+                        [loading]="submittingIssue"
+                    ></app-issue-form>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Review comments -->
+    @if (auth.hasActiveRoleReviewer()) {
+        <div class="row discussion-posts">
+            <div class="label">Review comments</div>
+            <div class="value">
+                @if (element.review.posts.length === 0) {
+                    <div class="no-issues" i18n>No review comments</div>
+                }
+
+                <app-discussion-post-list
+                    [posts]="element.review.posts"
+                    (createPost)="onCreateDiscussionPost($event)"
+                    (createReply)="onCreateReply($event)"
+                />
+            </div>
+        </div>
+    }
+}

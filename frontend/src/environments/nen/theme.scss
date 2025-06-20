@@ -1,0 +1,76 @@
+/**
+ * You can theme the application for specific instances by putting css variables 
+ * in the the blank `./theme.scss` file.
+ * See this file for the variables that can be used, and feel free to implement more where needed.
+ */
+
+/* Colors */
+:root {
+  --gray-50: #fafafa;
+  --gray-100: var(--nen-text-background);
+  --gray-200: #eeeeee;
+  --gray-300: #e0e0e0;
+  --gray-400: #bdbdbd;
+  --gray-500: #9e9e9e;
+  --gray-600: #757575;
+  --gray-700: #616161;
+  --gray-800: #424242;
+  --gray-900: #212121;
+
+  // british spelling grey
+  --grey-50: var(--gray-50);
+  --grey-100: var(--gray-100);
+  --grey-200: var(--gray-200);
+  --grey-300: var(--gray-300);
+  --grey-400: var(--gray-400);
+  --grey-500: var(--gray-500);
+  --grey-600: var(--gray-600);
+  --grey-700: var(--gray-700);
+  --grey-800: var(--gray-800);
+  --grey-900: var(--gray-900);
+
+  // NEN coloring
+  // Generated with #0082ac from https://uicolors.app/create
+  --nen-50: #cdf9ff;
+  --nen-100: #a1f1ff;
+  --nen-200: #60e5ff;
+  --nen-300: #18cff8;
+  --nen-400: #00b2de;
+  --nen-500: #0082ac; // NEN color from logo and header on nen.nl
+  --nen-600: #087096;
+  --nen-700: #105b7a;
+  --nen-800: #124c67;
+  --nen-900: #053147;
+  --nen: var(--nen-500);
+  --nen-accent: #d14124; // NEN accent color
+  --nen-text-background: #ebf1fa; // NEN text background color
+
+  // STH coloring
+  --primary-color: var(--nen);
+  --primary-color-50: var(--nen-50);
+  --primary-color-100: var(--nen-100);
+  --primary-color-200: var(--nen-200);
+  --primary-color-300: var(--nen-300);
+  --primary-color-400: var(--nen-400);
+  --primary-color-500: var(--nen-500);
+  --primary-color-600: var(--nen-600);
+  --primary-color-700: var(--nen-700);
+  --primary-color-800: var(--nen-800);
+  --primary-color-900: var(--nen-900);
+
+  --text-primary: var(--grey-800);
+  --text-secondary: var(--grey-500);
+
+  --sth-accent: var(--nen-accent); // NEN accent color
+}
+
+/* Specific situations */
+:root {
+  --menu-background: var(--nen-500); // NEN color
+}
+
+/* Hide some items from main menu */
+.main-menu-item-codelists,
+.main-menu-item-validator {
+  display: none !important;
+}

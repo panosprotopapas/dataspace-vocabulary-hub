@@ -1,0 +1,28 @@
+@use "../../../styles/abstracts" as *;
+
+:host {
+  max-width: 1000px;
+  @include flex-col($gap: 30px);
+}
+
+.validator-wrap {
+  @include desktop {
+    @include flex-row(30px);
+  }
+  @include mobile {
+    @include flex-col;
+  }
+
+  .left {
+    @include flex-col(15px);
+    width: 250px;
+  }
+
+  .right {
+    flex: 1;
+  }
+}
+
+.error {
+  color: var(--red-500);
+}

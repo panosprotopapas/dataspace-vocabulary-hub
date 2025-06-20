@@ -1,0 +1,67 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        list-all-roles/list-all-roles.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>List all roles</h3>
+<!-- Box-TABLE.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-table
+        isRootBox
+        crud="CRuD"
+        [interfaceComponent]="this"
+        [resource]="resource"
+        propertyName="List_32_all_32_roles"
+        [data]="resource.data"
+        tgtResourceType="Role"
+        placeholder="Add existing Role"
+        sortable sortBy="_sortValues_.Role" sortOrder="asc"
+        
+    >
+        <ng-template boxTableHeader>
+            <th pSortableColumn="_sortValues_.Role">
+                <span>Role</span>
+                <p-sortIcon field="_sortValues_.Role"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Label">
+                <span>Label</span>
+                <p-sortIcon field="_sortValues_.Label"></p-sortIcon>
+            </th>
+        </ng-template>
+        <ng-template [boxTableRow]="resource.data" let-resource>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Role"
+                    propertyName="Role"
+                    label="Role"
+                    crud="cRud"
+                    placeholder="Add Role"
+                    tgtResourceType="Role"
+                    isUni
+                    isTot
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-ALPHANUMERIC.html -->
+                <app-atomic-alphanumeric
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Label"
+                    propertyName="Label"
+                    label="Label"
+                    crud="cRUd"
+                    isUni
+                    isTot
+                ></app-atomic-alphanumeric>
+            </td>
+        </ng-template>
+    </app-box-table>
+</div>
+
+<ng-template #loading>
+    <app-box-table-loading [nrOfRows]="10"></app-box-table-loading>
+</ng-template>

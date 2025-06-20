@@ -1,0 +1,24 @@
+<p-table [value]="spec.More.Related_32_documents">
+    <ng-template pTemplate="body" [appTypedTableRow]="spec.More.Related_32_documents" let-related>
+        <tr>
+            <td>
+                <a
+                    [href]="
+                        [
+                            serviceOrigin,
+                            related._view_.apiPath,
+                            related._id_,
+                            related._view_.fileName,
+                        ].join('/')
+                    "
+                >
+                    {{ related._view_.fileName }}
+                </a>
+            </td>
+
+            <td>
+                <app-ifcs-dropdown size="small" [resource]="related"></app-ifcs-dropdown>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>

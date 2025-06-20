@@ -1,0 +1,37 @@
+CONTEXT "SemanticTreehouse"
+
+  CONCEPT DiscussionPost ""
+  
+  CONCEPT DPID_AI ""
+  REPRESENT DPID_AI TYPE INTEGER
+  IDENT DPID        : DiscussionPost (dpId)
+  
+  CONCEPT Content ""
+  REPRESENT Content TYPE BIGALPHANUMERIC
+
+  CONCEPT Label ""
+  REPRESENT Label TYPE ALPHANUMERIC
+  
+  dpId                :: DiscussionPost * DPID_AI [UNI,TOT]
+  dpSubmitter         :: DiscussionPost * Account [UNI,TOT]
+  dpDateCreated       :: DiscussionPost * Date [UNI,TOT]
+  dpContent           :: DiscussionPost * Content [UNI]
+  dpLabel             :: DiscussionPost * Label
+  dpReplyOf           :: DiscussionPost * DiscussionPost [UNI]
+  dpClosed            :: DiscussionPost * DiscussionPost [PROP]
+  
+  dpProcessedByExecEngine :: DiscussionPost * DiscussionPost [PROP]
+  
+  dpAbout             :: DiscussionPost * Artefact [UNI]
+  
+--[EXECENGINE]-------------------------------------------------------------------------------------
+  ROLE ExecEngine MAINTAINS "Create new discussionpost"
+  RULE "Create new discussionpost" : I[DiscussionPost]-dpProcessedByExecEngine |- -I
+  VIOLATION ( TXT "{EX}InsAtom;DPID_AI"
+            , TXT "{EX}InsPair;dpId;DiscussionPost;", SRC I, TXT ";DPID_AI;_NEW"
+            , TXT "{EX}InsPair;dpDateCreated;DiscussionPost;", SRC I, TXT ";Date;{php}date(DATE_ISO8601)"
+            , TXT "{EX}InsPair;dpSubmitter;DiscussionPost;", SRC I, TXT ";Account;", SRC V;"_SESSION";sessionAccount
+            , TXT "{EX}InsPair;dpProcessedByExecEngine;DiscussionPost;", SRC I, TXT ";DiscussionPost;", SRC I
+            )
+
+ENDCONTEXT

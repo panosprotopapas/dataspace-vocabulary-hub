@@ -1,0 +1,71 @@
+/**
+ * You can theme the application for specific instances by putting css variables 
+ * in the the blank `./theme.scss` file.
+ * See this file for the variables that can be used, and feel free to implement more where needed.
+ */
+
+/* Colors */
+:root {
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #eeeeee;
+  --gray-300: #e0e0e0;
+  --gray-400: #bdbdbd;
+  --gray-500: #9e9e9e;
+  --gray-600: #757575;
+  --gray-700: #616161;
+  --gray-800: #424242;
+  --gray-900: #212121;
+
+  // british spelling grey
+  --grey-50: var(--gray-50);
+  --grey-100: var(--gray-100);
+  --grey-200: var(--gray-200);
+  --grey-300: var(--gray-300);
+  --grey-400: var(--gray-400);
+  --grey-500: var(--gray-500);
+  --grey-600: var(--gray-600);
+  --grey-700: var(--gray-700);
+  --grey-800: var(--gray-800);
+  --grey-900: var(--gray-900);
+
+  // Custom coloring scheme
+  // Generated with #1a70b8 from https://uicolors.app/create
+  --federated-50: #fde6f3;
+  --federated-100: #fdcde7;
+  --federated-200: #fda4d2;
+  --federated-300: #fb6bb3;
+  --federated-400: #f53f95;
+  --federated-500: #e72f7d; // FEDeRATED style color
+  --federated-600: #c70f57;
+  --federated-700: #a41049;
+  --federated-800: #891240;
+  --federated-900: #540321;
+  --federated: var(--federated-500);
+  --federated-accent: var(--federated-500) // STH coloring
+    --primary-color: var(--federated);
+  --primary-color-50: var(--federated-50);
+  --primary-color-100: var(--federated-100);
+  --primary-color-200: var(--federated-200);
+  --primary-color-300: var(--federated-300);
+  --primary-color-400: var(--federated-400);
+  --primary-color-500: var(--federated-500);
+  --primary-color-600: var(--federated-600);
+  --primary-color-700: var(--federated-700);
+  --primary-color-800: var(--federated-800);
+  --primary-color-900: var(--federated-900);
+
+  --text-primary: var(--grey-800);
+  --text-secondary: var(--grey-500);
+
+  --sth-accent: var(--federated-accent);
+}
+
+/* Specific situations */
+:root {
+  --menu-background: var(--federated-500);
+}
+
+.logo-row img {
+  height: initial !important;
+}

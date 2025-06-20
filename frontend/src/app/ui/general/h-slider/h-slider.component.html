@@ -1,0 +1,19 @@
+@if (leftGradientVisible) {
+    <div class="left-gradient">
+        <button type="button" class="prev-button" (click)="move(false)">
+            <i class="pi pi-chevron-left"></i>
+        </button>
+    </div>
+}
+
+<div class="slider" #slider>
+    <ng-content></ng-content>
+</div>
+
+@if (rightGradientVisible) {
+    <div class="right-gradient">
+        <button type="button" class="next-button" (click)="move(true)">
+            <i class="pi pi-chevron-right"></i>
+        </button>
+    </div>
+}

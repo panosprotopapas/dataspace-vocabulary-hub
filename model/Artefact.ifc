@@ -1,0 +1,37 @@
+CONTEXT "SemanticTreehouse"
+
+--[User INTERFACES]--------------------------------------------------------------------------------
+
+API "NewIssue" FOR "User" : I[Artefact] BOX
+  [ "issueAbout"      : issueAbout~ Crud BOX
+    [ "title"       : title cRUd
+    , "request"     : request cRUd
+    ]
+  ]
+  
+API "NewDiscussionPost" FOR "User" : I[Artefact] BOX
+  [ "dpAbout"         : dpAbout[DiscussionPost*Artefact]~ Crud BOX
+    [ "comment"       : dpContent cRUd
+    ]
+  ]
+
+--[SYSTEM INTERFACES]------------------------------------------------------------------------------
+-- This interface is used by other (public) interfaces. Do NOT change CRUD settings unless you know for sure!
+API "Edit artefact" FOR SYSTEM : I[Artefact] cRud BOX <FORM>
+  [ "Labels"              : I                  cRud BOX <SELECT>
+    [ "selectFrom"        : artefactProject;project[LabelObject*Project]~ cRud <LabelObject> -- population from which the user can make a selection.
+    , "setRelation"       : artefactLabel            cRUd           -- If the relation is [UNI], a newly selected object will replace the existing population.
+    , "emptyOption"       : TXT "- Add label -"                     -- Text that shows when nothing is selected yet.
+    , "noOptionsTxt"      : TXT "No project labels specified to select from"   -- Text shown when there are no options to select
+    ]
+  , "Notes (not public)"  : mngmtNote          cRUd <NoteMD>
+  , "Issue"               : issueAbout~ BOX <TABLE sortBy="_35_" order="desc">
+    [ "#"                 : iid
+    , "Issue"             : I
+    , "Submitter"         : submitter
+    , "Is open"           : isOpen
+    , "Submitted"         : dateCreated
+    ]
+  ]
+
+ENDCONTEXT

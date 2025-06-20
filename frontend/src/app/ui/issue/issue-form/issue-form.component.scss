@@ -1,0 +1,22 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(15px);
+  max-width: 500px;
+}
+
+form {
+  @include flex-col(15px);
+}
+
+.ckeditor {
+  margin-top: -5px;
+}
+
+button {
+  align-self: flex-start;
+}
+
+.error {
+  color: red;
+}

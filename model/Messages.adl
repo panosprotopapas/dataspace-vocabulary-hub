@@ -1,0 +1,308 @@
+CONTEXT "SemanticTreehouse"
+
+  CONCEPT Element ""
+  CONCEPT Message "Special type of element which can be used as root element (i.e. message) for exchanging information"
+  CLASSIFY Message ISA Element
+  
+  REPRESENT Name TYPE ALPHANUMERIC
+  
+  rootSchema        :: Message * XSDFile [UNI]
+  CLASSIFY XSDFile ISA FileObject
+  
+  CONCEPT SeqNr ""
+  REPRESENT SeqNr TYPE INTEGER
+  VIEW SeqNr : SeqNr DEFAULT HTML TEMPLATE "View-SeqNr.html" ENDVIEW
+
+  CONCEPT Float "Floating point numeric value"
+  REPRESENT Float TYPE FLOAT
+
+  CONCEPT Integer "Integer value larger than or equal to 0"
+  REPRESENT Integer TYPE INTEGER
+
+  CONCEPT Regex "Allows a pattern expressed as a regex pattern (XML Schema flavor)"
+  REPRESENT Regex TYPE BIGALPHANUMERIC
+  
+  REPRESENT Definition TYPE BIGALPHANUMERIC
+  REPRESENT Value TYPE ALPHANUMERIC
+  REPRESENT Restriction TYPE ALPHANUMERIC
+  
+--[Link with ontologies]
+  elmPropertyUri    :: Element * URI [UNI] MEANING "An element can be an implementation of a certain property definition"
+  elmClassUri       :: Element * URI [UNI] MEANING "An element can be of type of a certain class definition"
+  elmBaseDatatypeUri :: Element * URI [UNI] MEANING "The element's class' base datatype in case of subclass of datatype"
+  elmJsonPointer    :: Element * Path [UNI] MEANING "The element's original JSON schema pointer."
+
+--[Semantics specific to this element (overrules semantics from related property)]
+  elmName           :: Element * Name [UNI,TOT]
+  elmLabel          :: Element * Name [UNI,TOT]
+  elmDefinition     :: Element * Definition [UNI]
+  elmMultMin        :: Element * Multiplicity [UNI]
+  elmMultMax        :: Element * Multiplicity [UNI]
+  elmBR             :: Element * BusinessRule
+  elmRestriction    :: Element * Restriction
+  elmCodelist       :: Element * Codelist
+  elmAllowedValues  :: Element * Value
+  elmFixedValue     :: Element * Value [UNI]
+  elmExampleValue   :: Element * Value
+  
+  -- Number restrictions (inspired by xml schema restriction facet)
+  elmMinInclusive   :: Element * Float [UNI]
+  elmMaxInclusive   :: Element * Float [UNI]
+  elmMinExclusive   :: Element * Float [UNI]
+  elmMaxExclusive   :: Element * Float [UNI]
+  elmTotalDigits    :: Element * Integer [UNI]
+  elmFractionDigits :: Element * Integer [UNI]
+  -- Text restrictions (inspired by xml schema restriction facet)
+  elmMinLength      :: Element * Integer [UNI]
+  elmMaxLength      :: Element * Integer [UNI]
+  elmExactLength    :: Element * Integer [UNI]
+  elmTextPattern    :: Element * Regex [UNI]
+
+  ROLE ExecEngine MAINTAINS "Autofill missing element label"
+  RULE "Autofill missing element label": I[Element] /\ elmName;elmName~ |- elmLabel;elmLabel~
+  VIOLATION (TXT "{EX}InsPair;elmLabel;Element;", SRC I, TXT ";Name;", SRC elmName)
+
+--[Hierarchy information]
+  elmIsPartOf                     :: Element * Message [UNI,TOT]
+  elmSeqNr                        :: Element * SeqNr [UNI]
+  elmIsAttribute                  :: Element * Element [PROP]
+  elmIsVisible                    :: Element * Element [PROP]
+  elmIsSubOf                      :: Element * Element [UNI,IRF,ASY]
+  elmAllowAdditionalProperties    :: Element * Element [PROP] MEANING "In the jsonschema/xsd export, are additional properties allowed under this element"
+
+  ROLE ExecEngine MAINTAINS "Auto set Message visibility"
+  RULE "Auto set Message visibility": I[Message] |- elmIsVisible
+  VIOLATION (TXT "{EX}InsPair;elmIsVisible;Message;", SRC I, TXT ";Message;", SRC I)
+
+--[Reference elements]
+  elmIsRef        :: Element * Element [PROP]
+  elmRefTo          :: Element * Message [UNI]
+
+  RULE "Element reference integrity 1" : elmIsSubOf;elmIsRef |- -V
+  MESSAGE "Element is either a reference to another element or has subelements, but not both"
+
+  RULE "Element reference integrity 2" : (I /\ elmRefTo;elmRefTo~);elmClassUri |- elmRefTo;elmClassUri
+  MESSAGE "Element references must be of the same type"
+
+  ROLE ExecEngine MAINTAINS "Mark elmIsRef for reference elements"
+  RULE "Mark elmIsRef for reference elements": elmRefTo;elmRefTo~ /\ I |- elmIsRef
+  VIOLATION (TXT "{EX}_;InsPair_;elmIsRef_;Element_;", SRC I, TXT "_;Element_;", SRC I)
+
+  ROLE ExecEngine MAINTAINS "Unmark elmIsRef for reference elements"
+  RULE "Unmark elmIsRef for reference elements": elmIsRef |- elmRefTo;elmRefTo~
+  VIOLATION (TXT "{EX}_;DelPair_;elmIsRef_;Element_;", SRC I, TXT "_;Element_;", SRC I)
+
+--[Lock information]
+  elmIsLocked       :: Element * Element [PROP]
+
+--[Path information]
+  -- elmPath :: Element * Path [UNI] --TOT
+  {- the RELATION elmPath is removed because it is calculated on the fly now.
+     This is because we had problems with (re)calculating and updating the right value when
+     some part of the path changes (e.g. namespace prefix, name of element or path to parent elemenet)
+     As of MariaDB 10.2.2 a recursive common table expression feature is available, which
+     allows us to query the path. This is currently implemented with a customized query for the
+     view <ElementPath>
+  -}
+
+--[Annotations]
+  elmNote           :: Element * Note
+  elmGDPRFlag       :: Element * Element [PROP] MEANING "Flag that this element may contain GDPR related information"
+  elmGDPRNote       :: Element * Note [UNI]
+
+--[Namespaces]
+  elmNamespace      :: Element * URI [UNI,TOT]
+  useMessageNsAsElmNs :: Message * Message [PROP]
+
+    ROLE ExecEngine MAINTAINS "Auto fill element namespace by message namespace"
+    RULE "Auto fill element namespace by message namespace": (I-(elmNamespace;elmNamespace~));elmIsPartOf;elmNamespace |- elmNamespace
+    VIOLATION (TXT "{EX}_;InsPair_;elmNamespace_;Element_;", SRC I, TXT "_;URI_;", TGT I)
+
+    ROLE ExecEngine MAINTAINS "Auto fill element namespace by message namespace 2"
+    RULE "Auto fill element namespace by message namespace 2": elmIsPartOf;useMessageNsAsElmNs;elmNamespace |- elmNamespace
+    VIOLATION (TXT "{EX}_;InsPair_;elmNamespace_;Element_;", SRC I, TXT "_;URI_;", TGT I)
+
+--[XML support]
+  elmXPath          :: Element * XMLPath [UNI]
+  elmExampleObject  :: Element * ExampleObject
+  
+--[Namespaces]-------------------------------------------------------------------------------------
+  CONCEPT MessageNS ""
+    CLASSIFY MessageNS ISA Namespace
+    RELATION nsMessage[MessageNS*Message] [UNI,TOT]
+    
+    IDENT MessageNS : MessageNS (nsURI, nsMessage)
+
+    ROLE ExecEngine MAINTAINS "Auto create new MessageNS 2"
+    RULE "Auto create new MessageNS 2" : elmIsPartOf~;elmIsVisible;elmNamespace |- nsMessage~;nsURI
+    VIOLATION ( TXT "{EX}_;NewStruct_;MessageNS"
+              , TXT "_;nsMessage_;MessageNS_;_NEW_;Message_;", SRC I
+              , TXT "_;nsURI_;MessageNS_;_NEW_;URI_;", TGT I
+              )
+    
+    -- No auto delete, because manually other namepaces can be added for use of eValidator
+
+    ROLE ExecEngine MAINTAINS "Cleanup orphaned MessageNS"
+    RULE "Cleanup orphaned MessageNS" : I[MessageNS] |- nsMessage;nsMessage~ -- TOT rule
+    VIOLATION ( TXT "{EX}DelAtom;MessageNS;", SRC I)
+    
+    RULE "Ident nsAbbr, nsMessage" : nsAbbr;nsAbbr~ /\ nsMessage;nsMessage~ |- I[MessageNS]
+    MESSAGE "Double prefixes are not allowed for namespace assignments"
+    VIOLATION ( TXT "Message '", SRC nsMessage;elmName, TXT "'"
+              , TXT " uses prefix '", SRC nsAbbr, TXT "'"
+              , TXT " for URI '", SRC nsURI, TXT "'"
+              )
+  
+--[Helper functions]-------------------------------------------------------------------------------
+  ROLE "ExecEngine" MAINTAINS "Auto add elmIsPartOf for I[Message]"
+  RULE "Auto add elmIsPartOf for I[Message]" : I[Message] |- elmIsPartOf
+  VIOLATION ( TXT "{EX}InsPair;elmIsPartOf;Element;", SRC I, TXT ";Message;", SRC I)
+
+  ROLE "ExecEngine" MAINTAINS "Auto add elmIsPartOf for I[Element]"
+  RULE "Auto add elmIsPartOf for I[Element]" : elmIsSubOf;elmIsPartOf |- elmIsPartOf
+  VIOLATION ( TXT "{EX}InsPair;elmIsPartOf;Element;", SRC I, TXT ";Message;", TGT I)
+
+--[Multiplicity constraints]-----------------------------------------------------------------------
+  -- FIXME: rule below is (temporarily) disabled because it causes issues when not all combinations are in population of RELATION getMultiplicity[Multiplicity]
+  -- RULE "elmMultMax greater or equal than elmMultMin" : elmMultMin |- elmMultMax;getMultiplicity
+  -- MESSAGE "The maximum multiplicity of an element MUST be greater than or equal to the minimum multiplicity"
+
+  ROLE ExecEngine MAINTAINS "Set min multiplicity for messages"
+  RULE "Set min multiplicity for messages" : I[Message] |- elmMultMin;elmMultMin~
+  VIOLATION ( TXT "{EX}InsPair;elmMultMin;Element;", SRC I, TXT ";Multiplicity;1")
+  
+  ROLE ExecEngine MAINTAINS "Set max multiplicity for messages"
+  RULE "Set max multiplicity for messages" : I[Message] |- elmMultMax;elmMultMax~
+  VIOLATION ( TXT "{EX}InsPair;elmMultMax;Element;", SRC I, TXT ";Multiplicity;1")
+
+  -- We cleanup all elements that don't have a parent (anymore) to prevent large orphaned subtrees
+  ROLE ExecEngine MAINTAINS "Cleanup orphaned tree"
+  RULE "Cleanup orphaned tree" : (I[Element]-I[Message]) |- elmIsSubOf;elmIsSubOf~
+  VIOLATION (TXT "{EX}_;DelAtom_;Element_;", SRC I[Element])
+
+  ROLE ExecEngine MAINTAINS "Cleanup subelements of element that is a reference"
+  RULE "Cleanup subelements of element that is a reference" : elmIsSubOf;elmIsRef |- -V
+  VIOLATION (TXT "{EX}_;DelAtom_;Element_;", SRC I[Element])
+  
+--[Element predecessor, i.e. previous version]-----------------------------------------------------
+  RELATION elmHasPred[Element] [UNI,ASY,IRF] MEANING "An element has a predecessor"
+  RELATION cpFromPredProcessed[Element] [PROP] MEANING "Flag to specify that information is copied from predecessor or that other cp flags are set"
+  RELATION cpExampleFromPred[Element] [PROP] MEANING "Flag to specify that examples objects needs to be copied from predecessor"
+  RELATION cpNotesFromPred[Element] [PROP] MEANING "Flag to specify that usage notes needs to be copied from predecessor"
+  RELATION cpMetadataFromPred[Element] [PROP] MEANING "Flag to specify that metadata needs to be copied from predecessor"
+
+  RULE "Element predecessor integrity" : elmHasPred;elmIsSubOf |- elmIsSubOf;elmHasPred
+
+  ROLE Beheerder MAINTAINS "Message predecessor integrity"
+  RULE "Message predecessor integrity" : hasPredecessor~;rootNode;elmHasPred |- rootNode
+  MESSAGE "The message predecessor must align with the specification version predecessor"
+  VIOLATION (
+    TXT "This is not the case for '",
+    SRC hasPredecessor~;isVersionOf;specName,
+    TXT " v",
+    SRC hasPredecessor~;versionId,
+    TXT "'"
+  )
+
+  {- NOTE! The 'Add elmHasPred' exec engine rule is disabled. With the current ways of using the wizard, including top-down json schema based and
+     bottom-up from example messages, it doesn't make sense to only look at elmPropertyUri anymore. Furthermore, looking at elmPropertyUri causes
+     issues when the predecessor parent uses this property multiple (>1) times; the exec engine doesn't terminate then.
+  -}
+  -- ROLE ExecEngine MAINTAINS "Add elmHasPred"
+  -- RULE "Add elmHasPred" : 
+  --   (elmIsVisible-elmIsLocked);elmPropertyUri;elmPropertyUri~
+  --   /\ elmIsSubOf;elmHasPred;elmIsSubOf~
+  --   |- elmHasPred
+  -- VIOLATION ( TXT "{EX}_;InsPair_;elmHasPred_;Element_;", SRC I, TXT "_;Element_;", TGT I )
+
+  ROLE ExecEngine MAINTAINS "Copy data from predecessor"
+  RULE "Copy data from predecessor": elmHasPred |- cpFromPredProcessed;elmHasPred
+  VIOLATION ( TXT "{EX}_;InsPairCond_;elmIsVisible_;Element_;", SRC I, TXT "_;Element_;", SRC I, TXT "_;", TGT elmIsVisible
+            , TXT "{EX}_;InsPairCond_;elmIsAttribute_;Element_;", SRC I, TXT "_;Element_;", SRC I, TXT "_;", TGT elmIsAttribute
+            , TXT "{EX}_;InsPair_;elmName_;Element_;", SRC I, TXT "_;Name_;", TGT elmName
+            , TXT "{EX}_;InsPair_;elmLabel_;Element_;", SRC I, TXT "_;Name_;", TGT elmLabel
+            , TXT "{EX}_;InsPair_;elmSeqNr_;Element_;", SRC I, TXT "_;SeqNr_;", TGT elmSeqNr
+            , TXT "{EX}_;InsPair_;elmDefinition_;Element_;", SRC I, TXT "_;Definition_;", TGT elmDefinition
+            , TXT "{EX}_;InsPair_;elmMultMin_;Element_;", SRC I, TXT "_;Multiplicity_;", TGT elmMultMin
+            , TXT "{EX}_;InsPair_;elmMultMax_;Element_;", SRC I, TXT "_;Multiplicity_;", TGT elmMultMax
+            , TXT "{EX}_;InsPair_;elmBR_;Element_;", SRC I, TXT "_;BusinessRule_;", TGT elmBR
+            , TXT "{EX}_;InsPair_;elmRestriction_;Element_;", SRC I, TXT "_;Restriction_;", TGT elmRestriction
+
+            , TXT "{EX}_;InsPair_;elmMinInclusive_;Element_;", SRC I, TXT "_;Float_;", TGT elmMinInclusive
+            , TXT "{EX}_;InsPair_;elmMaxInclusive_;Element_;", SRC I, TXT "_;Float_;", TGT elmMaxInclusive
+            , TXT "{EX}_;InsPair_;elmMinExclusive_;Element_;", SRC I, TXT "_;Float_;", TGT elmMinExclusive
+            , TXT "{EX}_;InsPair_;elmMaxExclusive_;Element_;", SRC I, TXT "_;Float_;", TGT elmMaxExclusive
+            , TXT "{EX}_;InsPair_;elmTotalDigits_;Element_;", SRC I, TXT "_;Integer_;", TGT elmTotalDigits
+            , TXT "{EX}_;InsPair_;elmFractionDigits_;Element_;", SRC I, TXT "_;Integer_;", TGT elmFractionDigits
+            , TXT "{EX}_;InsPair_;elmMinLength_;Element_;", SRC I, TXT "_;Integer_;", TGT elmMinLength
+            , TXT "{EX}_;InsPair_;elmMaxLength_;Element_;", SRC I, TXT "_;Integer_;", TGT elmMaxLength
+            , TXT "{EX}_;InsPair_;elmExactLength_;Element_;", SRC I, TXT "_;Integer_;", TGT elmExactLength
+            , TXT "{EX}_;InsPair_;elmTextPattern_;Element_;", SRC I, TXT "_;Regex_;", TGT elmTextPattern
+
+            , TXT "{EX}_;InsPair_;elmCodelist_;Element_;", SRC I, TXT "_;Codelist_;", TGT elmCodelist
+            , TXT "{EX}_;InsPair_;elmAllowedValues_;Element_;", SRC I, TXT "_;Value_;", TGT elmAllowedValues
+            , TXT "{EX}_;InsPair_;elmFixedValue_;Element_;", SRC I, TXT "_;Value_;", TGT elmFixedValue
+            , TXT "{EX}_;InsPair_;elmXPath_;Element_;", SRC I, TXT "_;XMLPath_;", TGT elmXPath
+            , TXT "{EX}_;InsPair_;elmExampleValue_;Element_;", SRC I, TXT "_;Value_;", TGT elmExampleValue
+            , TXT "{EX}_;InsPairCond_;elmGDPRFlag_;Element_;", SRC I, TXT "_;Element_;", SRC I, TXT "_;", TGT elmGDPRFlag
+            , TXT "{EX}_;InsPair_;elmGDPRNote_;Element_;", SRC I, TXT "_;Note_;", TGT elmGDPRNote
+            , TXT "{EX}_;InsPairCond_;elmIsRef_;Element_;", SRC I, TXT "_;Element_;", SRC I, TXT "_;", TGT elmIsRef
+            , TXT "{EX}_;InsPair_;elmRefTo_;Element_;", SRC I, TXT "_;Message_;", TGT elmRefTo
+
+            , TXT "{EX}_;InsPair_;elmPropertyUri_;Element_;", SRC I, TXT "_;URI_;", TGT elmPropertyUri
+            , TXT "{EX}_;InsPair_;elmClassUri_;Element_;", SRC I, TXT "_;URI_;", TGT elmClassUri
+            , TXT "{EX}_;InsPair_;elmBaseDatatypeUri_;Element_;", SRC I, TXT "_;URI_;", TGT elmBaseDatatypeUri
+            , TXT "{EX}_;InsPair_;elmJsonPointer_;Element_;", SRC I, TXT "_;Path_;", TGT elmJsonPointer
+            
+            -- Other copy flags, see below
+            -- We use conditional InsPair here, because otherwise the copy flag might stay raised when there is nothing copied,
+            -- which causes unexpected behavior when e.g. a usage note is added later (possibly months/years later) to the 
+            -- predecessor. This will be copied to the newer version without the user noticing it. To prevent this we use InsPairCond.
+            , TXT "{EX}_;InsPairCond_;cpExampleFromPred_;Element_;", SRC I, TXT "_;Element_;", SRC I, TXT "_;", TGT elmExampleObject -- only raise flag if there are example objects to copy
+            , TXT "{EX}_;InsPairCond_;cpNotesFromPred_;Element_;", SRC I, TXT "_;Element_;", SRC I, TXT "_;", TGT elmNote -- only raise flag if there are usage notes to copy
+            , TXT "{EX}_;InsPairCond_;cpMetadataFromPred_;Element_;", SRC I, TXT "_;Element_;", SRC I, TXT "_;", TGT aboutElement~;artefactMetadata -- only raise flag if there is metadata to copy
+            , TXT "{EX}_;InsPair_;cpFromPredProcessed_;Element_;", SRC I, TXT "_;Element_;", SRC I -- Mark as processed
+            )
+
+  ROLE ExecEngine MAINTAINS "Copy examples objects from predecessor element"
+  RULE "Copy examples objects from predecessor element": cpExampleFromPred[Element];elmHasPred;elmExampleObject |- -V
+  VIOLATION ( TXT "{EX}DelPair;cpExampleFromPred;Element;", SRC I, TXT ";Element;", SRC I
+            , TXT "{EX}InsAtom;ExampleObject"
+            , TXT "{EX}InsPair;elmExampleObject;Element;", SRC I, TXT ";ExampleObject;_NEW"
+            , TXT "{EX}InsPair;exampleObjectName;ExampleObject;_NEW;Name;", TGT exampleObjectName
+            , TXT "{EX}_;InsPair_;content_;ExampleObject_;_NEW_;CodeBlock_;", TGT content
+            )
+
+  ROLE ExecEngine MAINTAINS "Copy usage notes from predecessor element"
+  RULE "Copy usage notes from predecessor element": cpNotesFromPred[Element];elmHasPred;elmNote |- -V
+  VIOLATION ( TXT "{EX}DelPair;cpNotesFromPred;Element;", SRC I, TXT ";Element;", SRC I
+            , TXT "{EX}_;InsPair_;elmNote_;Element_;", SRC I, TXT "_;Note_;", TGT I
+            )
+
+  ROLE ExecEngine MAINTAINS "Copy metadata from predecessor element"
+  RULE "Copy metadata from predecessor element": cpMetadataFromPred[Element];elmHasPred;aboutElement~;artefactMetadata |- -V
+  VIOLATION ( TXT "{EX}DelPair;cpMetadataFromPred;Element;", SRC I, TXT ";Element;", SRC I
+            , TXT "{EX}InsAtom;Metadata"
+            , TXT "{EX}InsPair;artefactMetadata;Artefact;", SRC aboutElement~, TXT ";Metadata;_NEW"
+            , TXT "{EX}_;InsPair_;value_;Metadata_;_NEW_;MetaValue_;", TGT value
+            , TXT "{EX}_;InsPair_;key_;Metadata_;_NEW_;MetaKey_;", TGT key
+            , TXT "{EX}_;InsPair_;type_;Metadata_;_NEW_;MetadataType_;", TGT type
+            )
+
+--[Lock elements in locked versions]---------------------------------------------------------------
+  ROLE "ExecEngine" MAINTAINS "Lock message"
+  RULE "Lock message" : I[Message] /\ rootNode~;isLocked;rootNode |- elmIsLocked[Element]
+  VIOLATION ( TXT "{EX}InsPair;elmIsLocked;Element;", SRC I, TXT ";Element;", SRC I)
+  
+  ROLE "ExecEngine" MAINTAINS "Lock element"
+  RULE "Lock element" : I[Element] /\ elmIsPartOf;elmIsLocked;elmIsPartOf~ |- elmIsLocked[Element]
+  VIOLATION ( TXT "{EX}InsPair;elmIsLocked;Element;", SRC I, TXT ";Element;", SRC I)
+  
+  ROLE "Beheerder" MAINTAINS "elmIsLocked integrity 2"
+  RULE "elmIsLocked integrity 2" : elmIsLocked;elmRefTo |- elmRefTo;elmIsLocked
+  MESSAGE "There are locked elements that refer to unlocked elements/messages"
+  VIOLATION ( TXT "Element '", SRC I, TXT "' refers to "
+            , TXT "'", TGT I[Element], TXT "' which is not locked (yet)"
+            )
+
+ENDCONTEXT

@@ -1,0 +1,26 @@
+<app-flex-row>
+    @if (fileObject) {
+        <a
+            [href]="
+                [
+                    serviceOrigin,
+                    fileObject._view_?.apiPath,
+                    fileObject._id_,
+                    fileObject._view_?.fileName,
+                ].join('/')
+            "
+            download
+        >
+            <span [title]="label || fileObject._view_?.fileName">{{
+                label || fileObject._view_?.fileName
+            }}</span>
+            @if (icon) {
+                <i [class]="icon"></i>
+            } @else {
+                <i class="pi pi-fw pi-download"></i>
+            }
+        </a>
+    }
+
+    <app-ifcs-dropdown size="small" [resource]="fileObject" />
+</app-flex-row>

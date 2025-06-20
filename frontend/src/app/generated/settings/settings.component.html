@@ -1,0 +1,210 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        settings/settings.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>settings</h3>
+<!-- Box-TABS.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-tabs
+      isRootBox
+      crud="cRud"
+      [interfaceComponent]="this"
+      [resource]="resource"
+      propertyName="settings"
+      [data]="[resource.data]"
+      tgtResourceType="Account" 
+      placeholder="Add Account"
+      isUni
+      
+      
+    >
+        <ng-template tab label="notificationChannels" let-resource>
+            <!-- Box-TABLE.html -->
+            <div >
+                <app-box-table
+                    crud="CRUD"
+                    [interfaceComponent]="this"
+                    [resource]="resource"
+                    propertyName="notificationChannels"
+                    [data]="resource.notificationChannels"
+                    tgtResourceType="NotificationChannel"
+                    placeholder="Add existing NotificationChannel"
+                    
+                >
+                    <ng-template boxTableHeader>
+                        <th>id</th>
+                        <th>channelType</th>
+                        <th>email</th>
+                    </ng-template>
+                    <ng-template [boxTableRow]="resource.notificationChannels" let-resource>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.id"
+                                propertyName="id"
+                                label="id"
+                                crud="cRud"
+                                placeholder="Add NotificationChannel"
+                                tgtResourceType="NotificationChannel"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.channelType"
+                                propertyName="channelType"
+                                label="channelType"
+                                crud="cRUd"
+                                placeholder="Add NotificationChannelType"
+                                tgtResourceType="NotificationChannelType"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-ALPHANUMERIC.html -->
+                            <app-atomic-alphanumeric
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.email"
+                                propertyName="email"
+                                label="email"
+                                crud="cRUd"
+                                isUni
+                                isTot
+                            ></app-atomic-alphanumeric>
+                        </td>
+                    </ng-template>
+                </app-box-table>
+            </div>
+        </ng-template>
+        <ng-template tab label="notificationConfigs" let-resource>
+            <!-- Box-TABLE.html -->
+            <div >
+                <app-box-table
+                    crud="CRUD"
+                    [interfaceComponent]="this"
+                    [resource]="resource"
+                    propertyName="notificationConfigs"
+                    [data]="resource.notificationConfigs"
+                    tgtResourceType="NotificationConfig"
+                    placeholder="Add existing NotificationConfig"
+                    
+                >
+                    <ng-template boxTableHeader>
+                        <th>id</th>
+                        <th>level</th>
+                        <th>digest</th>
+                        <th>channel</th>
+                        <th>forProject</th>
+                        <th>isDefault</th>
+                    </ng-template>
+                    <ng-template [boxTableRow]="resource.notificationConfigs" let-resource>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.id"
+                                propertyName="id"
+                                label="id"
+                                crud="cRud"
+                                placeholder="Add NotificationConfig"
+                                tgtResourceType="NotificationConfig"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.level"
+                                propertyName="level"
+                                label="level"
+                                crud="cRUd"
+                                placeholder="Add NotificationLevelPreset"
+                                tgtResourceType="NotificationLevelPreset"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.digest"
+                                propertyName="digest"
+                                label="digest"
+                                crud="cRUd"
+                                placeholder="Add DigestType"
+                                tgtResourceType="DigestType"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.channel"
+                                propertyName="channel"
+                                label="channel"
+                                crud="cRUd"
+                                placeholder="Add NotificationChannel"
+                                tgtResourceType="NotificationChannel"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.forProject"
+                                propertyName="forProject"
+                                label="forProject"
+                                crud="cRUd"
+                                placeholder="Add Project"
+                                tgtResourceType="Project"
+                                isUni
+                                
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.isDefault"
+                                propertyName="isDefault"
+                                label="isDefault"
+                                crud="cRud"
+                                placeholder="Add NotificationConfig"
+                                tgtResourceType="NotificationConfig"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                    </ng-template>
+                </app-box-table>
+            </div>
+        </ng-template>
+    </app-box-tabs>
+</div>
+
+<ng-template #loading>
+    <app-box-tabs-loading></app-box-tabs-loading>
+</ng-template>

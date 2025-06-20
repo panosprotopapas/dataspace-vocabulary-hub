@@ -1,0 +1,10 @@
+# baseURI: https://example.com
+# prefix: test
+
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix : <https://example.com#> .
+
+:A rdfs:subClassOf :B .
+:B rdfs:subClassOf :A .
+
+:C rdfs:subClassOf :C .

@@ -1,0 +1,156 @@
+CONTEXT "SemanticTreehouse"
+
+INTERFACE "Projects" FOR User : "_SESSION";sessionProjects BOX <FORM hideLabels> 
+  [ "seqNr"             : projectSeqNr
+  , "isPublic"          : projectIsPublic
+  , "account"           : projectAccount
+  , "group"             : projectGroup
+  , "specifications"    : specProject~ BOX
+    [ "seqNr"           : specSeqNr
+    , "identifier"      : specId
+    , "name"            : specName
+    , "shortDescription": specShortDescription
+    , "description"     : specDescription
+    , "isHighlighted"   : isHighlighted
+    , "messageModel"    : I[MessageModel]
+    , "ontology"        : I[Ontology]
+    , "technicalSpec"   : I[TechnicalStandard]
+    , "externalSpec"    : I[ExternalSpecification]
+    , "taxonomy"        : I[Taxonomy]
+    , "jsonSchemaSpec"  : I[JsonSchemaSpecification]
+    , "iconFile"        : specIconFile
+    , "iconFileObject"  : specIconFileObject
+    , "versions"        : isVersionOf~;isPublished BOX
+      [ "versionId"       : versionId
+      , "status"          : versionStatus
+      , "publicationDate" : publicationDate
+      , "isPublished"     : isPublished
+      , "isHighlighted"   : isHighlighted
+      , "rootMessage"     : I[MessageModelVersion];rootNode
+      , "ontology"        : I[OntologyVersion]
+      , "technicalSpec"   : I[TechStandardVersion] BOX
+        [ "docs"          : specVersionDocumentation <FileObject>
+        ]
+      , "externalSpec"    : I[ExternalSpecificationVersion] BOX
+        [ "links" : externalSpecLinks BOX
+          [ "label" : linkLabel
+          , "url"   : linkURL
+          ]
+        ]
+      , "taxonomySpec"    : I[TaxonomyVersion]
+      , "jsonSchemaSpec"  : I[JsonSchemaSpecVersion]
+      ]
+    ]
+  ]
+
+-- All specs, whether published or not
+-- For searching/opening specs/versions directly
+API "AllSpecifications" FOR User : "_SESSION";sessionProjects;specProject~ BOX
+  [ "seqNr"           : specSeqNr
+  , "identifier"      : specId
+  , "name"            : specName
+  , "shortDescription": specShortDescription
+  , "isHighlighted"   : isHighlighted
+  , "messageModel"    : I[MessageModel]
+  , "ontology"        : I[Ontology]
+  , "technicalSpec"   : I[TechnicalStandard]
+  , "externalSpec"    : I[ExternalSpecification]
+  , "taxonomy"        : I[Taxonomy]
+  , "jsonSchemaSpec"  : I[JsonSchemaSpecification]
+  , "iconFile"        : specIconFile
+  , "iconFileObject"  : specIconFileObject
+  , "versions"        : isVersionOf~ BOX
+    [ "versionId"       : versionId
+    , "status"          : versionStatus
+    , "publicationDate" : publicationDate
+    , "isPublished"     : isPublished
+    , "isHighlighted"   : isHighlighted
+    , "rootMessage"     : I[MessageModelVersion];rootNode
+    , "ontology"        : I[OntologyVersion]
+    , "technicalSpec"   : I[TechStandardVersion] BOX
+      [ "docs"          : specVersionDocumentation <FileObject>
+      ]
+    , "externalSpec"    : I[ExternalSpecificationVersion] BOX
+      [ "links" : externalSpecLinks BOX
+        [ "label" : linkLabel
+        , "url"   : linkURL
+        ]
+      ]
+    , "taxonomySpec"    : I[TaxonomyVersion]
+    , "jsonSchemaSpec"  : I[JsonSchemaSpecVersion]
+    ]
+  ]
+
+API "Project" : I[Project] /\ sessionProjects~;"_SESSION";sessionProjects BOX
+  [ "labels" : project[LabelObject*Project]~ BOX
+    [ "id"          : I
+    , "label"       : label
+    , "description" : description
+    , "color"       : color
+    ]
+  ]
+
+INTERFACE "Edit project" FOR "Administrator" : I[Project] cRud BOX <FORM showNavMenu>
+  [ "Name"          : projectName           cRUd
+  , "Is public"     : projectIsPublic       cRUd
+  , "Group"         : projectGroup          cRUd
+  , "Account"       : projectAccount        cRUd
+  , "Specifications"  : specProject~          cRud BOX <TABLE sortable sortBy="Order" order="asc">
+    [ "Specification" : I                     cRud <SpecificationLink>
+    , "Identifier"    : specId                cRud
+    , "Order"         : specSeqNr             cRUd
+    , "Highlighted "  : isHighlighted         cRUd
+    ]
+  , "Meta data types" : project[MetadataType*Project]~ CRuD BOX <TABLE sortable sortBy="Key" order="asc">
+    [ "Key"         : key                   cRUd
+    , "Label"       : label                 cRUd
+    , "Description" : description           cRUd
+    , "Order"       : seqNr                 cRUd
+    ]
+  , "Labels" : project[LabelObject*Project]~ CRuD BOX <TABLE sortable sortBy="Label" order="asc">
+    [ "Label"       : label                 cRUd
+    , "Description" : description           cRUd
+    , "Color"       : color                 cRUd
+    ]
+  ]
+
+-- TODO: This interface can be merged with interface "Projects" as defined above. This reduces maintenance costs
+API "ProjectsCatalog" FOR User : "_SESSION";sessionProjects BOX
+  [ "seqNr"             : projectSeqNr
+  , "id"                : I
+  , "name"              : projectName
+  , "accountName"       : projectAccount;accDisplayName
+  , "groupName"         : projectGroup;grpName
+  , "specifications"    : specProject~ BOX
+    [ "id"              : I[Specification]
+    , "message"         : I[MessageModel]
+    , "ontology"        : I[Ontology]
+    , "technicalSpec"   : I[TechnicalStandard]
+    , "externalSpec"    : I[ExternalSpecification]
+    , "taxonomySpec"    : I[Taxonomy]
+    , "jsonSchemaSpec"  : I[JsonSchemaSpecification]
+    , "seqNr"           : specSeqNr
+    , "specId"          : specId
+    , "name"            : specName
+    , "shortDescription": specShortDescription
+    , "description"     : specDescription
+    , "versions"        : isVersionOf~;isPublished BOX
+      [ 
+        "id"              : I[SpecVersion]
+      , "versionId"       : versionId
+      , "status"          : versionStatus
+      , "publicationDate" : publicationDate
+      , "isPublished"     : isPublished
+      -- Type differentiation.
+      , "message"         : I[MessageModelVersion]
+      , "messageRootNode" : I[MessageModelVersion];rootNode
+      , "ontology"        : I[OntologyVersion]
+      , "technicalSpec"   : I[TechStandardVersion]
+      , "externalSpec"    : I[ExternalSpecificationVersion]
+      , "taxonomySpec"    : I[TaxonomyVersion]
+      , "jsonSchemaSpec"  : I[JsonSchemaSpecVersion]
+      ]
+    ]
+  ]
+
+ENDCONTEXT

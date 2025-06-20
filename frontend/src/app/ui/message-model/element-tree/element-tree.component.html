@@ -1,0 +1,228 @@
+@if (mode() === "primary-tree") {
+    <div class="header primary">
+        @if (messageModel() && root()) {
+            <!-- TODO: icon here when backend data has it -->
+
+            <div class="label">
+                {{ messageModel()!._label_ }}
+            </div>
+
+            <select (change)="onChangeVersion($event)" class="p-input">
+                @for (version of versionsWithTree; track version) {
+                    <option
+                        [value]="version.Message_32_model?._id_"
+                        [selected]="
+                            version.Version._id_ === root()!.data.msgInfo?.messageModelVersion
+                        "
+                    >
+                        {{ version.Version._label_ }}
+                    </option>
+                }
+            </select>
+
+            <div class="buttons">
+                <app-pane-draggable-handle />
+            </div>
+
+            @if (loading) {
+                <div class="spinner"></div>
+            }
+        }
+    </div>
+}
+
+<!-- Secondary tree header -->
+@if (mode() === "secondary-tree") {
+    <div class="header secondary">
+        @if (loading) {
+            <div class="spinner"></div>
+        }
+
+        @if (root(); as root) {
+            <div class="label">
+                {{ root.data.msgInfo?.modelName }}
+            </div>
+
+            <div>
+                {{ root.data.msgInfo?.versionId }}
+            </div>
+
+            <div class="buttons">
+                <app-pane-draggable-handle />
+
+                <button
+                    type="button"
+                    pButton
+                    class="close-btn p-button-rounded p-button-text p-button-icon-only p-button-sm"
+                    icon="pi pi-times-circle"
+                    (click)="closeClicked.emit()"
+                ></button>
+            </div>
+        }
+    </div>
+}
+
+<!-- Filters -->
+<div class="filter-row">
+    <app-search-input
+        [(query)]="options.searchQuery"
+        (keyup)="searchKeyUp($event)"
+    ></app-search-input>
+
+    <button
+        type="button"
+        pButton
+        class="more-btn p-button-rounded p-button-text p-button-icon-only p-button-sm"
+        icon="pi pi-filter"
+        (click)="dropdown.toggle($event)"
+    ></button>
+
+    <!-- Dropdown -->
+    <p-overlayPanel #dropdown>
+        <ng-template pTemplate>
+            <div class="dropdown">
+                <button type="button" (click)="expandAll()">
+                    <img src="/assets/images/message-model/expand-all.svg" />
+                    <span i18n>Expand all</span>
+                </button>
+
+                <button type="button" (click)="collapseAll()">
+                    <img src="/assets/images/message-model/collapse-all.svg" />
+                    <span i18n>Collapse all</span>
+                </button>
+
+                <hr />
+
+                <label for="show-name">
+                    <input type="checkbox" id="show-name" [(ngModel)]="options.showName" i18n />
+                    Show name instead of label
+                </label>
+
+                <label for="only-mandatory">
+                    <input
+                        type="checkbox"
+                        id="only-mandatory"
+                        [(ngModel)]="options.onlyMandatory"
+                        i18n
+                    />
+                    Show only mandatory
+                </label>
+
+                <label for="only-gdpr">
+                    <input type="checkbox" id="only-gdpr" [(ngModel)]="options.onlyGDRP" />
+                    <ng-container i18n> Show only GDPR flagged </ng-container>
+                    (<i class="pi pi-fw pi-user"></i>)
+                </label>
+
+                <label for="highlight-mapped">
+                    <input
+                        type="checkbox"
+                        id="highlight-mapped"
+                        [(ngModel)]="options.highlightMapped"
+                    />
+                    <ng-container i18n>Highlight mapped elements</ng-container>
+                </label>
+
+                <label for="only-open-issues">
+                    <input
+                        type="checkbox"
+                        id="only-open-issues"
+                        [(ngModel)]="options.onlyOpenIssues"
+                    />
+                    <ng-container i18n>Show only with open comments/issues</ng-container>
+                    (<i class="pi pi-fw pi-comments"></i>)
+                </label>
+
+                @if (isPrimary && isEditor()) {
+                    <label for="show-used-properties">
+                        <input
+                            type="checkbox"
+                            id="show-used-properties"
+                            [(ngModel)]="options.showUsedProperties"
+                        />
+                        <ng-container i18n>Show used properties</ng-container>
+                    </label>
+                }
+
+                <label for="show-target-class">
+                    <input
+                        type="checkbox"
+                        id="show-target-class"
+                        [(ngModel)]="options.showTargetClass"
+                    />
+                    <ng-container i18n>Show property target class</ng-container>
+                </label>
+
+                @if (this.project(); as project) {
+                    <hr />
+
+                    <button
+                        class="labels-button"
+                        type="button"
+                        (click)="labelsDropdown.toggle($event)"
+                    >
+                        <span class="grow" i18n>Labels</span>
+                        <i class="pi pi-chevron-right"></i>
+                    </button>
+
+                    <p-overlayPanel #labelsDropdown>
+                        <div class="labels">
+                            @for (label of project.labels; track label) {
+                                <label [for]="'label_' + label.id" class="label">
+                                    <input
+                                        type="checkbox"
+                                        [id]="'label_' + label.id"
+                                        [ngModel]="options.onlyWithLabels.includes(label.id)"
+                                        (ngModelChange)="options.toggleOnlyWithLabel(label.id)"
+                                    />
+                                    <span
+                                        class="pill"
+                                        [style]="'background-color: ' + label.color + ';'"
+                                        >{{ label.label }}</span
+                                    >
+                                </label>
+                            }
+                        </div>
+                    </p-overlayPanel>
+                }
+
+                <hr />
+
+                @if (!isEditor() && auth.isAccessible("Edit_32_element")) {
+                    <a
+                        [routerLink]="['/message-model/wizard/step-2', messageId()]"
+                        [queryParams]="activatedRoute.snapshot.queryParams"
+                    >
+                        <i class="pi pi-fw pi-file-edit"></i>
+                        <span i18n>Edit message</span>
+                    </a>
+                }
+
+                @if (isEditor()) {
+                    <a
+                        [routerLink]="['/message-model-tree/', messageId()]"
+                        [queryParams]="activatedRoute.snapshot.queryParams"
+                    >
+                        <i class="pi pi-fw pi-caret-right"></i>
+                        <span i18n>Tree view</span>
+                    </a>
+                }
+            </div>
+        </ng-template>
+    </p-overlayPanel>
+</div>
+
+@if (root(); as root) {
+    <app-element-leaf
+        class="elements"
+        [element]="root"
+        [options]="options"
+        [mode]="mode()"
+        [treeComponent]="this"
+        (selectElement)="selectElement.emit($event)"
+        (addSubElementEmitter)="addSubElementEmitter.emit($event)"
+        (leafDrop)="leafDrop.emit($event)"
+    ></app-element-leaf>
+}
+
+<app-h-drag-btn (dragChange)="onDragChange($event)"></app-h-drag-btn>

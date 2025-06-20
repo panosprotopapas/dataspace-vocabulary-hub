@@ -1,0 +1,6 @@
+@use "../../../../styles/abstracts" as *;
+
+header {
+  @include flex-row(10px);
+  justify-content: flex-end;
+}

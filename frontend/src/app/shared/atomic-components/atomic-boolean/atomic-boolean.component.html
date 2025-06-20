@@ -1,0 +1,33 @@
+@if (canRead() && isUni) {
+    <div>
+        <ng-container *ngTemplateOutlet="cRUdUni"> </ng-container>
+    </div>
+}
+
+@if (canRead() && !isUni) {
+    <div>
+        <ng-container *ngTemplateOutlet="cRUd"> </ng-container>
+    </div>
+}
+
+@if (!canRead()) {
+    <div>
+        <ng-container *ngTemplateOutlet="crud"> </ng-container>
+    </div>
+}
+
+<ng-template #cRUdUni>
+    <p-inputSwitch
+        [(ngModel)]="resource[propertyName]"
+        [disabled]="!canUpdate()"
+        (onChange)="updateValue()"
+    ></p-inputSwitch>
+</ng-template>
+
+<ng-template #cRUd>
+    <p>Non-uni boolean not implemented</p>
+</ng-template>
+
+<ng-template #crud>
+    <span><i>Boolean is not readable</i></span>
+</ng-template>

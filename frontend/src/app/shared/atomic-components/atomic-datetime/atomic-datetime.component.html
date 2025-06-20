@@ -1,0 +1,76 @@
+@if (canRead() && !canUpdate()) {
+    <div>
+        <ng-container *ngTemplateOutlet="cRud"> </ng-container>
+    </div>
+}
+
+@if (canRead() && canUpdate() && isUni) {
+    <div>
+        <ng-container *ngTemplateOutlet="cRUdUni"> </ng-container>
+    </div>
+}
+
+@if (canRead() && canUpdate() && !isUni) {
+    <div>
+        <ng-container *ngTemplateOutlet="cRUd"> </ng-container>
+    </div>
+}
+
+@if (!canRead()) {
+    <div>
+        <ng-container *ngTemplateOutlet="crud"> </ng-container>
+    </div>
+}
+
+<ng-template #cRUdUni>
+    <p-calendar
+        [showClear]="!isTot"
+        [dateFormat]="format"
+        dataType="string"
+        [(ngModel)]="resource[propertyName]"
+        (onSelect)="dirty = true; updateValue()"
+        (onClear)="dirty = true; updateValue()"
+        (onInput)="dirty = true"
+        (onBlur)="updateValue()"
+    ></p-calendar>
+</ng-template>
+
+<ng-template #cRUd>
+    @for (date of data; track date; let i = $index) {
+        <div>
+            <div
+                class="pi pi-fw pi-minus"
+                (click)="removeItem(i)"
+                pTooltip="Remove"
+                tooltipPosition="left"
+                style="color: red; padding-bottom: 9px; cursor: pointer"
+            ></div>
+
+            <span style="padding-left: 9px">
+                {{ date | date: "yyyy-MM-dd HH:mm" }}
+            </span>
+        </div>
+    }
+
+    <div class="p-inputgroup">
+        <p-calendar
+            dataType="string"
+            [readonlyInput]="true"
+            [dateFormat]="format"
+            [(ngModel)]="newValue"
+            (onSelect)="addValue()"
+            [required]="isNewItemInputRequired()"
+            [disabled]="isNewItemInputDisabled()"
+        ></p-calendar>
+    </div>
+</ng-template>
+
+<ng-template #cRud>
+    @for (date of data; track date) {
+        <div class="wordwrap">{{ date | date: "yyyy-MM-dd HH:mm" }}</div>
+    }
+</ng-template>
+
+<ng-template #crud>
+    <span><i>Date is not readable</i></span>
+</ng-template>

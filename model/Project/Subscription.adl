@@ -1,0 +1,40 @@
+CONTEXT "SemanticTreehouse"
+
+-- Subscription types
+CONCEPT SubscriptionType ""
+  IDENT SubscriptionType : SubscriptionType (id)
+  VIEW SubscriptionType : SubscriptionType (label)
+
+RELATION community[SubscriptionType*Community] [UNI,TOT]
+RELATION id[SubscriptionType*Identifier] [UNI,TOT]
+  REPRESENT Identifier TYPE ALPHANUMERIC
+RELATION label[SubscriptionType*Label] [UNI,TOT]
+RELATION subscriptionTypeRole[SubscriptionType*Role] [UNI]
+RELATION subscriptionTypeGroup[SubscriptionType*Group]
+-- RELATION subscriptionTypeFeature[SubscriptionType*Feature] -- TODO for later when features are introduced
+
+-- Subscriptions
+CONCEPT Subscription ""
+
+RELATION type[Subscription*SubscriptionType] [UNI,TOT]
+RELATION account[Subscription*Account] [UNI,TOT]
+RELATION startDateTime[Subscription*DateTime] [UNI,TOT]
+RELATION endDateTime[Subscription*DateTime] [UNI]
+
+-- Manage subscriptions
+RELATION accountSubscription[Account*Identifier] -- Helper relation to allow for easy insert/removal of subscriptions
+
+ROLE ExecEngine MAINTAINS "Create subscription"
+RULE "Create subscription": accountSubscription;id~
+    |- account[Subscription*Account]~;(I-(endDateTime;endDateTime~));type
+VIOLATION ( TXT "{EX}InsAtom;Subscription"
+          , TXT "{EX}InsPair;account;Subscription;_NEW;Account;", SRC I
+          , TXT "{EX}InsPair;type;Subscription;_NEW;SubscriptionType;", TGT I
+          , TXT "{EX}InsPair;startDateTime;Subscription;_NEW;DateTime;{php}date(DATE_ISO8601)"
+          )
+
+ROLE ExecEngine MAINTAINS "End subscription"
+RULE "End subscription": (I-(endDateTime;endDateTime~));type;id |- account[Subscription*Account];accountSubscription
+VIOLATION ( TXT "{EX}InsPair;endDateTime;Subscription;", SRC I, TXT ";DateTime;{php}date(DATE_ISO8601)" )
+
+ENDCONTEXT

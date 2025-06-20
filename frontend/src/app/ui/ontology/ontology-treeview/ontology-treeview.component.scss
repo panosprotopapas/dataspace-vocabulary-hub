@@ -1,0 +1,12 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-row;
+  height: 100%;
+  overflow-y: hidden;
+  overflow-x: auto;
+
+  > * {
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,12 @@
+#!/bin/bash
+
+cd $(dirname $BASH_SOURCE)
+
+# Make all scripts executable.
+chmod +x scripts/*
+
+# Copy .env.example to .env, if it doesn't exist yet
+test -f .env || cp .env.example .env
+
+# Build all relevant docker images.
+docker compose --profile '*' build

@@ -1,0 +1,1 @@
+SELECT COUNT(*) as "Number of elements" FROM Element;

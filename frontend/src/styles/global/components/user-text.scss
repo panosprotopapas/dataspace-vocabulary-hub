@@ -1,0 +1,96 @@
+@use "../../abstracts" as *;
+
+@mixin headers {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @content;
+  }
+}
+
+/**
+ * Text that was written by the user, for example via rich text editor, that
+ * should have a good readable default styling.
+ * It uses block level layout (not flex) so that images etc can float.
+ */
+.user-text {
+  /* Only top margins, so that they can depend on what came before using `+` */
+  line-height: 1.5;
+  @include clip-child-margins;
+
+  h1 {
+    font-size: 2em;
+  }
+  h2 {
+    font-size: 1.6em;
+  }
+  h3 {
+    font-size: 1.3em;
+  }
+  h4,
+  h5,
+  h6 {
+    font-size: 1.1em;
+  }
+
+  @include headers {
+    margin: 1em 0 0;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 1em 0 0;
+  }
+
+  strong + p {
+    margin-top: 0.5em;
+  }
+
+  @include headers {
+    & + p {
+      margin-top: 5px;
+    }
+  }
+
+  ol,
+  ul {
+    margin: 1em 0 0;
+    padding-left: 40px;
+  }
+
+  li,
+  li > ol,
+  li > ul {
+    margin-top: 0.5em;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  table {
+    margin: 1em 0 0;
+    border-collapse: collapse;
+
+    th,
+    td {
+      border-bottom: 1px solid var(--grey-300);
+      padding: 2px 5px;
+    }
+
+    tbody tr:last-child {
+      th,
+      td {
+        border-bottom: none;
+      }
+    }
+  }
+
+  pre {
+    // Code lines are often quite long and don't wrap, so use overflow
+    overflow: scroll;
+  }
+}

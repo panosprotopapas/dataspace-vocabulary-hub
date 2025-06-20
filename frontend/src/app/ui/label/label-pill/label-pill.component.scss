@@ -1,0 +1,12 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  display: flex;
+}
+
+.label-pill {
+  border-radius: 30px;
+  padding: 2px 7px 3px;
+  border-radius: 20px;
+  font-size: 11px;
+}

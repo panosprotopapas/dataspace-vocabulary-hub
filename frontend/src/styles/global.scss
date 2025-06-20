@@ -1,0 +1,18 @@
+@import "global/modern-normalize";
+@import "global/reset";
+@import "global/prime-theme";
+@import "global/ckeditor";
+
+@import "global/components/spinner";
+@import "global/components/break-word";
+@import "global/components/user-text";
+
+@import "global/theme-default";
+@import "global/theme";
+
+.view-multiplicity,
+.view-seq-nr {
+  input {
+    max-width: 50px;
+  }
+}

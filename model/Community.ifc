@@ -1,0 +1,198 @@
+CONTEXT "SemanticTreehouse"
+
+  VIEW "GroupName"     : Group DEFAULT {name : grpName} ENDVIEW
+  VIEW "Meeting"       : Meeting DEFAULT {grp : meetingGrp;grpName, txt1 : TXT " - Meeting ", nr : meetingSeqNr } ENDVIEW
+  VIEW "GroupMember"   : GroupMembership
+    { firstName : memberFirstName
+    , txt1 : TXT " "
+    , lastName : memberLastName
+    , txt2 : TXT " ("
+    , org : memberOrgAbbrName
+    , txt3 : TXT ")"
+    } ENDVIEW
+  VIEW "MeetingMember" : MeetingMember
+    { firstName : memberFirstName
+    , txt1 : TXT " "
+    , lastName : memberLastName
+    , txt2 : TXT " ("
+    , org : memberOrgAbbrName
+    , txt3 : TXT ")"
+    } ENDVIEW
+  VIEW "InGroup" : MeetingMember HTML TEMPLATE "View-Checkbox.html" ENDVIEW
+
+INTERFACE "Community portal" FOR "User" : "_SESSION"[SESSION];sessionAccount BOX <TABS>
+  [ "My groups"           : repAccount~;active;member~;active;group BOX <TABLE sortable sortBy="Group" order="asc">
+    [ "Group"             : I
+    , "Active"            : grpActive
+    , "Projects"          : projectGroup~
+    , "Meetings"          : meetingGrp~ BOX <TABLE sortable sortBy="Date" order="desc">
+      [ "Meeting"         : I
+      , "Date"            : meetingDate
+      , "Location"        : meetingLocation
+      ]
+    ]
+  , "My organizations"    : repAccount~;active;repOrg BOX <FORM showNavMenu>
+    [ "Organization"      : orgFullName
+    , "Members"           : repOrg~ BOX <TABLE sortable sortBy="Name" order="asc">
+      [ "Name"            : I <PersonFullName>
+      , "Role"            : repRole
+      , "Active"          : active
+      ]
+    , "Groups"            : repOrg~;member~ BOX <TABLE sortable sortBy="Group" order="asc">
+      [ "Group"           : group;grpName
+      , "Representative"  : member <PersonFullName>
+      , "Role"            : role
+      , "Active"          : active
+      ]
+    ]
+  ]
+
+INTERFACE "Groups" FOR "User" : "_SESSION"[SESSION] BOX <FORM>
+  [ "My groups" : sessionAccount;repAccount~;active;member~;active;group    -- Active group membership access
+                  \/ sessionActiveRoles;"Administrator";V[Role*Group]       -- Admin access
+                  \/ sessionAccount;account[Subscription*Account]~;(I-(endDateTime;endDateTime~));type;subscriptionTypeGroup -- Subscription access
+    BOX <TABLE sortable sortBy="Active" order="desc">
+    [ "Group"               : I <GroupName>
+    , "Active"              : grpActive
+    , "Meetings"            : meetingGrp~ BOX <TABLE sortable sortBy="Date" order="desc"> -- needed in new frontend to display meeting count
+      -- data about meetings needed to display upcoming meeting
+      [ "Meeting"           : I
+      , "Date"              : meetingDate
+      , "Location"          : meetingLocation
+      ]
+    , "Group members"       : group~;active[GroupMembership] BOX <TABLE sortable sortBy="Name" order="asc" hideOnNoRecords> -- needed in new frontend to display member count
+      [ "Name"              : member <PersonFullName>
+      ]
+    ]
+  , "All groups" : V[SESSION*Group] BOX <TABLE sortable sortBy="Group" order="asc">
+    [ "Group"               : grpName
+    , "Active"              : grpActive
+    ]
+  ]
+
+INTERFACE "Group" FOR "User" : I[Group] /\ V[Group*SESSION];"_SESSION"[SESSION];
+        (  sessionAccount;repAccount~;active;member~;active;group         -- Active group membership access
+        \/ sessionActiveRoles;"Administrator";V[Role*Group]               -- Admin access
+        \/ sessionAccount;account[Subscription*Account]~;(I-(endDateTime;endDateTime~));type;subscriptionTypeGroup -- Subscription access
+        )
+  BOX <FORM hideLabels>
+  [ "Info"                  : I BOX <FORM showNavMenu>
+    [ "Group"               : I
+    , "Projects"            : projectGroup~
+    , "Open action points"  : meetingGrp~;apMeeting~;(I-apDone) BOX <TABLE sortable sortBy="Due_32_date" order="desc" hideOnNoRecords>
+      [ "Action point"      : apDescription
+      , "Due date"          : apDueDate
+      , "For all"           : apForAllGrpMembers
+      , "Owner"             : apOwner <Representative>
+      , "Done"              : apDone
+      ]
+    ]
+  , "Tabs"                  : I BOX <TABS>
+    [ "Meetings"            : meetingGrp~ BOX <TABLE sortable sortBy="Date" order="desc">
+      [ "Meeting"           : I
+      , "Date"              : meetingDate
+      , "Location"          : meetingLocation
+      , "Documents"         : meetingAgenda \/ meetingMinutes
+      , "Issues"            : meetingIssue BOX
+        [ "iid"               : iid
+        , "title"             : title
+        , "isOpen"            : isOpen
+        ]
+      ]
+    , "Group members"       : group~;active[GroupMembership] BOX <TABLE sortable sortBy="Organization" order="asc" hideOnNoRecords>
+      [ "Organization"      : member;repOrg
+      , "Name"              : member <PersonFullName>
+      , "Email"             : member[GroupMembership*Representative];personEmailaddress
+      , "Role"              : role
+      ]
+    ]
+  ]
+
+--[Beheerder INTERFACES]---------------------------------------------------------------------------
+INTERFACE "Edit group" FOR "Beheerder" : I[Group] CRuD BOX <TABS showNavMenu>
+  [ "Group"             : I BOX <FORM>
+    [ "Group name"          : grpName           cRUd
+    , "Active"              : grpActive         cRUd
+    , "Projects"            : projectGroup~     CRuD BOX <TABLE sortable sortBy="Project" order="asc"> -- don't allow for crUd (update) here, because then a group can take over ownership of an existing project
+      [ "Project"           : I                 cRud
+      , "Name"              : projectName       cRUd
+      , "Is public"         : projectIsPublic   cRUd
+      ]
+    , "Action points"       : meetingGrp~;apMeeting~ cRuD BOX <TABLE sortable sortBy="Due_32_date" order="desc">
+      [ "Action point"          : apDescription cRud
+      , "Due date"              : apDueDate     cRUd
+      , "Owner"                 : I             cRud BOX <SELECT>
+        [ "selectFrom"          : apMeeting;meetingGrp;group~;active;member cRud <Representative>  -- population from which the user can make a selection.
+        , "setRelation"         : apOwner       cRUd                      -- If the relation is [UNI], a newly selected object will replace the existing population.
+        , "emptyOption"         : TXT "- Add group member -"              -- Text that shows when nothing is selected yet.
+        , "noOptionsTxt"        : TXT "No group members to select from"   -- Text shown when there are no options to select
+        ]
+      , "Done?"                 : apDone        cRUd
+      ]
+    ]
+  , "Members"                : I BOX <FORM>
+    [ "Add representative"   : addGroupMember   cRUd
+    , "Group memberships"    : group~           cRuD BOX <TABLE sortable sortBy="Member" order="asc"> -- don't create new members with this relation directly (use 'addGroupMember')
+      [ "Member"             : I                cRud <GroupMember>
+      , "Function"           : role             cRUd
+      , "Roles"              : groupMembershipRoles cRUd 
+      , "Active"             : active           cRud
+      , "Started"            : tsAdded          cRud <DateOnly>
+      , "Deactivated on"     : tsRemoved        cRud <DateOnly>
+      , "Deactivate"         : removeRequest    cRUd -- TODO: add button template for this removeRequest in combination with tsRemoved above
+      , "Linked representative" : member        cRud <Representative>
+      ]
+    ]
+  , "Meetings"          : meetingGrp~         CRuD BOX <TABLE sortable sortBy="Date" order="desc">
+    [ "Meeting"               : I               cRud
+    , "Number"                : meetingSeqNr    cRUd
+    , "Date"                  : meetingDate     cRUd
+    , "Location"              : meetingLocation cRUd
+    ]
+  , "Subscription access"     : subscriptionTypeGroup~ cRud BOX <TABLE sortable>
+    [ "Subscription type"     : I
+    , "Id"                    : id
+    , "Label"                 : label
+    , "Role"                  : subscriptionTypeRole
+    ]
+  ]
+
+INTERFACE "Edit meeting" FOR "Beheerder"  : I[Meeting] cRuD BOX <TABS showNavMenu>
+  [ "Details"            : I                  cRud BOX <FORM>
+    [ "Group"            : meetingGrp         cRud
+    , "Date"             : meetingDate        cRUd
+    , "Location"         : meetingLocation    cRUd
+    ]
+  , "Agenda"             : I                  cRud BOX <FORM>
+    [ "Meeting agenda"   : meetingAgenda      CRUd
+    , "Issues"           : meetingIssue       cRUd
+    ]
+  , "Presence"           : I                  cRud BOX <FORM>
+    [ "Add representative" : addMeetingMember cRUd <Representative>
+    , "Add all group members" : addAllGroupMembers cRUd
+    , "Presence"         : meeting[MeetingMember*Meeting]~ cRuD BOX <TABLE sortable sortBy="Member" order="asc">
+      [ "Member"         : I                  cRud <MeetingMember>
+      , "Present"        : present            cRUd
+      , "Linked representative" : member      cRud <Representative>
+      , "In group?"      : meeting;meetingGrp;group~;member;member~ /\ I <InGroup>
+      ]
+    ]
+  , "Report"             : I                  cRud BOX <FORM>
+    [ "Meeting minutes"  : meetingMinutes     CRUd
+    , "Action points"    : apMeeting~         CRuD BOX <TABLE sortable sortBy="Due_32_date" order="desc">
+      [ "AP"             : apDescription      cRUd
+      , "Due date"       : apDueDate          cRUd
+      , "For all"        : apForAllGrpMembers cRUd
+      , "Owner"          : I                  cRud BOX <SELECT>
+        [ "selectFrom"   : apMeeting;meetingGrp;group~;active;member cRud <Representative>  -- population from which the user can make a selection.
+        , "setRelation"  : apOwner            cRUd                 -- If the relation is [UNI], a newly selected object will replace the existing population.
+        , "emptyOption"  : TXT "- Add group member -"              -- Text that shows when nothing is selected yet.
+        , "noOptionsTxt" : TXT "No group members to select from"   -- Text shown when there are no options to select
+        ]
+      , "Done?"          : apDone             cRUd
+      , "Date created"   : apDateCreated
+      ]
+    ]
+  ]
+
+ENDCONTEXT

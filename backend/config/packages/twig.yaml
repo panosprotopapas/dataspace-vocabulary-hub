@@ -1,0 +1,9 @@
+twig:
+    file_name_pattern: '*.twig'
+    default_path: '%kernel.project_dir%/src/symfony_templates'
+    paths:
+        '%kernel.project_dir%/src/symfony_templates/email': 'email_images'
+
+when@test:
+    twig:
+        strict_variables: true

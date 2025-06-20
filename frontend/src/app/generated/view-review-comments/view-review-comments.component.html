@@ -1,0 +1,221 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        view-review-comments/view-review-comments.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>View review comments</h3>
+<!-- Box-TABLE.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-table
+        isRootBox
+        crud="cRud"
+        [interfaceComponent]="this"
+        [resource]="resource"
+        propertyName="View_32_review_32_comments"
+        [data]="resource.data"
+        tgtResourceType="DiscussionPost"
+        placeholder="Add existing DiscussionPost"
+        sortable sortBy="_sortValues_.Date" sortOrder="desc"
+        
+    >
+        <ng-template boxTableHeader>
+            <th pSortableColumn="_sortValues_.Id">
+                <span>Id</span>
+                <p-sortIcon field="_sortValues_.Id"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.About">
+                <span>About</span>
+                <p-sortIcon field="_sortValues_.About"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Comment">
+                <span>Comment</span>
+                <p-sortIcon field="_sortValues_.Comment"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.By">
+                <span>By</span>
+                <p-sortIcon field="_sortValues_.By"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Date">
+                <span>Date</span>
+                <p-sortIcon field="_sortValues_.Date"></p-sortIcon>
+            </th>
+            <th>Replies</th>
+            <th pSortableColumn="_sortValues_.Processed">
+                <span>Processed</span>
+                <p-sortIcon field="_sortValues_.Processed"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Edit">
+                <span>Edit</span>
+                <p-sortIcon field="_sortValues_.Edit"></p-sortIcon>
+            </th>
+        </ng-template>
+        <ng-template [boxTableRow]="resource.data" let-resource>
+            <td>
+                <!-- Atomic-INTEGER.html -->
+                <app-atomic-integer
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Id"
+                    propertyName="Id"
+                    label="Id"
+                    crud="cRud"
+                    isUni
+                    isTot
+                ></app-atomic-integer>
+            </td>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.About"
+                    propertyName="About"
+                    label="About"
+                    crud="cRud"
+                    placeholder="Add Artefact"
+                    tgtResourceType="Artefact"
+                    isUni
+                    
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-BIGALPHANUMERIC.html -->
+                <app-atomic-bigalphanumeric
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Comment"
+                    propertyName="Comment"
+                    label="Comment"
+                    crud="cRud"
+                    isUni
+                    
+                ></app-atomic-bigalphanumeric>
+            </td>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.By"
+                    propertyName="By"
+                    label="By"
+                    crud="cRud"
+                    placeholder="Add Account"
+                    tgtResourceType="Account"
+                    isUni
+                    isTot
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-DATE.html -->
+                <app-atomic-date
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Date"
+                    propertyName="Date"
+                    label="Date"
+                    crud="cRud"
+                    isUni
+                    isTot
+                ></app-atomic-date>
+            </td>
+            <td>
+                <!-- Box-TABLE.html -->
+                <div >
+                    <app-box-table
+                        crud="cRud"
+                        [interfaceComponent]="this"
+                        [resource]="resource"
+                        propertyName="Replies"
+                        [data]="resource.Replies"
+                        tgtResourceType="DiscussionPost"
+                        placeholder="Add existing DiscussionPost"
+                        
+                    >
+                        <ng-template boxTableHeader>
+                            <th>Comment</th>
+                            <th>By</th>
+                            <th>Date</th>
+                        </ng-template>
+                        <ng-template [boxTableRow]="resource.Replies" let-resource>
+                            <td>
+                                <!-- Atomic-BIGALPHANUMERIC.html -->
+                                <app-atomic-bigalphanumeric
+                                    [resource]="resource"
+                                    [interfaceComponent]="this"
+                                    [property]="resource.Comment"
+                                    propertyName="Comment"
+                                    label="Comment"
+                                    crud="cRud"
+                                    isUni
+                                    
+                                ></app-atomic-bigalphanumeric>
+                            </td>
+                            <td>
+                                <!-- Atomic-OBJECT.html -->
+                                <app-atomic-object
+                                    [resource]="resource"
+                                    [interfaceComponent]="this"
+                                    [property]="resource.By"
+                                    propertyName="By"
+                                    label="By"
+                                    crud="cRud"
+                                    placeholder="Add Account"
+                                    tgtResourceType="Account"
+                                    isUni
+                                    isTot
+                                ></app-atomic-object>
+                            </td>
+                            <td>
+                                <!-- Atomic-DATE.html -->
+                                <app-atomic-date
+                                    [resource]="resource"
+                                    [interfaceComponent]="this"
+                                    [property]="resource.Date"
+                                    propertyName="Date"
+                                    label="Date"
+                                    crud="cRud"
+                                    isUni
+                                    isTot
+                                ></app-atomic-date>
+                            </td>
+                        </ng-template>
+                    </app-box-table>
+                </div>
+            </td>
+            <td>
+                <!-- View-PROPERTY.html -->
+                <app-atomic-boolean
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Processed"
+                    propertyName="Processed"
+                    label="Processed"
+                    crud="cRud"
+                    isUni
+                    
+                ></app-atomic-boolean>
+            </td>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Edit"
+                    propertyName="Edit"
+                    label="Edit"
+                    crud="cRud"
+                    placeholder="Add DiscussionPost"
+                    tgtResourceType="DiscussionPost"
+                    isUni
+                    isTot
+                ></app-atomic-object>
+            </td>
+        </ng-template>
+    </app-box-table>
+</div>
+
+<ng-template #loading>
+    <app-box-table-loading [nrOfRows]="10"></app-box-table-loading>
+</ng-template>

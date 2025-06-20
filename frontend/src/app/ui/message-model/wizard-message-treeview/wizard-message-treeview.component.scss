@@ -1,0 +1,29 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col();
+  height: 100%;
+  overflow-y: hidden;
+  overflow-x: auto;
+
+  main {
+    @include flex-row;
+    height: 100%;
+    overflow-y: hidden;
+    overflow-x: auto;
+  }
+
+  @import "src/styles/treeview/related-trees.scss";
+
+  .details-col {
+    @include flex-col(10px);
+    align-items: stretch;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex-grow: 1;
+  }
+}
+
+.tree {
+  min-width: 300px !important;
+}

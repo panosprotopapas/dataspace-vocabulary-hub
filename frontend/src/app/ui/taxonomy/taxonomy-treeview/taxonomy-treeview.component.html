@@ -1,0 +1,8 @@
+@if (taxonomyVersionId) {
+    <app-canvas
+        [isEditor]="false"
+        [taxonomyVersionId]="taxonomyVersionId"
+        [baseUrl]="'/taxonomy/treeview/' + taxonomyVersionId"
+        (taxonomyLoaded)="onTaxonomyLoaded($event)"
+    ></app-canvas>
+}

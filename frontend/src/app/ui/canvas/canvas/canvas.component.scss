@@ -1,0 +1,34 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  --canvas-gap: 10px;
+
+  @include flex-row(var(--canvas-gap));
+  height: 100%;
+  overflow-y: hidden;
+  overflow-x: auto;
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  @import "src/styles/treeview/related-trees.scss";
+}
+
+.tree {
+  min-width: 300px !important;
+}
+
+.has-details {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+app-details-col {
+  margin-left: calc(-1 * var(--canvas-gap));
+}
+
+.drop-indicator {
+  border: 1px dashed var(--grey-500);
+  width: 100px;
+}

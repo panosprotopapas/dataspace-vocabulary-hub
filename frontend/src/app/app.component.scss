@@ -1,0 +1,33 @@
+@use "../styles/abstracts" as *;
+
+:host {
+  overflow: hidden;
+  height: 100vh;
+
+  @include desktop {
+    @include flex-row(0);
+  }
+
+  @include mobile {
+    @include flex-col(0);
+  }
+}
+
+.content {
+  @include flex-col($gap: 0px);
+  width: 100%;
+  overflow: auto;
+  flex: 1;
+
+  @include desktop {
+    padding: 20px 30px;
+  }
+
+  @include mobile {
+    padding: 10px;
+  }
+
+  &.small-padding {
+    padding: 10px;
+  }
+}

@@ -1,0 +1,265 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        groups/groups.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>Groups</h3>
+<!-- Box-FORM.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-form
+        isRootBox
+        crud="cRud" 
+        [interfaceComponent]="this" 
+        [resource]="resource"
+        propertyName="Groups"
+        [data]="[resource.data]"
+        tgtResourceType="SESSION"
+        placeholder="Add existing SESSION"
+        isUni
+        isTot
+    >
+        <ng-template [boxFormTemplate]="[resource.data]" let-resource>
+            <div class="formgrid grid">
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">My groups</label>
+                    <div class="box-form-value">
+                        <!-- Box-TABLE.html -->
+                        <div >
+                            <app-box-table
+                                crud="cRud"
+                                [interfaceComponent]="this"
+                                [resource]="resource"
+                                propertyName="My_32_groups"
+                                [data]="resource.My_32_groups"
+                                tgtResourceType="Group"
+                                placeholder="Add existing Group"
+                                sortable sortBy="_sortValues_.Active" sortOrder="desc"
+                                
+                            >
+                                <ng-template boxTableHeader>
+                                    <th pSortableColumn="_sortValues_.Group">
+                                        <span>Group</span>
+                                        <p-sortIcon field="_sortValues_.Group"></p-sortIcon>
+                                    </th>
+                                    <th pSortableColumn="_sortValues_.Active">
+                                        <span>Active</span>
+                                        <p-sortIcon field="_sortValues_.Active"></p-sortIcon>
+                                    </th>
+                                    <th>Meetings</th>
+                                    <th>Group members</th>
+                                </ng-template>
+                                <ng-template [boxTableRow]="resource.My_32_groups" let-resource>
+                                    <td>
+                                        <!-- Atomic-OBJECT.html -->
+                                        <app-atomic-object
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Group"
+                                            propertyName="Group"
+                                            label="Group"
+                                            crud="cRud"
+                                            placeholder="Add Group"
+                                            tgtResourceType="Group"
+                                            isUni
+                                            isTot
+                                        ></app-atomic-object>
+                                    </td>
+                                    <td>
+                                        <!-- View-PROPERTY.html -->
+                                        <app-atomic-boolean
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Active"
+                                            propertyName="Active"
+                                            label="Active"
+                                            crud="cRud"
+                                            isUni
+                                            
+                                        ></app-atomic-boolean>
+                                    </td>
+                                    <td>
+                                        <!-- Box-TABLE.html -->
+                                        <div >
+                                            <app-box-table
+                                                crud="cRud"
+                                                [interfaceComponent]="this"
+                                                [resource]="resource"
+                                                propertyName="Meetings"
+                                                [data]="resource.Meetings"
+                                                tgtResourceType="Meeting"
+                                                placeholder="Add existing Meeting"
+                                                sortable sortBy="_sortValues_.Date" sortOrder="desc"
+                                                
+                                            >
+                                                <ng-template boxTableHeader>
+                                                    <th pSortableColumn="_sortValues_.Meeting">
+                                                        <span>Meeting</span>
+                                                        <p-sortIcon field="_sortValues_.Meeting"></p-sortIcon>
+                                                    </th>
+                                                    <th pSortableColumn="_sortValues_.Date">
+                                                        <span>Date</span>
+                                                        <p-sortIcon field="_sortValues_.Date"></p-sortIcon>
+                                                    </th>
+                                                    <th pSortableColumn="_sortValues_.Location">
+                                                        <span>Location</span>
+                                                        <p-sortIcon field="_sortValues_.Location"></p-sortIcon>
+                                                    </th>
+                                                </ng-template>
+                                                <ng-template [boxTableRow]="resource.Meetings" let-resource>
+                                                    <td>
+                                                        <!-- Atomic-OBJECT.html -->
+                                                        <app-atomic-object
+                                                            [resource]="resource"
+                                                            [interfaceComponent]="this"
+                                                            [property]="resource.Meeting"
+                                                            propertyName="Meeting"
+                                                            label="Meeting"
+                                                            crud="cRud"
+                                                            placeholder="Add Meeting"
+                                                            tgtResourceType="Meeting"
+                                                            isUni
+                                                            isTot
+                                                        ></app-atomic-object>
+                                                    </td>
+                                                    <td>
+                                                        <!-- Atomic-DATE.html -->
+                                                        <app-atomic-date
+                                                            [resource]="resource"
+                                                            [interfaceComponent]="this"
+                                                            [property]="resource.Date"
+                                                            propertyName="Date"
+                                                            label="Date"
+                                                            crud="cRud"
+                                                            isUni
+                                                            
+                                                        ></app-atomic-date>
+                                                    </td>
+                                                    <td>
+                                                        <!-- Atomic-ALPHANUMERIC.html -->
+                                                        <app-atomic-alphanumeric
+                                                            [resource]="resource"
+                                                            [interfaceComponent]="this"
+                                                            [property]="resource.Location"
+                                                            propertyName="Location"
+                                                            label="Location"
+                                                            crud="cRud"
+                                                            isUni
+                                                            
+                                                        ></app-atomic-alphanumeric>
+                                                    </td>
+                                                </ng-template>
+                                            </app-box-table>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <!-- Box-TABLE.html -->
+                                        <div >
+                                            <app-box-table
+                                                crud="cRud"
+                                                [interfaceComponent]="this"
+                                                [resource]="resource"
+                                                propertyName="Group_32_members"
+                                                [data]="resource.Group_32_members"
+                                                tgtResourceType="GroupMembership"
+                                                placeholder="Add existing GroupMembership"
+                                                sortable sortBy="_sortValues_.Name" sortOrder="asc"
+                                                
+                                            >
+                                                <ng-template boxTableHeader>
+                                                    <th pSortableColumn="_sortValues_.Name">
+                                                        <span>Name</span>
+                                                        <p-sortIcon field="_sortValues_.Name"></p-sortIcon>
+                                                    </th>
+                                                </ng-template>
+                                                <ng-template [boxTableRow]="resource.Group_32_members" let-resource>
+                                                    <td>
+                                                        <!-- Atomic-OBJECT.html -->
+                                                        <app-atomic-object
+                                                            [resource]="resource"
+                                                            [interfaceComponent]="this"
+                                                            [property]="resource.Name"
+                                                            propertyName="Name"
+                                                            label="Name"
+                                                            crud="cRud"
+                                                            placeholder="Add Representative"
+                                                            tgtResourceType="Representative"
+                                                            isUni
+                                                            
+                                                        ></app-atomic-object>
+                                                    </td>
+                                                </ng-template>
+                                            </app-box-table>
+                                        </div>
+                                    </td>
+                                </ng-template>
+                            </app-box-table>
+                        </div>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">All groups</label>
+                    <div class="box-form-value">
+                        <!-- Box-TABLE.html -->
+                        <div >
+                            <app-box-table
+                                crud="cRud"
+                                [interfaceComponent]="this"
+                                [resource]="resource"
+                                propertyName="All_32_groups"
+                                [data]="resource.All_32_groups"
+                                tgtResourceType="Group"
+                                placeholder="Add existing Group"
+                                sortable sortBy="_sortValues_.Group" sortOrder="asc"
+                                
+                            >
+                                <ng-template boxTableHeader>
+                                    <th pSortableColumn="_sortValues_.Group">
+                                        <span>Group</span>
+                                        <p-sortIcon field="_sortValues_.Group"></p-sortIcon>
+                                    </th>
+                                    <th pSortableColumn="_sortValues_.Active">
+                                        <span>Active</span>
+                                        <p-sortIcon field="_sortValues_.Active"></p-sortIcon>
+                                    </th>
+                                </ng-template>
+                                <ng-template [boxTableRow]="resource.All_32_groups" let-resource>
+                                    <td>
+                                        <!-- Atomic-ALPHANUMERIC.html -->
+                                        <app-atomic-alphanumeric
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Group"
+                                            propertyName="Group"
+                                            label="Group"
+                                            crud="cRud"
+                                            isUni
+                                            isTot
+                                        ></app-atomic-alphanumeric>
+                                    </td>
+                                    <td>
+                                        <!-- View-PROPERTY.html -->
+                                        <app-atomic-boolean
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Active"
+                                            propertyName="Active"
+                                            label="Active"
+                                            crud="cRud"
+                                            isUni
+                                            
+                                        ></app-atomic-boolean>
+                                    </td>
+                                </ng-template>
+                            </app-box-table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </app-box-form>
+</div>
+
+<ng-template #loading>
+    <app-box-form-loading></app-box-form-loading>
+</ng-template>

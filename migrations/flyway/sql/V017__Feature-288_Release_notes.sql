@@ -1,0 +1,1 @@
+ALTER TABLE "SpecVersion" ADD "releaseNotes" TEXT DEFAULT NULL AFTER "publicationDate";

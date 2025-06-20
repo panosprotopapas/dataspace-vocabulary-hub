@@ -1,0 +1,82 @@
+{
+  "name": "semantic-treehouse/semantic-treehouse",
+  "description": "Community platform for data model management",
+  "config": {
+    "vendor-dir": "lib",
+    "allow-plugins": {
+      "symfony/runtime": true,
+      "symfony/flex": false,
+      "squizlabs/php_codesniffer": false
+    }
+  },
+  "require": {
+    "php": ">=8.3",
+    "google/cloud-storage": "^1.36.1",
+    "lcobucci/jwt": "^4.3",
+    "league/oauth2-client": "^2.8",
+    "league/oauth2-github": "^2.0",
+    "league/oauth2-google": "^4.0.1",
+    "league/oauth2-linkedin": "^5.1.2",
+    "michiel-s/php-dcat-ap": "dev-main",
+    "ampersandtarski/prototype": "v2.0.0-alpha.5",
+    "league/flysystem-google-cloud-storage": "^3.28",
+    "symfony/yaml": "^7.2",
+    "monolog/monolog": "^1.27.1",
+    "psr/log": "^1.1.4",
+    "ramsey/uuid": "^4.7.6",
+    "slim/slim": "^3.12.5",
+    "spatie/data-transfer-object": "^3.9.1",
+    "swaggest/json-schema": "^0.12.43",
+    "sweetrdf/easyrdf": "^1.16",
+    "symfony/doctrine-messenger": "^7.2.2",
+    "symfony/http-client": "^7.2.2",
+    "symfony/messenger": "^7.2.1",
+    "symfony/polyfill-php83": "^1.31",
+    "symfony/var-dumper": "^7.2",
+    "symfony/framework-bundle": "^7.2.2",
+    "symfony/orm-pack": "^2.4",
+    "willdurand/negotiation": "^3.1",
+    "zircote/swagger-php": "^4.11.1",
+    "symfony/runtime": "^7.2",
+    "symfony/flex": "^2.4.7",
+    "symfony/twig-bundle": "^7.2",
+    "twig/extra-bundle": "^3.18",
+    "twig/twig": "^2.12|^3.18",
+    "symfony/mailer": "^7.2",
+    "twig/cssinliner-extra": "^3.18",
+    "erusev/parsedown": "^1.7.4",
+    "friendly-pixel/ar": "^3.0.0",
+    "symfony/monolog-bundle": "^3.10"
+  },
+  "autoload": {
+    "psr-4": {
+      "SemanticTreehouse\\": "src/SemanticTreehouse"
+    },
+    "files": [
+      "src/SemanticTreehouse/Utils/functions.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "require-dev": {
+    "squizlabs/php_codesniffer": "^3.11.2",
+    "phan/phan": "^5.4.5",
+    "phpunit/phpunit": "^9.6.22",
+    "symfony/maker-bundle": "^1.62.1"
+  },
+  "prefer-stable": true,
+  "scripts": {
+    "auto-scripts": {
+      "cache:clear": "symfony-cmd",
+      "assets:install %PUBLIC_DIR%": "symfony-cmd"
+    }
+  },
+  "extra": {
+    "symfony": {
+      "docker": false
+    }
+  }
+}

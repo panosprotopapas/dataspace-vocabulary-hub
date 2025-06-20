@@ -1,0 +1,22 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col;
+}
+
+.more-row {
+  @include flex-row($center-y: true);
+  justify-content: space-between;
+
+  button {
+    cursor: pointer;
+  }
+
+  .pi {
+    font-size: 12px;
+  }
+
+  .search {
+    max-width: 150px;
+  }
+}

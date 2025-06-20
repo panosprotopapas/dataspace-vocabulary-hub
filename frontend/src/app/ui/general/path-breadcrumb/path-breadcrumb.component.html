@@ -1,0 +1,22 @@
+@if (path) {
+    @for (part of parts; track part; let isLast = $last) {
+        <span [class.clickable]="isLast && lastClickable" (click)="isLast && lastClicked.emit()">
+            {{ part }}
+        </span>
+
+        @if (!isLast) {
+            <i class="pi pi-chevron-right"></i>
+        }
+    }
+
+    @if (hasCopyButton) {
+        <button
+            class="copy-btn"
+            type="button"
+            (click)="copyPathToClipboard()"
+            title="Copy to clipboard"
+        >
+            <i class="pi pi-copy"></i>
+        </button>
+    }
+}

@@ -1,0 +1,20 @@
+CONTEXT "SemanticTreehouse"
+
+--[ONTOLOGY MODELS]---------------------------------------------------------------------------------
+  CONCEPT Ontology "An ontology encompasses a representation, formal naming and definition of the categories, properties and relations between the concepts, data and entities that substantiate one, many or all domains of discourse"
+    CLASSIFY Ontology ISA Specification
+
+--[ONTOLOGY MODEL VERSIONS]-------------------------------------------------------------------------
+  CONCEPT OntologyVersion ""
+    CLASSIFY OntologyVersion ISA SpecVersion
+
+  -- Use RELATION isVersionOf[SpecVersion*Specification] for link between OntologyVersion and Ontology
+
+--[IMPORTS]----------------------------------------------------------------------------------------
+
+
+--[CONTENT]----------------------------------------------------------------------------------------
+  RELATION content[OntologyVersion*HugeContent] [UNI] -- Keep [UNI], php code that caches the graph depends on this requirement
+    REPRESENT HugeContent TYPE HUGEALPHANUMERIC
+
+ENDCONTEXT

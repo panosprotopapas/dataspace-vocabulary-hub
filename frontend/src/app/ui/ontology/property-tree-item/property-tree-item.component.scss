@@ -1,0 +1,20 @@
+@use "../../../../styles/abstracts" as *;
+@import "../../canvas//styles/tree.scss";
+
+.object-property {
+  color: #022ebf;
+}
+
+.generic-property {
+  color: orange;
+}
+
+.datatype-property {
+  color: green;
+}
+
+.target-subclass-children {
+  margin-left: 11px;
+  border-left: 1px solid var(--grey-300);
+  padding-left: 8px;
+}

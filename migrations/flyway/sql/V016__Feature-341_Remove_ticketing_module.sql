@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS Ticket;
+DROP TABLE IF EXISTS ticketAbout;
+DROP TABLE IF EXISTS ticketAttachment;
+DROP TABLE IF EXISTS ticketLabel;
+ALTER TABLE Label DROP IF EXISTS TicketLabel;

@@ -1,0 +1,1 @@
+ALTER TABLE ExampleObject ADD syntax VARCHAR(255) DEFAULT NULL AFTER exampleObjectName;

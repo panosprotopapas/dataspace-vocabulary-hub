@@ -1,0 +1,83 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(20px);
+  max-width: 900px;
+  padding-bottom: 40px;
+}
+
+.head {
+  @include flex-row(15px);
+  align-items: baseline;
+
+  .external-help {
+    @include flex-row(5px, $center-y: true);
+  }
+}
+
+form {
+  @include flex-col();
+
+  .action-row {
+    margin-top: 1em;
+  }
+
+  label.required:after {
+    content: " *";
+    color: red;
+  }
+
+  .message-basis-wrap,
+  .sample-type-wrap {
+    @include flex-row;
+    @include mobile {
+      @include flex-col;
+    }
+
+    p-radiobutton {
+      align-self: flex-start;
+    }
+
+    label {
+      @include flex-row;
+      max-width: 220px;
+
+      .explanation {
+        flex: 1;
+
+        span {
+          font-weight: bold;
+        }
+      }
+    }
+  }
+
+  .sample-type-wrap {
+    padding-bottom: 5px;
+  }
+
+  .sample-help,
+  .sample-error {
+    @include flex-row;
+    max-width: 400px;
+    color: var(--gray-700);
+
+    span {
+      flex: 1;
+    }
+  }
+  .sample-error {
+    color: red;
+  }
+}
+
+:host ::ng-deep .p-dropdown,
+:host ::ng-deep .p-autocomplete,
+:host ::ng-deep .p-autocomplete input {
+  width: 100%;
+}
+
+.form-group {
+  @include flex-col(5px);
+  max-width: 400px;
+}

@@ -1,0 +1,42 @@
+{
+  "atoms": [],
+  "links": [
+    {
+      "links": [
+        { "src": "ReleaseNotes", "tgt": "User" },
+        { "src": "ConceptView", "tgt": "User" },
+        { "src": "Edit_32_Concept", "tgt": "Beheerder" },
+        { "src": "Taxonomy", "tgt": "User" },
+        { "src": "Edit_32_Taxonomy", "tgt": "Beheerder" },
+        { "src": "Edit_32_taxonomy_32_version", "tgt": "Beheerder" },
+        { "src": "TaxonomyTree", "tgt": "User" },
+        { "src": "TaxonomyData", "tgt": "SYSTEM" }
+      ],
+      "relation": "pf_ifcRoles[PF_Interface*Role]"
+    },
+    {
+      "links": [
+        { "src": "TaxonomyTree", "tgt": "TaxonomyTree" },
+        { "src": "TaxonomyData", "tgt": "TaxonomyData" }
+      ],
+      "relation": "isAPI[PF_Interface*PF_Interface]"
+    },
+    {
+      "links": [
+        { "src": "ReleaseNotes", "tgt": "Release notes" },
+        { "src": "ConceptView", "tgt": "ConceptView" },
+        { "src": "Edit_32_Concept", "tgt": "Edit Concept" },
+        { "src": "Taxonomy", "tgt": "Taxonomy" },
+        { "src": "Edit_32_Taxonomy", "tgt": "Edit Taxonomy" },
+        { "src": "Edit_32_taxonomy_32_version", "tgt": "Edit taxonomy version" },
+        { "src": "TaxonomyTree", "tgt": "TaxonomyTree" },
+        { "src": "TaxonomyData", "tgt": "TaxonomyData" }
+      ],
+      "relation": "label[PF_Interface*PF_Label]"
+    },
+    {
+      "links": [],
+      "relation": "label[Role*PF_Label]"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<p-autoComplete
+    #autoComplete
+    [(ngModel)]="resource[propertyName]"
+    [dropdown]="classes.length > 0"
+    [showClear]="true"
+    (onFocus)="loadClasses()"
+    (onDropdownClick)="loadClasses()"
+    (completeMethod)="search($event)"
+    [suggestions]="suggestions"
+    (onSelect)="dirty = true"
+    (onClear)="dirty = true"
+    (onKeyUp)="dirty = true"
+    (onBlur)="onBlur()"
+/>

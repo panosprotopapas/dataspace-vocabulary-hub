@@ -1,0 +1,87 @@
+@if (canRead() && !canUpdate()) {
+    <div>
+        <ng-container *ngTemplateOutlet="cRud"> </ng-container>
+    </div>
+}
+
+@if (canRead() && canUpdate() && isUni) {
+    <div>
+        <ng-container *ngTemplateOutlet="cRUdUni"> </ng-container>
+    </div>
+}
+
+@if (canRead() && canUpdate() && !isUni) {
+    <div>
+        <ng-container *ngTemplateOutlet="cRUd"> </ng-container>
+    </div>
+}
+
+@if (!canRead()) {
+    <div>
+        <ng-container *ngTemplateOutlet="crud"> </ng-container>
+    </div>
+}
+
+<ng-template #cRUdUni>
+    <p-inputNumber
+        mode="decimal"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="20"
+        type="number"
+        [required]="isTot"
+        [(ngModel)]="resource[propertyName]"
+        (onInput)="dirty = true"
+        (onBlur)="updateValue()"
+    ></p-inputNumber>
+</ng-template>
+
+<ng-template #cRUd>
+    @for (name of data; track name; let i = $index) {
+        <div>
+            <div
+                class="pi pi-fw pi-minus"
+                (click)="removeItem(i)"
+                pTooltip="Remove"
+                tooltipPosition="left"
+                style="color: red; padding-bottom: 9px; cursor: pointer"
+            ></div>
+
+            <span style="padding-left: 9px">
+                {{ name }}
+            </span>
+        </div>
+    }
+
+    <div class="p-inputgroup">
+        <p-inputNumber
+            mode="decimal"
+            [minFractionDigits]="0"
+            [maxFractionDigits]="20"
+            type="number"
+            [(ngModel)]="newValue"
+            [placeholder]="'Add value'"
+            (keyup.enter)="addValue()"
+            [required]="isNewItemInputRequired()"
+            [disabled]="isNewItemInputDisabled()"
+        ></p-inputNumber>
+        <button
+            type="button"
+            pButton
+            pRipple
+            icon="pi pi-plus"
+            styleClass="p-button-success"
+            (click)="addValue()"
+            [disabled]="isNewItemInputDisabled()"
+        ></button>
+    </div>
+</ng-template>
+
+<ng-template #cRud>
+    @for (row of data; track row) {
+        <div class="wordwrap">{{ row }}</div>
+    }
+</ng-template>
+
+<ng-template #crud>
+    <span><i>Float is not readable</i></span>
+</ng-template>

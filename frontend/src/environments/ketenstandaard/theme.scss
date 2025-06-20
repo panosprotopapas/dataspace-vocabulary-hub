@@ -1,0 +1,69 @@
+/**
+ * You can theme the application for specific instances by putting css variables 
+ * in the the blank `./theme.scss` file.
+ * See this file for the variables that can be used, and feel free to implement more where needed.
+ */
+
+/* Colors */
+:root {
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #eeeeee;
+  --gray-300: #e0e0e0;
+  --gray-400: #bdbdbd;
+  --gray-500: #9e9e9e;
+  --gray-600: #757575;
+  --gray-700: #616161;
+  --gray-800: #424242;
+  --gray-900: #212121;
+
+  // british spelling grey
+  --grey-50: var(--gray-50);
+  --grey-100: var(--gray-100);
+  --grey-200: var(--gray-200);
+  --grey-300: var(--gray-300);
+  --grey-400: var(--gray-400);
+  --grey-500: var(--gray-500);
+  --grey-600: var(--gray-600);
+  --grey-700: var(--gray-700);
+  --grey-800: var(--gray-800);
+  --grey-900: var(--gray-900);
+
+  // KS coloring
+  // Generated with #1a70b8 from https://uicolors.app/create
+  --ks-50: #e3eefb;
+  --ks-100: #c2def5;
+  --ks-200: #8cc3ed;
+  --ks-300: #4ea3e2;
+  --ks-400: #2787d0;
+  --ks-500: #1a70b8; // KS color provided
+  --ks-600: #15568f;
+  --ks-700: #164a76;
+  --ks-800: #173e63;
+  --ks-900: #102741;
+  --ks: var(--ks-500);
+  --ks-accent: #94c11c; // KS accent color
+
+  // STH coloring
+  --primary-color: var(--ks);
+  --primary-color-50: var(--ks-50);
+  --primary-color-100: var(--ks-100);
+  --primary-color-200: var(--ks-200);
+  --primary-color-300: var(--ks-300);
+  --primary-color-400: var(--ks-400);
+  --primary-color-500: var(--ks-500);
+  --primary-color-600: var(--ks-600);
+  --primary-color-700: var(--ks-700);
+  --primary-color-800: var(--ks-800);
+  --primary-color-900: var(--ks-900);
+
+  --text-primary: var(--grey-800);
+  --text-secondary: var(--grey-500);
+
+  --sth-accent: var(--ks-accent);
+}
+
+/* Specific situations */
+:root {
+  --menu-background: var(--ks-500);
+}

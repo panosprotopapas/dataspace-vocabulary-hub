@@ -1,0 +1,27 @@
+CONTEXT "SemanticTreehouse"
+
+  CONCEPT FileObject ""
+  IDENT FileObjectName  : FileObject (filePath)
+  
+  CONCEPT FilePath ""
+  REPRESENT FilePath TYPE ALPHANUMERIC
+  
+  CONCEPT FileName ""
+  REPRESENT FileName TYPE ALPHANUMERIC
+  
+  RELATION filePath         [FileObject*FilePath] [UNI,TOT] -- From Ampersand prototype framework
+  RELATION originalFileName [FileObject*FileName] [UNI,TOT] -- From Ampersand prototype framework
+  RELATION displayName      [FileObject*Label] [UNI,TOT]
+  RELATION seqNr            [FileObject*SeqNr] [UNI]
+
+  ROLE ExecEngine MAINTAINS "Auto fill FileObject displayName"
+  RULE "Auto fill FileObject displayName": I[FileObject] |- displayName;displayName~
+  VIOLATION (TXT "{EX}InsPair;displayName;FileObject;", SRC I, TXT ";Label;", SRC originalFileName)
+  
+  VIEW FileObject       : FileObject DEFAULT {
+    apiPath  : TXT "api/v1/uploads",
+    fileName : displayName,
+    seqNr    : seqNr 
+  } HTML TEMPLATE "View-FILEOBJECT.html" ENDVIEW
+
+ENDCONTEXT

@@ -1,0 +1,171 @@
+@if (!taxonomy) {
+    <div class="spinner"></div>
+}
+
+@if (taxonomy) {
+    <app-spec-header [specification]="taxonomy" specType="Taxonomy">
+        <app-ifcs-dropdown more size="small" [resource]="taxonomy"></app-ifcs-dropdown>
+    </app-spec-header>
+
+    <p-table
+        [value]="getVersions(taxonomy)"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        class="versions"
+    >
+        <ng-template pTemplate="header">
+            <tr>
+                <th i18n>Version</th>
+                <th></th>
+                <th i18n>Publication date</th>
+                <th i18n>Documentation</th>
+                <th i18n>See also</th>
+                <th></th>
+            </tr>
+        </ng-template>
+
+        <ng-template
+            pTemplate="body"
+            [appTypedTableRow]="taxonomy.Versions"
+            let-version
+            let-rowIndex="rowIndex"
+        >
+            <tr
+                [class.deprecated]="specHelper.isDeprecated(version.Status)"
+                [class.not-published]="!version.Published"
+            >
+                <td>
+                    <div class="version-cell">
+                        <span>
+                            {{ version._label_ }}
+                        </span>
+
+                        <span class="status">
+                            {{ version.Status }}
+                        </span>
+                    </div>
+                </td>
+
+                <td>
+                    <div class="actions">
+                        <a
+                            class="p-button p-button-rounded"
+                            [routerLink]="['/taxonomy/treeview', version._id_]"
+                            i18n
+                        >
+                            Tree view
+                        </a>
+
+                        @if (!version.Hide_32_tree_32_export) {
+                            <a
+                                [href]="
+                                    'api/v1/taxonomy/' +
+                                    taxonomy._id_ +
+                                    '/version/' +
+                                    version._id_ +
+                                    '/export/tree'
+                                "
+                                target="_blank"
+                                class="p-button p-button-rounded p-button-outlined"
+                                i18n
+                                i18n-title
+                                title="Export first 2 levels of specification"
+                            >
+                                Spreadsheet
+                            </a>
+
+                            <a
+                                [href]="
+                                    'api/v1/taxonomy/' +
+                                    taxonomy._id_ +
+                                    '/version/' +
+                                    version._id_ +
+                                    '/export/csv?levels=5'
+                                "
+                                target="_blank"
+                                class="p-button p-button-rounded p-button-outlined"
+                                i18n
+                                i18n-title
+                                title="Export full specification up to 5 levels deep"
+                            >
+                                CSV
+                            </a>
+                        }
+
+                        <a
+                            [href]="
+                                'api/v1/taxonomy/' +
+                                taxonomy._id_ +
+                                '/version/' +
+                                version._id_ +
+                                '/export/skos?format=ttl'
+                            "
+                            target="_blank"
+                            class="p-button p-button-rounded p-button-outlined"
+                            i18n
+                        >
+                            SKOS ttl
+                        </a>
+                    </div>
+                </td>
+
+                <td>{{ version.Publication_32_date }}</td>
+
+                <td>
+                    <div class="documentation">
+                        @for (doc of version.Documentation; track doc) {
+                            <app-file-object-view [fileObject]="doc" />
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <div class="see-also">
+                        @for (also of version.See_32_also; track also) {
+                            <a appSpecOverviewLink [specVersion]="also._view_">
+                                {{ also._view_.specName }}
+                                @if (also._view_.versionId !== null) {
+                                    <span>v{{ also._view_.versionId }}</span>
+                                }
+                            </a>
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <app-ifcs-dropdown size="small" [resource]="version"></app-ifcs-dropdown>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+    <p-tabView>
+        <!-- Related docs -->
+        @if (taxonomy.More.Related_32_documents.length) {
+            <p-tabPanel i18n-header header="Related documents">
+                <app-spec-related-documents [spec]="taxonomy" />
+            </p-tabPanel>
+        }
+
+        <!-- Release notes -->
+        <p-tabPanel i18n-header header="Release notes">
+            <p-accordion [activeIndex]="0">
+                @for (version of getVersions(taxonomy); track version) {
+                    @if (version.Release_32_notes) {
+                        <p-accordionTab [header]="version.Id" class="description user-text">
+                            @if (version.Release_32_notes) {
+                                <div [appMarkdown]="version.Release_32_notes"></div>
+                            }
+                        </p-accordionTab>
+                    }
+                }
+            </p-accordion>
+        </p-tabPanel>
+
+        <!-- Acknowledgements -->
+        @if (specHelper.hasAcknowledgements(taxonomy)) {
+            <p-tabPanel i18n-header header="Acknowledgements">
+                <app-spec-acknowledgements [spec]="taxonomy"></app-spec-acknowledgements>
+            </p-tabPanel>
+        }
+    </p-tabView>
+}

@@ -1,0 +1,13 @@
+CONTEXT "SemanticTreehouse"
+
+    VIEW "DescriptionMD"        : Description HTML TEMPLATE "View-Markdown.html" ENDVIEW
+    
+    VIEW "LinkObjectWithIcon" : LinkObject
+        { "label" : linkLabel
+        , "url" : linkURL
+        , "iconPath" : linkIconFile
+        } ENDVIEW
+
+    VIEW "DateOnly" : DateTime HTML TEMPLATE "Atomic-DATE.html" ENDVIEW
+
+ENDCONTEXT

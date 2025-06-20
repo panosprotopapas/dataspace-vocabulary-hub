@@ -1,0 +1,159 @@
+CONTEXT "SemanticTreehouse"
+  
+  REPRESENT GroupName TYPE ALPHANUMERIC
+  REPRESENT Date TYPE DATE
+  REPRESENT SeqNr TYPE INTEGER
+  REPRESENT Location TYPE ALPHANUMERIC
+
+--[Group]------------------------------------------------------------------------------------------
+  CONCEPT Group ""
+    grpName            :: Group -> GroupName CLASSIFY GroupName ISA Name 
+    grpActive          :: Group * Group [PROP]
+    grpProject         :: Group * Project [UNI]
+
+--[Add new members to a group]
+  RELATION addGroupMember[Group*Representative]
+
+  ROLE ExecEngine MAINTAINS "Process addGroupMember"
+  RULE "Process addGroupMember": addGroupMember |- group~;(I[GroupMembership]-(tsRemoved;tsRemoved~));member
+  VIOLATION ( TXT "{EX}InsAtom;GroupMembership"
+            , TXT "{EX}InsPair;group;GroupMembership;_NEW;Group;", SRC I
+            , TXT "{EX}InsPair;member;GroupMembership;_NEW;Representative;", TGT I
+            , TXT "{EX}InsPair;active;GroupMembership;_NEW;GroupMembership;_NEW"
+            , TXT "{EX}InsPair;tsAdded;GroupMembership;_NEW;DateTime;{php}date(DATE_ISO8601)"
+            , TXT "{EX}DelPair;addGroupMember;Group;", SRC I, TXT ";Representative;", TGT I
+            )
+  
+  ROLE ExecEngine MAINTAINS "Remove addGroupMember when membership already exists"
+  RULE "Remove addGroupMember when membership already exists": addGroupMember /\ group~;(I[GroupMembership]-(tsRemoved;tsRemoved~));member |- -V[Group*Representative]
+  VIOLATION ( TXT "{EX}DelPair;addGroupMember;Group;", SRC I, TXT ";Representative;", TGT I )
+
+--[GroupMembership]--------------------------------------------------------------------------------
+  CONCEPT GroupMembership ""
+    -- Expression to query active Group membership for a Person: 
+    --    group~;(I-(tsRemoved;tsRemoved~));member
+    
+    RELATION group[GroupMembership*Group] [UNI,TOT]
+    RELATION member[GroupMembership*Representative] [UNI]
+    RELATION role[GroupMembership*FunctionTitle]  [UNI]
+      REPRESENT FunctionTitle TYPE ALPHANUMERIC
+    RELATION active[GroupMembership*GroupMembership] [PROP]
+    RELATION tsAdded[GroupMembership*DateTime] [UNI,TOT]
+    RELATION tsRemoved[GroupMembership*DateTime] [UNI]
+      REPRESENT DateTime TYPE DATETIME
+    RELATION removeRequest[GroupMembership*GroupMembership] [PROP]
+    RELATION groupMembershipRoles[GroupMembership * Role] [TOT] DEFAULT TGT VALUE "User"
+
+  RULE "GroupMembership integrity 1" : active[GroupMembership] |- I-(tsRemoved;tsRemoved~)
+
+  ROLE "ExecEngine" MAINTAINS "Deactive groupmembership for inactive representatives"
+  RULE "Deactive groupmembership for inactive representatives" : active[GroupMembership*GroupMembership];member |- member;active[Representative*Representative]
+  MEANING "A representative cannot be active in a group when he/she doesn't represent the organization anymore"
+  VIOLATION (TXT "{EX}InsPair;removeRequest;GroupMembership;", SRC I, TXT ";GroupMembership;", SRC I)
+
+  ROLE "ExecEngine" MAINTAINS "Deactive groupmembership for deleted representatives"
+  RULE "Deactive groupmembership for deleted representatives" : active[GroupMembership*GroupMembership] |- member;member~
+  MEANING "A representative cannot be active in a group when he/she doesn't represent the organization anymore"
+  VIOLATION (TXT "{EX}InsPair;removeRequest;GroupMembership;", SRC I, TXT ";GroupMembership;", SRC I)
+
+  ROLE ExecEngine MAINTAINS "Process GroupMembership removeRequest"
+  RULE "Process GroupMembership removeRequest" : removeRequest |- -I[GroupMembership]
+  VIOLATION ( TXT "{EX}InsPair;tsRemoved;GroupMembership;", SRC I, TXT ";DateTime;{php}date(DATE_ISO8601)"
+            , TXT "{EX}DelPair;active;GroupMembership;", SRC I, TXT ";GroupMembership;", SRC I
+            , TXT "{EX}DelPair;removeRequest;GroupMembership;", SRC I, TXT ";GroupMembership;", SRC I
+            )
+  
+  -- Keep copy of member information (up-to-date)
+  RELATION memberFirstName[GroupMembership*Name] [UNI]
+  RELATION memberLastName[GroupMembership*Name] [UNI]
+  RELATION memberOrgAbbrName[GroupMembership*Name] [UNI]
+      REPRESENT Name TYPE ALPHANUMERIC
+
+  ROLE ExecEngine MAINTAINS "Update GroupMembership memberFirstName"
+  RULE "Update GroupMembership memberFirstName": member[GroupMembership*Representative];personFirstName |- memberFirstName[GroupMembership*Name]
+  VIOLATION (TXT "{EX}_;InsPair_;memberFirstName_;GroupMembership_;", SRC I, TXT "_;Name_;", TGT I[Name])
+
+  ROLE ExecEngine MAINTAINS "Update GroupMembership memberLastName"
+  RULE "Update GroupMembership memberLastName": member[GroupMembership*Representative];personLastName |- memberLastName[GroupMembership*Name]
+  VIOLATION (TXT "{EX}_;InsPair_;memberLastName_;GroupMembership_;", SRC I, TXT "_;Name_;", TGT I[Name])
+
+  ROLE ExecEngine MAINTAINS "Update GroupMembership memberOrgAbbrName"
+  RULE "Update GroupMembership memberOrgAbbrName": member;repOrg;orgAbbrName |- memberOrgAbbrName[GroupMembership*Name]
+  VIOLATION (TXT "{EX}_;InsPair_;memberOrgAbbrName_;GroupMembership_;", SRC I, TXT "_;Name_;", TGT I[Name])
+
+--[Meeting]----------------------------------------------------------------------------------------
+  CONCEPT Meeting ""
+    meetingGrp      :: Meeting -> Group
+    meetingSeqNr    :: Meeting * SeqNr [UNI]
+    meetingDate     :: Meeting * Date [UNI]
+    meetingLocation :: Meeting * Location [UNI]
+    
+    meetingAgenda   :: Meeting * FileObject
+    meetingIssue    :: Meeting * Issue
+    meetingMinutes  :: Meeting * FileObject
+
+--[MeetingMembers]---------------------------------------------------------------------------------
+  CONCEPT MeetingMember ""
+    RELATION meeting[MeetingMember*Meeting] [UNI,TOT]
+    RELATION member[MeetingMember*Representative] [UNI]
+    RELATION present[MeetingMember*MeetingMember] [PROP]
+
+    --[Add new members to a group]
+    RELATION addMeetingMember[Meeting*Representative]
+    RELATION addAllGroupMembers[Meeting] [PROP]
+
+    ROLE ExecEngine MAINTAINS "Process addMeetingMember"
+    RULE "Process addMeetingMember": addMeetingMember |- -V
+    VIOLATION ( TXT "{EX}InsAtom;MeetingMember"
+              , TXT "{EX}InsPair;meeting;MeetingMember;_NEW;Meeting;", SRC I
+              , TXT "{EX}InsPair;member;MeetingMember;_NEW;Representative;", TGT I
+              , TXT "{EX}InsPair;present;MeetingMember;_NEW;MeetingMember;_NEW"
+              , TXT "{EX}DelPair;addMeetingMember;Meeting;", SRC I, TXT ";Representative;", TGT I
+              )
+    
+    ROLE ExecEngine MAINTAINS "Automatically add current groupmembers as meetingmember"
+    RULE "Automatically add current groupmembers as meetingmember": addAllGroupMembers;meetingGrp;group~;active;member |- meeting~;member
+    VIOLATION ( TXT "{EX}InsAtom;MeetingMember"
+              , TXT "{EX}InsPair;meeting;MeetingMember;_NEW;Meeting;", SRC I
+              , TXT "{EX}InsPair;member;MeetingMember;_NEW;Representative;", TGT I
+              )
+
+    ROLE ExecEngine MAINTAINS "Clear property addAllGroupMembers"
+    RULE "Clear property addAllGroupMembers": addAllGroupMembers |- -V
+    VIOLATION (TXT "{EX}DelPair;addAllGroupMembers;Meeting;", SRC I, TXT ";Meeting;", TGT I)
+
+    -- Cleanup MeetingMembers when Meeting does not exists anymore
+    ROLE ExecEngine MAINTAINS "Cleanup MeetingMember atoms for non-existing Meetings"
+    RULE "Cleanup MeetingMember atoms for non-existing Meetings": I[MeetingMember] |- meeting;meeting~
+    VIOLATION (TXT "{EX}DelAtom;MeetingMember;", SRC I)
+
+    -- Keep copy of member information (up-to-date)
+    RELATION memberFirstName[MeetingMember*Name] [UNI]
+    RELATION memberLastName[MeetingMember*Name] [UNI]
+    RELATION memberOrgAbbrName[MeetingMember*Name] [UNI]
+        REPRESENT Name TYPE ALPHANUMERIC
+
+    ROLE ExecEngine MAINTAINS "Update MeetingMember memberFirstName"
+    RULE "Update MeetingMember memberFirstName": member[MeetingMember*Representative];personFirstName |- memberFirstName[MeetingMember*Name]
+    VIOLATION (TXT "{EX}_;InsPair_;memberFirstName_;MeetingMember_;", SRC I, TXT "_;Name_;", TGT I[Name])
+
+    ROLE ExecEngine MAINTAINS "Update MeetingMember memberLastName"
+    RULE "Update MeetingMember memberLastName": member[MeetingMember*Representative];personLastName |- memberLastName[MeetingMember*Name]
+    VIOLATION (TXT "{EX}_;InsPair_;memberLastName_;MeetingMember_;", SRC I, TXT "_;Name_;", TGT I[Name])
+
+    ROLE ExecEngine MAINTAINS "Update MeetingMember memberOrgAbbrName"
+    RULE "Update MeetingMember memberOrgAbbrName": member[MeetingMember*Representative];repOrg;orgAbbrName |- memberOrgAbbrName[MeetingMember*Name]
+    VIOLATION (TXT "{EX}_;InsPair_;memberOrgAbbrName_;MeetingMember_;", SRC I, TXT "_;Name_;", TGT I[Name])
+
+--[ACTIONPOINT]------------------------------------------------------------------------------------
+  CONCEPT ActionPoint ""
+    apDescription     :: ActionPoint -> Description
+    apMeeting         :: ActionPoint * Meeting [UNI]
+    apForAllGrpMembers:: ActionPoint * ActionPoint [PROP] MEANING "Action point is assigned to all group members"
+    apOwner           :: ActionPoint * Representative
+    apDueDate         :: ActionPoint * Date [UNI]
+    apDone            :: ActionPoint * ActionPoint [PROP]
+    apDateCreated     :: ActionPoint * Date [UNI,TOT]
+      DEFAULT TGT EVALPHP "date(DATE_ISO8601)"
+
+ENDCONTEXT

@@ -1,0 +1,39 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col;
+
+  .top-row {
+    @include flex-row(10px);
+
+    .spinner {
+      width: 1em;
+      height: 1em;
+    }
+
+    .label {
+      font-weight: var(--code-example-label-font-weight, bold);
+      opacity: var(--code-example-label-opacity, 1);
+      flex: 1;
+    }
+
+    a {
+      font-size: 14px;
+      cursor: pointer;
+
+      .pi {
+        font-size: 11px;
+      }
+    }
+  }
+
+  pre {
+    margin: var(--code-example-pre-margin, 0);
+    padding: 5px;
+    font-size: 14px;
+    overflow: auto;
+    background: #2e3440;
+    color: white;
+    border-radius: 5px;
+  }
+}

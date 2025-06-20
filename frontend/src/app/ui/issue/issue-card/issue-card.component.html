@@ -1,0 +1,94 @@
+@if (issue) {
+    <div class="comment">
+        <div class="left">
+            <div class="avatar">
+                <!-- style={{ backgroundColor: comment.user.color }} -->
+                {{ issueHelper.shortSubmitterName(issue.submitter?.displayName) }}
+            </div>
+        </div>
+
+        <div class="middle">
+            <div class="meta-wrap">
+                <div class="avatar mobile-only">
+                    {{ issueHelper.shortSubmitterName(issue.submitter?.displayName) }}
+                </div>
+
+                <div class="meta">
+                    @if (issue.issueId) {
+                        <span class="value">{{ issue.issueId }}</span>
+                    }
+                    @if (issue.submitter) {
+                        <span class="value">{{ issue.submitter?.displayName }}</span>
+                    }
+                    @if (issue.dateSubmitted) {
+                        <span class="value">{{ issue.dateSubmitted }}</span>
+                    }
+                    @for (label of issue.labels; track label) {
+                        <span class="value label" [class]="'label-' + label.toLowerCase()">
+                            {{ label }}
+                        </span>
+                    }
+
+                    <ng-content select="[after-meta]"></ng-content>
+
+                    <div class="spacer"></div>
+
+                    @if (issue.type) {
+                        <div
+                            class="type"
+                            [class]="'type-' + issue.type.toLowerCase().replace(' ', '-')"
+                        >
+                            {{ issue.type }}
+                        </div>
+                    }
+                </div>
+            </div>
+
+            @if (issue.title || issue.references?.length) {
+                <div class="header">
+                    @if (issue.title) {
+                        <h2>{{ issue.title }}</h2>
+                    }
+
+                    @for (ref of issue.references; track ref) {
+                        <app-path-breadcrumb
+                            [path]="ref.label"
+                            [lastClickable]="!!ref.resource"
+                            (lastClicked)="refClicked(ref.resource)"
+                        ></app-path-breadcrumb>
+                    }
+                </div>
+            }
+
+            <div class="part">
+                @if (issue.body.label) {
+                    <h5>{{ issue.body.label }}</h5>
+                }
+                <div class="body user-text" [appMarkdown]="issue.body.body"></div>
+            </div>
+
+            <!-- Show attachments, if any -->
+            @if (issue.attachments?.length) {
+                <div class="part">
+                    <h5 i18n>Attachments</h5>
+                    <div class="attachments">
+                        @for (attachment of issue.attachments; track attachment) {
+                            <app-file-object-view [fileObject]="attachment" />
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (issue.supportedBy?.length) {
+                <div class="part">
+                    <h5 i18n>Issue is supported by</h5>
+                    <ul class="body two-columns">
+                        @for (org of issue.supportedBy; track org._id_) {
+                            <li>{{ org._label_ }}</li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+}

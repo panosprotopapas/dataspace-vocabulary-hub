@@ -1,0 +1,48 @@
+{
+    "xml_valid": true,
+    "schema_valid": false,
+    "xml_errors": {
+        "error": [
+            {
+                "level": 2,
+                "code": 1871,
+                "column": 0,
+                "message": "Element 'id': This element is not expected. Expected is ( StaffingCustomerId ).\n",
+                "line": 14,
+                "lineTxt": "\t    <id></id>"
+            }
+        ],
+        "warning": []
+    },
+    "br_valid": false,
+    "br_result": {
+        "error": [],
+        "warning": [
+            {
+                "id": "nl.setu.businessrules.assignment.businessrule.Amount.2",
+                "see": null,
+                "fpi": "Controleren of het attribuut rateAmountPeriod van het element Amount een correcte waarde bevat.",
+                "context": "/setu:Assignment//setu:Rates/setu:Amount",
+                "violations": [
+                    {
+                        "path": "/*/*[10]/*[1]",
+                        "test": "@rateAmountPeriod != 'perunit'",
+                        "message": "The value 'perunit' is not allowed according to the SETU standard but might be in use in several implementations",
+                        "xml": "<Amount currency=\"EUR\" rateAmountPeriod=\"perunit\">0.35</Amount>",
+                        "lineNr": 129
+                    },
+                    {
+                        "path": "/*/*[11]/*[1]",
+                        "test": "@rateAmountPeriod != 'perunit'",
+                        "message": "The value 'perunit' is not allowed according to the SETU standard but might be in use in several implementations",
+                        "xml": "<Amount currency=\"EUR\" rateAmountPeriod=\"perunit\">0.35</Amount>",
+                        "lineNr": 139
+                    }
+                ]
+            }
+        ],
+        "notice": [],
+        "info": [],
+        "debug": []
+    }
+}

@@ -1,0 +1,162 @@
+CONTEXT "SemanticTreehouse"
+
+--[VIEWS]------------------------------------------------------------------------------------------
+VIEW "FitWizard" : Message
+  { modelId : rootNode~
+  , messageId : I
+  , name : elmName
+  } HTML TEMPLATE "View-FitWizardLink.html" ENDVIEW
+
+VIEW "SyntaxBindingWithId" : SyntaxBinding
+  { versionId   : bindingFor;versionId
+  , "txt1"      : TXT " "
+  , syntaxName  : name[SyntaxBinding*Name]
+  } ENDVIEW
+
+VIEW "MessageModelVersionId" : MessageModelVersion
+  { versionId   : versionId
+  } ENDVIEW
+
+--[User INTERFACES]--------------------------------------------------------------------------------
+INTERFACE "Message model" FOR User : I[MessageModel] BOX <FORM showNavMenu>
+  [ "Specification"   : specName
+  -- , "Identifier"      : specId
+  , "Short description" : specShortDescription
+  , "Description"     : specDescription <DescriptionMD>
+  , "Versions"        : isVersionOf[SpecVersion*Specification]~;I[MessageModelVersion] BOX <TABLE>
+    [ "Version"       : I <MessageModelVersionId>
+    , "Status"        : versionStatus
+    , "Published"     : isPublished
+    , "Message model" : rootNode
+    , "Documentation" : specVersionDocumentation
+    , "Publication date" : publicationDate
+    , "Release notes" : releaseNotes
+    , "See also"      : relatedSpecVersion <SpecVersionLink>
+    , "usesDefinitionsFrom" : usesDefinitionsFrom
+    ]
+  , "More"                  : I BOX <TABS>
+    [ "Validation"          : isVersionOf[SpecVersion*Specification]~;isPublished;bindingFor~ BOX <TABLE>
+      -- Customized section in 'Message_32_model.view.html'
+      [ "configuration"     : I <SyntaxBindingWithId>
+      , "enabled"           : validatorEnabled
+      , "schema"            : rootSchema
+      , "validateBRs"       : validateBRs[SyntaxBinding]
+      , "validateCodelists" : validateCodelists[SyntaxBinding]
+      , "schematronObjects" : syntaxSchematronObject BOX
+        [ "name"              : name
+        , "selectedByDefault" : selectedByDefault
+        , "fileRef"           : fileRef
+        ]
+      ]
+    , "Related documents"   : specDocumentation
+    , "Acknowledgements"    : I BOX <FORM hideSubOnNoRecords>
+      [ "Created by"        : specCreatedByOrg
+      , "Authors"           : isVersionOf~;specVersionAuthor
+      , "Contributors"      : isVersionOf~;specVersionContributor
+      ]
+    ]
+  , "Artefact"      : aboutSpecification~ BOX <FORM>
+    [ "createdAt"   : createdAt
+    , "createdBy"   : createdBy
+    ]
+  ]
+
+--[Beheerder INTERFACES]---------------------------------------------------------------------------
+INTERFACE "Edit message model" FOR Beheerder : I[MessageModel] CRuD BOX <FORM showNavMenu>
+  [ "Specification" : specId                              cRUd
+  , "Title"         : specName                            cRUd
+  , "Project"       : specProject                         cRUd
+  , "Highlighted"   : isHighlighted                       cRUd
+  , "Icon"          : specIconFile                        cRUd
+  , "IconFile"      : specIconFileObject                  CRUd
+  , "Short description" : specShortDescription            cRUd
+  , "Description"   : specDescription                     cRUd <DescriptionMD>
+  , "Versions"      : isVersionOf~;I[MessageModelVersion] CRuD BOX <TABLE sortable sortBy="Version" order="desc">
+    [ "Version"       : I <SpecVersionDefault>
+    , "Status"        : versionStatus                     cRud
+    , "Message model" : rootNode                          cRud <FitWizard>
+    , "Locked"        : isLocked                          cRud
+    , "Published"     : isPublished                       cRUd
+    , "Highlighted"   : isHighlighted                     cRUd
+    , "Publication date"       : publicationDate          cRUd
+    ]
+  , "More"                  : I BOX <TABS>
+    [ "Related documents"   : specDocumentation           CRUd
+    , "Acknowledgements"    : I BOX <FORM>
+      [ "Created by"        : specCreatedByOrg            cRUd
+      , "Note"              : TXT "Authors and contributors are stated by version"
+      , "Authors"           : isVersionOf~;specVersionAuthor
+      , "Contributors"      : isVersionOf~;specVersionContributor
+      ]
+    ]
+  ]
+
+INTERFACE "Edit message model version" FOR Beheerder : I[MessageModelVersion] cRuD BOX <TABS showNavMenu>
+  [ "Version mngt"             : I BOX <FORM>
+    [ "Specification"          : isVersionOf              cRud <SpecificationLink>
+    , "Version id"             : versionId                cRUd
+    , "Status"                 : versionStatus            cRUd
+    , "Published"              : isPublished              cRUd
+    , "Highlighted"            : isHighlighted            cRUd
+    , "Publication date"       : publicationDate          cRUd
+    , "Lock note"              : TXT "Locking a version will lock all elements. Unlocking single elements is possible after unlocking this version"
+    , "Locked"                 : isLocked                 cRUd
+    , "Previous version"       : I                        cRud BOX <SELECT>
+      [ "selectFrom"           : (isVersionOf;isVersionOf~)-I cRud -- population from which the user can make a selection.
+      , "setRelation"          : hasPredecessor             cRUd   -- If the relation is [UNI], a newly selected object will replace the existing population.
+      , "emptyOption"          : TXT "- Select previous version -"       -- Text that shows when nothing is selected yet.
+      , "noOptionsTxt"         : TXT "No other versions to select from"  -- Text shown when there are no options to select
+      ]
+    , "Backward compatible?"   : isBackwardsCompatible    cRUd
+    ]
+  , "Release notes"            : releaseNotes             cRUd <NoteMD>
+  , "Message model"            : I BOX <FORM>
+    [ "Import ontologies"      : usesDefinitionsFrom      cRUd
+    , "Import Json schemas"    : usesJsonSchemaDefinitionsFrom cRUd
+    , "Pref language"          : prefLanguage             cRUd
+    , "Message definition"     : rootNode                 CRuD BOX <FORM>
+      [ "Message name"         : elmName                  cRUd
+      , "Based on class (full URI)" : elmClassUri         cRUd
+      , "JSON pointer to root (in case of JSON schema)" : elmJsonPointer cRUd
+      , "Namespace URI"        : elmNamespace             cRUd
+      , "Predecessor"          : I[Message]               cRud BOX <SELECT>
+        [ "selectFrom"         : (rootNode~;isVersionOf;isVersionOf~;rootNode)-I cRud <Message> -- population from which the user can make a selection.
+        , "setRelation"        : elmHasPred                    cRUd      -- If the relation is [UNI], a newly selected object will replace the existing population.
+        , "emptyOption"        : TXT "- Select previous message -"       -- Text that shows when nothing is selected yet.
+        , "noOptionsTxt"       : TXT "No message models to select from"  -- Text shown when there are no options to select
+        ]
+      , "Mappings (new style)" :  mappingFor~             CRuD BOX <TABLE>
+        [ "Target message"     : targetMessageLocal       cRUd
+        , "Description"        : description              cRUd
+        ]
+      ]
+    ]
+  , "Namespaces"               : rootNode                 cRud BOX <FORM>
+    [ "Message namespace"      : elmNamespace             cRUd
+    , "Use message ns for all elements" : useMessageNsAsElmNs cRUd
+    , "Namespaces used"        : nsMessage~               CRuD BOX <TABLE>
+      [ "URI"                  : nsURI                    cRUd
+      , "Prefix"               : nsAbbr                   cRUd
+      ]
+    ]
+  , "Validator"                : bindingFor~                         CRuD BOX <TABLE>
+    [ "Syntax binding"         : I <SyntaxBinding>
+    , "Syntax"                 : syntaxType                          cRUd
+    , "Name"                   : name[SyntaxBinding*Name]            cRUd
+    , "Include generated schema" : includeGeneratedSchema            cRUd
+    , "Validator enabled"      : validatorEnabled                    cRUd
+    , "Validate schema"        : validateSchema                      cRUd
+    , "Validate business rules": validateBRs                         cRUd
+    , "Validate codelist values (experimental)" : validateCodelists  cRUd
+    ]
+  , "Documentation"            : I BOX <FORM>
+    [ "Other documentation"    : specVersionDocumentation CRUd
+    , "Related specifications" : relatedSpecVersion       cRUd
+    ]
+  , "Acknowledgements"         : I BOX <FORM>
+    [ "Authors"                : specVersionAuthor        cRUd
+    , "Contributors"           : specVersionContributor   cRUd
+    ]
+  ]
+
+ENDCONTEXT

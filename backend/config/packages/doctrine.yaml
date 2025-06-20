@@ -1,0 +1,38 @@
+doctrine:
+    dbal:
+        url: 'mysql://%env(AMPERSAND_DBUSER)%:%env(AMPERSAND_DBPASS)%@%env(AMPERSAND_DBHOST)%:3306/%env(AMPERSAND_DBNAME)%?serverVersion=10.6.15-MariaDB'
+        # DATABASE_URL="mysql://db_user:db_password@127.0.0.1:3306/db_name?serverVersion=10.5.8-MariaDB"
+
+
+        # IMPORTANT: You MUST configure your server version,
+        # either here or in the DATABASE_URL env var (see .env file)
+        #server_version: '16'
+
+        profiling_collect_backtrace: '%kernel.debug%'
+        use_savepoints: true
+
+# when@test:
+#     doctrine:
+#         dbal:
+#             # "TEST_TOKEN" is typically set by ParaTest
+#             dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+
+# when@prod:
+#     doctrine:
+#         orm:
+#             auto_generate_proxy_classes: false
+#             proxy_dir: '%kernel.build_dir%/doctrine/orm/Proxies'
+#             query_cache_driver:
+#                 type: pool
+#                 pool: doctrine.system_cache_pool
+#             result_cache_driver:
+#                 type: pool
+#                 pool: doctrine.result_cache_pool
+
+#     framework:
+#         cache:
+#             pools:
+#                 doctrine.result_cache_pool:
+#                     adapter: cache.app
+#                 doctrine.system_cache_pool:
+#                     adapter: cache.system

@@ -1,0 +1,129 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(20px);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.head {
+  @include desktop {
+    @include flex-row($center-y: true);
+  }
+  @include mobile {
+    @include flex-col(0px);
+  }
+
+  .filters {
+    @include desktop {
+      @include flex-row();
+    }
+    @include mobile {
+      @include flex-col;
+    }
+    align-items: stretch;
+    padding: 20px 0;
+
+    .search {
+    }
+  }
+}
+
+.box {
+  @include flex-col(0px);
+
+  .spinner {
+    margin: 20px 0;
+  }
+
+  .issues {
+    @include flex-col(0);
+
+    .issue {
+      @include flex-row(16px, $center-y: true);
+      // align-items: flex-start;
+      $padding-x: 10px;
+      padding: 10px $padding-x;
+      margin: 0 #{-$padding-x};
+      cursor: pointer;
+      color: inherit;
+
+      &:hover {
+        border-radius: 5px;
+        background: var(--grey-100);
+      }
+
+      .statusImg {
+        width: 18px;
+        // margin-top: 4px;
+        transition: transform 0.2s;
+        &:hover {
+          transform: scale(1.2);
+        }
+      }
+
+      .body {
+        flex: 1;
+        @include flex-col(4px);
+
+        .title {
+          font-family: Roboto;
+          font-style: normal;
+          font-weight: 500;
+          line-height: 24px;
+          /* identical to box height, or 150% */
+
+          letter-spacing: 0.5px;
+
+          b {
+            color: var(--sth-accent);
+          }
+        }
+      }
+
+      .meta {
+        @include flex-row();
+        @include desktop {
+          gap: 5px;
+        }
+        @include mobile {
+          gap: 5px;
+        }
+        flex-wrap: wrap;
+        color: var(--grey-500);
+        font-size: 0.9em;
+
+        & > *:not(:last-child) {
+          &::after {
+            content: "•";
+            padding-left: 5px;
+          }
+        }
+
+        .comments {
+          @include flex-row($gap: 5px, $center-y: true);
+        }
+      }
+
+      .meta2 {
+        @include flex-row(5px);
+        .assigned-to {
+          color: var(--grey-500);
+          font-size: 0.9em;
+        }
+      }
+    }
+  }
+
+  .noResults {
+    @include flex-row($center-y: true);
+    margin: 16px;
+    color: var(--grey-500);
+
+    button {
+      margin-left: 10px;
+    }
+  }
+}

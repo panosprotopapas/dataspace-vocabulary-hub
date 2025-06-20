@@ -1,0 +1,60 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        list-all-communities/list-all-communities.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>List all communities</h3>
+<!-- Box-TABLE.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-table
+        isRootBox
+        crud="CRuD"
+        [interfaceComponent]="this"
+        [resource]="resource"
+        propertyName="List_32_all_32_communities"
+        [data]="resource.data"
+        tgtResourceType="Community"
+        placeholder="Add existing Community"
+        
+    >
+        <ng-template boxTableHeader>
+            <th>Community</th>
+            <th>Name</th>
+        </ng-template>
+        <ng-template [boxTableRow]="resource.data" let-resource>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Community"
+                    propertyName="Community"
+                    label="Community"
+                    crud="cRud"
+                    placeholder="Add Community"
+                    tgtResourceType="Community"
+                    isUni
+                    isTot
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-ALPHANUMERIC.html -->
+                <app-atomic-alphanumeric
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Name"
+                    propertyName="Name"
+                    label="Name"
+                    crud="cRUd"
+                    isUni
+                    isTot
+                ></app-atomic-alphanumeric>
+            </td>
+        </ng-template>
+    </app-box-table>
+</div>
+
+<ng-template #loading>
+    <app-box-table-loading [nrOfRows]="10"></app-box-table-loading>
+</ng-template>

@@ -1,0 +1,78 @@
+<div class="header">
+    <h1 i18n>My groups</h1>
+
+    <div class="spacer"></div>
+
+    <app-search-input
+        class="search"
+        [(query)]="searchQuery"
+        i18n-placeholder
+        placeholder="Search"
+    ></app-search-input>
+
+    @if (auth.isAccessible("Edit_32_group")) {
+        <a
+            (click)="backendExtra.createResource('Group', 'Edit_32_group')"
+            pButton
+            class="p-button-rounded"
+            label="Create new"
+            icon="pi pi-plus"
+        ></a>
+    }
+</div>
+
+@for (group of filteredActiveGroups; track group) {
+    <div class="group">
+        <a class="name" [routerLink]="['/group', group._id_]">{{ group._label_ }}</a>
+        <div class="meetings">{{ group.Meetings?.length }} meetings</div>
+        <div class="members">{{ group.Group_32_members?.length }} members</div>
+        <div class="more">
+            <app-ifcs-dropdown [resource]="group"></app-ifcs-dropdown>
+        </div>
+
+        @for (meeting of getUpcomingMeetings(group); track meeting) {
+            <div class="upcoming-meeting">
+                <ng-container i18n>Upcoming:</ng-container>
+                @if (meeting.Date) {
+                    <span>{{ meeting.Date }}</span>
+                }
+                @if (meeting._label_) {
+                    <span>{{ meeting._label_ }}</span>
+                }
+                @if (meeting.Location) {
+                    <span>{{ meeting.Location }}</span>
+                }
+            </div>
+        }
+    </div>
+}
+
+<div class="divider">
+    <span i18n>Archive</span>
+</div>
+
+@for (group of filteredArchivedGroups; track group) {
+    <div class="group">
+        <a class="name" [routerLink]="['/group', group._id_]">{{ group._label_ }}</a>
+        <div class="meetings">{{ group.Meetings?.length }} meetings</div>
+        <div class="members">{{ group.Group_32_members?.length }} members</div>
+        <div class="more">
+            <app-ifcs-dropdown [resource]="group"></app-ifcs-dropdown>
+        </div>
+
+        @for (meeting of getUpcomingMeetings(group); track meeting) {
+            <div class="upcoming-meeting">
+                <ng-container i18n>Upcoming:</ng-container>
+                @if (meeting.Date) {
+                    <span>{{ meeting.Date }}</span>
+                }
+                @if (meeting._label_) {
+                    <span>{{ meeting._label_ }}</span>
+                }
+                @if (meeting.Location) {
+                    <span>{{ meeting.Location }}</span>
+                }
+            </div>
+        }
+    </div>
+}

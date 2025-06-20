@@ -1,0 +1,229 @@
+CONTEXT "SemanticTreehouse"
+
+--[VIEWS]------------------------------------------------------------------------------------------
+VIEW "SkosConceptLink" : SkosConcept DEFAULT { txt1 : TXT "- ", label : skosPrefLabel } ENDVIEW
+VIEW "SkosConceptURI" : SkosConcept {
+  taxonomyURI      : skosInScheme;taxonomyURI
+, conceptLocalName : conceptLocalName
+} ENDVIEW
+
+VIEW "SkosConceptNoView" : SkosConcept ENDVIEW
+
+--[INTERFACES]-------------------------------------------------------------------------------------
+INTERFACE "ConceptView" FOR "User" : I[SkosConcept]   cRud BOX <TABS noRootTitle showNavMenu>
+  [ "Semantics"       : I[SkosConcept] BOX <FORM hideSubOnNoRecords>
+    [ "Local name"                   : conceptLocalName cRud
+    , "Definition"                   : skosDefinition   cRud
+    , "URI"                          : I                cRud <SkosConceptURI>
+    , "Preferred label"              : skosPrefLabel    cRud
+    , "Alternative label"            : skosAltLabel     cRud
+    , "Broader"                      : skosBroader      cRud
+    , "Narrower"                     : skosNarrower     cRud
+    , "Usage notes"                  : conceptNote      cRud
+    , "References"                   : dctReferences    cRud
+    , "Scheme"                       : skosInScheme     cRud
+    , "Hide tree export"             : hideTreeExport   cRud
+    , "Meta data"                    : aboutSkosConcept~;artefactMetadata BOX
+      [ "key"                        : key
+      , "value"                      : value
+      , "label"                      : type;label
+      , "description"                : type;description
+      , "seqNr"                      : type;seqNr
+      ]
+    ]
+  , "Used in" : I BOX <FORM>
+    [ "Taxonomy versions" : taxonomyVersionContainsSkosConcept~;isPublished;I[TaxonomyVersion]
+    ]
+  , "artefact"           : aboutSkosConcept[Artefact*SkosConcept]~ BOX <RAW form>
+    [ "issues"        : issueAbout~ BOX <TABLE sortable sortBy="_35_" order="desc">
+      [ "#"           : iid
+      , "Issue"       : I
+      , "Submitter"   : submitter
+      , "Is open"     : isOpen
+      , "Submitted"   : dateCreated
+      , "Labels"      : issueLabel
+      ]
+    ]
+  , "Review"             : aboutSkosConcept[Artefact*SkosConcept]~ BOX
+    [ "posts"           : dpAbout[DiscussionPost*Artefact]~ cRud BOX
+      [ "date"          : dpDateCreated
+      , "by"            : dpSubmitter
+      , "comment"       : dpContent
+      , "replies"       : dpReplyOf~ BOX
+        [ "date"        : dpDateCreated
+        , "by"          : dpSubmitter
+        , "comment"     : dpContent
+        ]
+      ]
+    ]
+  ]
+
+INTERFACE "Edit Concept" FOR "Beheerder" : I[SkosConcept]   CRuD BOX <FORM showNavMenu>
+  [ "Included in taxonomy"         : skosInScheme     cRUd
+  , "Included in taxonomy version" : taxonomyVersionContainsSkosConcept~ cRUd
+  , "Local name"                   : conceptLocalName cRUd
+  , "Definition"                   : skosDefinition   cRUd
+  , "URI"                          : I                cRud <SkosConceptURI>
+  , "Preferred label"              : skosPrefLabel    cRUd
+  , "Alternative label"            : skosAltLabel     cRUd
+  , "Broader"                      : skosBroader      cRUd
+  , "Narrower"                     : skosNarrower     cRUd
+  , "Usage notes"                  : conceptNote      cRUd 
+  , "References"                   : dctReferences    cRUd
+  , "Sequence number"              : conceptSeqNr     cRUd
+  , "Hide tree export"             : hideTreeExport   cRUd
+  , "Meta data"                    : aboutSkosConcept~ cRud BOX <RAW form>
+    [ "List"                       : artefactMetadata  CRuD BOX <TABLE sortable sortBy="Field" order="asc">
+      [ "Field"                    : I cRud BOX <SELECT>
+        [ "selectFrom"             : artefactMetadata~;artefactProject;project[MetadataType*Project]~ cRud <MetadataType>  -- population from which the user can make a selection.
+        , "setRelation"            : type                                       cRUd                 -- If the relation is [UNI], a newly selected object will replace the existing population.
+        , "emptyOption"            : TXT "- Type -"                                                  -- Text that shows when nothing is selected yet.
+        , "noOptionsTxt"           : TXT "No project metadata types defined to select from"          -- Text shown when there are no options to select
+        ]
+      , "Value"                    : value cRUd
+      ]
+    ]
+  ]
+
+INTERFACE "Taxonomy" FOR "User"  : I[Taxonomy]   BOX <FORM showNavMenu>
+[ "Specification"   : specName
+--  , "Identifier"      : specId
+  , "URI"             : taxonomyURI
+  , "Short description" : specShortDescription
+  , "Description"     : specDescription <DescriptionMD>
+  , "Versions"        : isVersionOf[SpecVersion*Specification]~;I[TaxonomyVersion] BOX <TABLE>
+    [ "Id"            : versionId
+    , "Status"        : versionStatus
+    , "Published"     : isPublished
+    , "Documentation" : specVersionDocumentation
+    , "Publication date" : publicationDate
+    , "Release notes" : releaseNotes
+    , "See also"      : relatedSpecVersion <SpecVersionLink>
+    , "Hide tree export": hideTreeExport
+    ]
+  , "More"                  : I[Taxonomy] BOX <TABS hideSubOnNoRecords>
+    [ "Related documents"   : specDocumentation
+    , "Acknowledgements"    : I BOX <FORM hideSubOnNoRecords>
+      [ "Created by"        : specCreatedByOrg
+      , "Authors"           : isVersionOf~;specVersionAuthor
+      , "Contributors"      : isVersionOf~;specVersionContributor
+      ]
+    ]
+  , "Artefact"      : aboutSpecification~ BOX <FORM>
+    [ "createdAt"   : createdAt
+    , "createdBy"   : createdBy
+    ]
+  ]
+
+INTERFACE "Edit Taxonomy" FOR Beheerder : I[Taxonomy] CRuD BOX <FORM showNavMenu>
+  [ "Specification ID" : specId                           cRUd
+  , "Taxonomy URI"  : taxonomyURI                         cRUd
+  , "Title"         : specName                            cRUd
+  , "Project"       : specProject                         cRUd
+  , "Highlighted"   : isHighlighted                       cRUd
+  , "Icon"          : specIconFile                        cRUd
+  , "IconFile"      : specIconFileObject                  CRUd
+  , "Short description" : specShortDescription            cRUd
+  , "Description"   : specDescription                     cRUd <DescriptionMD>
+  , "Versions"      : isVersionOf~;I[TaxonomyVersion] CRuD BOX <TABLE sortable sortBy="Version_32_id" order="desc">
+    [ "Version"       : I
+    , "Version id"    : versionId                         cRUd
+    , "Status"        : versionStatus                     cRUd
+    , "Locked"        : isLocked                          cRud
+    , "Published"     : isPublished                       cRUd
+    , "Highlighted"   : isHighlighted                     cRUd
+    ]
+  , "More"                  : I[Taxonomy] BOX <TABS>
+    [ "Concepts"            : skosInScheme~ BOX <TABLE sortable sortBy="Sequence_32_nr" order="asc">
+      [ "Concept"           : I <SkosConceptLink>
+      , "Label"             : skosPrefLabel
+      , "Definition"        : skosDefinition
+      , "Added"             : dateAdded
+      , "Removed"           : dateRemoved
+      , "Sequence nr"       : conceptSeqNr
+      ]
+    , "Related documents"   : specDocumentation           CRUd
+    , "Acknowledgements"    : I BOX <FORM>
+      [ "Created by"        : specCreatedByOrg            cRUd
+      , "Note"              : TXT "Authors and contributors are stated by version"
+      , "Authors"           : isVersionOf~;specVersionAuthor
+      , "Contributors"      : isVersionOf~;specVersionContributor
+      ]
+    ]
+  ]
+
+INTERFACE "Edit taxonomy version" FOR Beheerder : I[TaxonomyVersion] cRuD BOX <TABS showNavMenu>
+  [ "Version mngt" : I INTERFACE "EditSpecVersionInfo"
+  , "Content" : I BOX <FORM>
+    [ "Taxonomy version URI"   : taxonomyVersionURI       cRUd
+    , "Hide tree export"       : hideTreeExport           cRUd
+    , "Top level concepts"     : taxonomyVersionHasTopConcept cRUd
+    , "Included concepts"      : taxonomyVersionContainsSkosConcept cRUd
+    ]
+  , "Release notes"            : releaseNotes             cRUd <NoteMD>
+  , "Acknowledgements"         : I BOX <FORM>
+    [ "Authors"                : specVersionAuthor        cRUd
+    , "Contributors"           : specVersionContributor   cRUd
+    ]
+  ]
+
+API "TaxonomyTree" FOR "User" : I[TaxonomyVersion] BOX
+  [ "versionId"       : versionId
+  , "concepts"        : taxonomyVersionContainsSkosConcept BOX
+    [ "id"            : I
+    , "localName"     : conceptLocalName
+    , "label"         : skosPrefLabel
+    , "broader"       : skosBroader
+    , "seqNr"         : conceptSeqNr
+    ]
+  , "topLevelConcepts": taxonomyVersionHasTopConcept <SkosConceptNoView>
+  , "taxonomy"        : isVersionOf BOX
+    [ "techId"        : I
+    , "id"            : specId
+    , "name"          : specName
+    , "project"       : specProject BOX
+      [ "id"          : I
+      , "name"        : projectName
+      ]
+    ]
+  ]
+
+API "TaxonomyData" FOR SYSTEM : I[TaxonomyVersion] BOX
+  [ "taxonomyId"      : isVersionOf;specId
+  , "taxonomyURI"     : isVersionOf;taxonomyURI
+  , "taxonomyVersionURI": taxonomyVersionURI
+  , "name"            : isVersionOf;specName
+  , "versionId"       : versionId
+  , "versionStatus"   : versionStatus
+  , "predecessorURI"  : hasPredecessor;I[TaxonomyVersion];taxonomyVersionURI
+-- Short description is not yet added here, might be in the future if we want to use it.
+  , "description"     : isVersionOf;specDescription
+  , "creatorOrg"      : isVersionOf;specCreatedByOrg;orgFullName
+  , "createdDate"     : publicationDate
+  , "concepts"        : taxonomyVersionContainsSkosConcept BOX
+    [ "id"            : I
+    , "localName"     : conceptLocalName
+    , "seqNr"         : conceptSeqNr
+    , "label"         : skosPrefLabel
+    , "altLabel"      : skosAltLabel
+    , "definition"    : skosDefinition
+    , "broader"       : skosBroader
+    , "narrower"      : skosNarrower
+    , "references"    : dctReferences
+    , "note"          : conceptNote
+    , "metadata"      : aboutSkosConcept~;artefactMetadata BOX
+      [ "type"        : type
+      , "value"       : value
+      ]
+    ]
+  , "topLevelConcepts": taxonomyVersionHasTopConcept
+  , "projectMetadataTypes" : isVersionOf;specProject;project[MetadataType*Project]~ BOX
+    [ "type"        : I
+    , "key"         : key
+    , "label"       : label
+    , "description" : description
+    , "seqNr"       : seqNr
+    ]
+  ]
+
+ENDCONTEXT

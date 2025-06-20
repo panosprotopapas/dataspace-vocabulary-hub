@@ -1,0 +1,7 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include modal;
+
+  @include flex-col();
+}

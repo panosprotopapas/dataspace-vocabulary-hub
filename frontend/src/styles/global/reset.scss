@@ -1,0 +1,153 @@
+@use "../abstracts" as *;
+
+/**
+ * Default styling for bare html elements.
+ */
+
+html {
+  height: 100%;
+  font-size: 15px;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  background-color: white;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: var(--primary-color-700);
+
+  &:hover {
+    color: var(--primary-color-900);
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  color: inherit;
+}
+
+h1 {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 38px;
+}
+
+h2 {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 130%;
+}
+
+h3 {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 130%;
+}
+
+h4,
+h5,
+h6 {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 150%;
+}
+
+mark {
+  background: #fff8e1;
+  padding: 0.25rem 0.4rem;
+  border-radius: 5px;
+  font-family: monospace;
+}
+
+blockquote {
+  margin: 0;
+  padding: 0 2rem;
+  border-left: 4px solid #90a4ae;
+}
+
+hr {
+  border-top: solid var(--grey-300);
+  border-width: 1px 0 0 0;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+select {
+  background: white;
+  border: 1px solid var(--grey-400);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem; // Match primeNG
+}
+
+textarea {
+  background: white;
+  border: 1px solid var(--grey-400);
+  border-radius: 4px;
+  padding: 5px;
+}
+
+input[type="text"] {
+  background: white;
+  border: 1px solid var(--grey-400);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem; // Match primeNG
+}
+
+// Match primeNG focus ring
+input,
+select,
+textarea {
+  &:focus {
+    outline: 0 none;
+    outline-offset: 0;
+    border-color: #05a4c7;
+    box-shadow:
+      inset 0 0 0 1px #05a4c7,
+      inset 0 0 0 1px #05a4c7,
+      inset 0 0 0 1px #05a4c7,
+      inset 0 0 0 1px #05a4c7;
+  }
+}
+
+label {
+  color: var(--grey-600);
+}
+
+ul {
+  margin: 0;
+  padding-left: 1em;
+}
+
+table {
+  th {
+    text-align: left;
+  }
+}

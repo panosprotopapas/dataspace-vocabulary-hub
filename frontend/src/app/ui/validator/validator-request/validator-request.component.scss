@@ -1,0 +1,29 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(15px);
+}
+
+#xmlEditor {
+  min-height: 300px;
+}
+
+.example-wrap {
+  @include desktop {
+    @include flex-row(20px);
+  }
+  @include mobile {
+    @include flex-col;
+  }
+  > * {
+    flex: 1;
+  }
+}
+
+.form-group {
+  @include flex-col;
+}
+
+.validate-btn {
+  @include flex-row;
+}

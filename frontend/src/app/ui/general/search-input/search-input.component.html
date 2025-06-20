@@ -1,0 +1,23 @@
+@if (!query) {
+    <div class="button-key">
+        <span>CTRL+K</span>
+    </div>
+}
+
+<i
+    class="pi"
+    [class.pi-search]="!query"
+    [class.pi-times-circle]="!!query"
+    (click)="setQuery('')"
+></i>
+
+<input
+    #search
+    (keydown.esc)="setQuery('')"
+    type="text"
+    pInputText
+    class="p-inputtext-sm"
+    [ngModel]="query"
+    (ngModelChange)="setQuery($event)"
+    [placeholder]="placeholder"
+/>

@@ -1,0 +1,33 @@
+<div class="top-row">
+    @if (loading) {
+        <div class="spinner"></div>
+    }
+
+    <div class="label" (click)="expanded = !expanded">
+        {{ label }}
+    </div>
+
+    <a (click)="expanded = !expanded">
+        <i class="pi" [class.pi-caret-right]="!expanded" [class.pi-caret-down]="expanded"></i>
+        @if (expanded) {
+            <ng-container i18n>Collapse</ng-container>
+        }
+        @if (!expanded) {
+            <ng-container i18n>Expand</ng-container>
+        }
+    </a>
+
+    <a (click)="copy()">
+        <i class="pi pi-copy"></i>
+        @if (copyMsg) {
+            {{ copyMsg }}
+        }
+        @if (!copyMsg) {
+            <ng-container i18n>Copy</ng-container>
+        }
+    </a>
+</div>
+
+@if (maxHeight !== "0px" || expanded) {
+    <pre [ngStyle]="{ maxHeight: expanded ? '' : maxHeight }"><code [highlight]="code"></code></pre>
+}

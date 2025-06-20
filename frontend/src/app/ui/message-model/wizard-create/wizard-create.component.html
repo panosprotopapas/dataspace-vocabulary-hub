@@ -1,0 +1,245 @@
+<app-wizard-bar [activeStep]="1" [messageId]="messageId"></app-wizard-bar>
+
+<div class="head">
+    <h1 i18n>Create message model</h1>
+
+    <a
+        href="https://www.semantic-treehouse.nl/docs/wizard/step1-message-model-preparation"
+        target="_blank"
+        class="external-help"
+    >
+        <i class="pi pi-info-circle"></i> <span i18n>Read help</span>
+    </a>
+</div>
+
+<form [formGroup]="formGroup">
+    <h5 i18n>Specification</h5>
+
+    <div class="form-group p-float-label">
+        <input type="text" pInputText formControlName="specName" />
+        <label i18n class="required">Specification name</label>
+    </div>
+
+    <div class="form-group p-float-label">
+        <p-dropdown
+            formControlName="projectId"
+            [options]="projects"
+            optionLabel="_label_"
+            optionValue="_id_"
+            dataKey="_id_"
+            appendTo="body"
+            filter="true"
+            filterBy="_label_"
+        />
+        <label i18n class="required">Project</label>
+    </div>
+
+    <h5 i18n>Version</h5>
+
+    <div class="form-group p-float-label">
+        <input type="text" pInputText formControlName="versionId" />
+        <label i18n class="required">Model version</label>
+    </div>
+
+    <div class="form-group p-float-label">
+        <p-dropdown
+            formControlName="status"
+            [options]="statusses"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+        />
+        <label i18n>Status</label>
+    </div>
+
+    <h5 i18n>Message</h5>
+
+    <div class="form-group p-float-label">
+        <input type="text" pInputText formControlName="messageName" />
+        <label i18n class="required">Message name</label>
+    </div>
+
+    <div class="form-group p-float-label">
+        <input
+            type="text"
+            pInputText
+            formControlName="namespaceUri"
+            [placeholder]="defaultNamespaceUri"
+        />
+        <label i18n>Message namespace URI</label>
+    </div>
+
+    <h5 i18n>Message basis</h5>
+
+    <div class="message-basis-wrap">
+        <label>
+            <p-radioButton value="ontology" formControlName="messageBasis"></p-radioButton>
+
+            <div class="explanation">
+                <span i18n>Ontology</span>
+                <p i18n>A predefined network of terms</p>
+            </div>
+        </label>
+
+        <label>
+            <p-radioButton value="jsonSchema" formControlName="messageBasis"></p-radioButton>
+
+            <div class="explanation">
+                <span i18n>JSON schema</span>
+                <p i18n>A pre-existing model in JSON schema format</p>
+            </div>
+        </label>
+
+        <label>
+            <p-radioButton value="sample" formControlName="messageBasis"></p-radioButton>
+
+            <div class="explanation">
+                <span i18n>Sample data</span>
+                <p i18n>A sample file in CSV or JSON format of messages you exchange.</p>
+            </div>
+        </label>
+
+        <label>
+            <p-radioButton value="blank" formControlName="messageBasis"></p-radioButton>
+
+            <div class="explanation">
+                <span i18n>None</span>
+                <p i18n>A blank message you customize later.</p>
+            </div>
+        </label>
+    </div>
+
+    @if (formGroup.value.messageBasis == "ontology") {
+        <ng-container formGroupName="ontology">
+            <h5 i18n>Import ontologies</h5>
+
+            <div class="form-group p-float-label">
+                <p-multiSelect
+                    [options]="ontologies"
+                    formControlName="selectedOntologies"
+                    i18n-defaultLabel
+                    defaultLabel="Select an ontology"
+                    i18n-optionLabel
+                    optionLabel="name"
+                    display="chip"
+                    [style]="{ width: '100%' }"
+                />
+                <label i18n>Ontologies</label>
+            </div>
+
+            <div class="form-group p-float-label">
+                <p-autoComplete
+                    formControlName="rootClass"
+                    placeholder="Full URI of a class from the selected ontologies"
+                    (completeMethod)="ontologySearchRootClass($event)"
+                    [suggestions]="ontologyRootSuggestions"
+                    [dropdown]="ontologyClasses.length > 0"
+                />
+                <label i18n class="required">Root class for message</label>
+            </div>
+        </ng-container>
+    }
+
+    @if (formGroup.value.messageBasis == "jsonSchema") {
+        <ng-container formGroupName="jsonSchema">
+            <h5 i18n>Import JSON schemas</h5>
+
+            <div class="form-group p-float-label">
+                <p-multiSelect
+                    [options]="jsonSchemas"
+                    formControlName="selectedJsonSchemas"
+                    i18n-defaultLabel
+                    defaultLabel="Select a JSON schema"
+                    i18n-optionLabel
+                    optionLabel="name"
+                    display="chip"
+                    [style]="{ width: '100%' }"
+                />
+                <label i18n>JSON Schemas</label>
+            </div>
+
+            <div class="form-group p-float-label">
+                <textarea pInputTextarea formControlName="jsonPointer"></textarea>
+                <label i18n>JSON pointer to root</label>
+            </div>
+        </ng-container>
+    }
+
+    @if (formGroup.value.messageBasis == "sample") {
+        <ng-container formGroupName="sample">
+            <h5 i18n>Sample type</h5>
+
+            <div class="sample-type-wrap">
+                @for (sampleType of sampleTypes; track sampleType) {
+                    @if (sampleType) {
+                        <label>
+                            <p-radioButton
+                                [value]="sampleType"
+                                formControlName="sampleType"
+                            ></p-radioButton>
+
+                            {{ sampleType | uppercase }}
+                        </label>
+                    }
+                }
+            </div>
+
+            @if (sampleGroup.value.sampleType) {
+                @if (sampleGroup.value.sampleType == "csv") {
+                    <div class="sample-help">
+                        <i class="pi pi-info-circle"></i>
+                        <span i18n
+                            >Make sure your csv file contains a header row with column names.</span
+                        >
+                    </div>
+                }
+
+                <div class="form-group">
+                    <textarea
+                        pInputTextarea
+                        formControlName="content"
+                        placeholder="Paste your sample data here"
+                    ></textarea>
+                </div>
+
+                @if (sampleError) {
+                    <div class="sample-error">
+                        <i class="pi pi-exclamation-triangle"></i>
+                        <span>{{ sampleError }}</span>
+                    </div>
+                }
+
+                <div class="flex gap-2 align-items-center">
+                    <span i18n class="text-700">or</span>
+
+                    <p-fileUpload
+                        #sampleFileUpload
+                        mode="basic"
+                        chooseLabel="Pick file"
+                        i18n-chooseLabel
+                        styleClass="p-button-rounded p-button-outlined"
+                        [multiple]="false"
+                        (onSelect)="selectSampleFile($event)"
+                    ></p-fileUpload>
+                </div>
+            }
+        </ng-container>
+    }
+
+    <div class="action-row">
+        @if (!creating) {
+            <button
+                pButton
+                class="p-button-rounded"
+                i18n-label
+                label="Create message model"
+                (click)="createSpec()"
+                [disabled]="!formGroup.valid"
+            ></button>
+        }
+
+        @if (creating) {
+            <div class="spinner"></div>
+        }
+    </div>
+</form>

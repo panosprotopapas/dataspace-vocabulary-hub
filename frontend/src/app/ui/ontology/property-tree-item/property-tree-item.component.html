@@ -1,0 +1,135 @@
+@if (prop().targetSubClasses.length <= 1) {
+    <div
+        class="tree-item-row"
+        [ngClass]="{
+            'object-property': prop().propertyType === 'owl:ObjectProperty',
+            'datatype-property': prop().propertyType === 'owl:DatatypeProperty',
+            'generic-property': prop().propertyType === 'rdf:Property',
+            'fade-out':
+                options().searchQuery &&
+                !getLabel().toLocaleLowerCase().includes(options().searchQuery.toLocaleLowerCase()),
+        }"
+        [title]="'Add ' + getLabel()"
+        (click)="
+            selectPropertyEmitter.emit([
+                {
+                    property: prop(),
+                    targetUri: prop().targetSubClasses.length
+                        ? prop().targetSubClasses[0].uri
+                        : prop().targetClass,
+                },
+            ])
+        "
+    >
+        @if (!prop().loading) {
+            <i class="pi pi-fw" [ngClass]="mode() === 'add' ? 'pi-plus-circle' : 'pi-circle'"></i>
+        }
+        @if (prop().loading) {
+            <i class="pi pi-fw pi-spin pi-spinner"></i>
+        }
+
+        <div class="label-wrap">
+            <div class="cardinality">{{ prop().min }}…{{ prop().max }}</div>
+
+            <div class="label">
+                {{ getLabel() }}
+            </div>
+        </div>
+
+        @if (prop().deprecated) {
+            <i class="pi pi-exclamation-triangle" title="Deprecated"></i>
+        }
+    </div>
+}
+
+@if (prop().targetSubClasses.length > 1) {
+    <div
+        class="tree-item-row"
+        [ngClass]="{
+            'object-property': prop().propertyType === 'owl:ObjectProperty',
+            'datatype-property': prop().propertyType === 'owl:DatatypeProperty',
+            'generic-property': prop().propertyType === 'rdf:Property',
+            'fade-out':
+                options().searchQuery &&
+                !getLabel().toLocaleLowerCase().includes(options().searchQuery.toLocaleLowerCase()),
+        }"
+        [title]="'Show target classes for property ' + getLabel()"
+        (click)="showTargetSubClasses = !showTargetSubClasses"
+    >
+        @if (!prop().loading) {
+            <i
+                class="pi pi-fw"
+                [ngClass]="{
+                    'pi-caret-right': !showTargetSubClasses,
+                    'pi-caret-down': showTargetSubClasses,
+                }"
+            ></i>
+        }
+        @if (prop().loading) {
+            <i class="pi pi-fw pi-spin pi-spinner"></i>
+        }
+
+        <div class="label-wrap">
+            <div class="cardinality">{{ prop().min }}…{{ prop().max }}</div>
+
+            <div class="label">{{ getLabel() }}...</div>
+        </div>
+    </div>
+}
+
+@if (showTargetSubClasses) {
+    <div class="tree-item-children">
+        @for (sub of targetSubClasses(); track sub) {
+            <ng-template *ngTemplateOutlet="targetSubClassTemplate; context: { $implicit: sub }">
+            </ng-template>
+        }
+    </div>
+}
+
+<ng-template #targetSubClassTemplate let-sub>
+    <div
+        class="tree-item-row"
+        [ngClass]="{
+            'object-property': prop().propertyType === 'owl:ObjectProperty',
+            'datatype-property': prop().propertyType === 'owl:DatatypeProperty',
+            'generic-property': prop().propertyType === 'rdf:Property',
+            'fade-out':
+                options().searchQuery &&
+                !sub.label.toLocaleLowerCase().includes(options().searchQuery.toLocaleLowerCase()),
+            'indented-subclass': sub.showAsIndentedSubClass,
+        }"
+        [title]="'Add ' + getLabel()"
+        (click)="
+            selectPropertyEmitter.emit([
+                {
+                    property: prop(),
+                    targetUri: sub.uri,
+                },
+            ]);
+            showTargetSubClasses = false
+        "
+    >
+        <i class="pi pi-fw" [ngClass]="mode() === 'add' ? 'pi-plus-circle' : 'pi-circle'"></i>
+
+        <div class="label-wrap">
+            <div class="label">
+                {{ sub.label }}
+            </div>
+        </div>
+
+        @if (sub.deprecated) {
+            <i class="pi pi-exclamation-triangle" title="Deprecated"></i>
+        }
+    </div>
+
+    @if (sub.children?.length) {
+        <div class="target-subclass-children">
+            @for (child of sub.children; track child) {
+                <ng-template
+                    *ngTemplateOutlet="targetSubClassTemplate; context: { $implicit: child }"
+                >
+                </ng-template>
+            }
+        </div>
+    }
+</ng-template>

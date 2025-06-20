@@ -1,0 +1,84 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        organizations/organizations.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>Organizations</h3>
+<!-- Box-TABLE.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-table
+        isRootBox
+        crud="cRud"
+        [interfaceComponent]="this"
+        [resource]="resource"
+        propertyName="Organizations"
+        [data]="resource.data"
+        tgtResourceType="Organization"
+        placeholder="Add existing Organization"
+        sortable sortBy="_sortValues_.Organization" sortOrder="asc"
+        
+    >
+        <ng-template boxTableHeader>
+            <th pSortableColumn="_sortValues_.Organization">
+                <span>Organization</span>
+                <p-sortIcon field="_sortValues_.Organization"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Short_32_name">
+                <span>Short name</span>
+                <p-sortIcon field="_sortValues_.Short_32_name"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Full_32_name">
+                <span>Full name</span>
+                <p-sortIcon field="_sortValues_.Full_32_name"></p-sortIcon>
+            </th>
+        </ng-template>
+        <ng-template [boxTableRow]="resource.data" let-resource>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Organization"
+                    propertyName="Organization"
+                    label="Organization"
+                    crud="cRud"
+                    placeholder="Add Organization"
+                    tgtResourceType="Organization"
+                    isUni
+                    isTot
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-ALPHANUMERIC.html -->
+                <app-atomic-alphanumeric
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Short_32_name"
+                    propertyName="Short_32_name"
+                    label="Short name"
+                    crud="cRud"
+                    isUni
+                    isTot
+                ></app-atomic-alphanumeric>
+            </td>
+            <td>
+                <!-- Atomic-ALPHANUMERIC.html -->
+                <app-atomic-alphanumeric
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Full_32_name"
+                    propertyName="Full_32_name"
+                    label="Full name"
+                    crud="cRud"
+                    isUni
+                    isTot
+                ></app-atomic-alphanumeric>
+            </td>
+        </ng-template>
+    </app-box-table>
+</div>
+
+<ng-template #loading>
+    <app-box-table-loading [nrOfRows]="10"></app-box-table-loading>
+</ng-template>

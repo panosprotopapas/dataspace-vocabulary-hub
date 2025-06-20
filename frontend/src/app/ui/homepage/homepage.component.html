@@ -1,0 +1,36 @@
+<div class="intro">
+    <!-- TODO: get content from backend -->
+    <div [appMarkdown]="content"></div>
+</div>
+
+<div class="specs">
+    <h3 i18n>Specifications</h3>
+    <app-h-slider>
+        @if (specs.length !== 0) {
+            @for (specification of specs; track specification) {
+                <app-specification-card
+                    class="spec-card"
+                    [specification]="specification"
+                ></app-specification-card>
+            }
+        } @else {
+            @for (numer of [1, 2, 3]; track numer) {
+                <app-specification-card-skeleton size="medium"></app-specification-card-skeleton>
+            }
+        }
+    </app-h-slider>
+    <a routerLink="/specifications" i18n>View all specifications</a>
+</div>
+
+<div class="recent">
+    <h3 i18n>Recently viewed</h3>
+
+    <div class="recent-rows">
+        @for (item of recentlyViewed.getAll(); track item) {
+            <div>
+                <div class="label">{{ item.type }}</div>
+                <a [routerLink]="item.url">{{ item.label }}</a>
+            </div>
+        }
+    </div>
+</div>

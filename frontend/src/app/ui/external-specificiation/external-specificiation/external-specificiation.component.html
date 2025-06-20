@@ -1,0 +1,122 @@
+@if (!spec) {
+    <div class="spinner"></div>
+}
+
+@if (spec) {
+    <app-spec-header [specification]="spec" specType="External specification">
+        <app-ifcs-dropdown more size="small" [resource]="spec"></app-ifcs-dropdown>
+    </app-spec-header>
+
+    <p-table [value]="getVersions(spec)" [tableStyle]="{ 'min-width': '50rem' }" class="versions">
+        <ng-template pTemplate="header">
+            <tr>
+                <th i18n>Version</th>
+                <th i18n>Links</th>
+                <th i18n>Publication date</th>
+                <th i18n>See also</th>
+                <th i18n>Additional documentation</th>
+                <th></th>
+            </tr>
+        </ng-template>
+
+        <ng-template
+            pTemplate="body"
+            [appTypedTableRow]="spec.Versions"
+            let-version
+            let-rowIndex="rowIndex"
+        >
+            <tr
+                [class.deprecated]="specHelper.isDeprecated(version.Status)"
+                [class.not-published]="!version.Published"
+            >
+                <td>
+                    <div class="version-cell">
+                        <span>
+                            {{ version._label_ }}
+                        </span>
+
+                        <span class="status">
+                            {{ version.Status }}
+                        </span>
+                    </div>
+                </td>
+
+                <td>
+                    <div class="links">
+                        @for (link of version.Links; track link) {
+                            <a [href]="link._view_.url" target="_blank">
+                                {{ link._view_.label }}
+                                <i class="pi pi-fw pi-external-link"></i>
+                            </a>
+                        }
+                    </div>
+                </td>
+
+                <td>{{ version.Publication_32_date }}</td>
+
+                <td>
+                    <div class="see-also">
+                        @for (also of version.See_32_also; track also) {
+                            <a appSpecOverviewLink [specVersion]="also._view_">
+                                {{ also._view_.specName }}
+                                @if (also._view_.versionId !== null) {
+                                    <span>v{{ also._view_.versionId }}</span>
+                                }
+                            </a>
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <div class="files">
+                        @for (
+                            documentation of version.Additional_32_documentation;
+                            track documentation
+                        ) {
+                            <app-file-object-view
+                                [fileObject]="documentation"
+                            ></app-file-object-view>
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <app-ifcs-dropdown size="small" [resource]="version"></app-ifcs-dropdown>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+    <p-tabView>
+        @if (spec.More.Related_32_documents.length) {
+            <p-tabPanel i18n-header header="Related documents">
+                <app-spec-related-documents [spec]="spec"></app-spec-related-documents>
+            </p-tabPanel>
+        }
+
+        <!-- Release notes -->
+        <p-tabPanel i18n-header header="Release notes">
+            <p-accordion [activeIndex]="0">
+                @for (version of getVersions(spec); track version) {
+                    @if (version.Release_32_notes) {
+                        <p-accordionTab
+                            [header]="version.Version_32_id"
+                            class="description user-text"
+                        >
+                            @if (version.Release_32_notes) {
+                                <div [appMarkdown]="version.Release_32_notes"></div>
+                            }
+                        </p-accordionTab>
+                    }
+                }
+            </p-accordion>
+        </p-tabPanel>
+
+        <!-- Acknowledgements -->
+        @if (specHelper.hasAcknowledgements(spec)) {
+            <p-tabPanel i18n-header header="Acknowledgements">
+                <app-spec-acknowledgements [spec]="spec"></app-spec-acknowledgements>
+            </p-tabPanel>
+        }
+    </p-tabView>
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" 
+    xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <xs:import namespace="http://purl.oclc.org/dsdl/svrl" schemaLocation="svrl.xsd" />
+
+    <!-- The root element -->
+    <xs:element name="ValidationResponse" type="ValidationResponseType"/>
+
+    <xs:complexType name="ValidationResponseType">
+        <xs:sequence>
+            <xs:element name="XMLWellformed" type="xs:boolean" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="SchemaValid" type="xs:boolean" minOccurs="1" maxOccurs="1" nillable="true"/>
+            <xs:element name="BusinessRulesValid" type="xs:boolean" minOccurs="1" maxOccurs="1" nillable="true"/>
+            <xs:element name="ValidationMessage" type="xs:string" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="XMLErrors" minOccurs="0" maxOccurs="1">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="XMLError" type="XMLError" minOccurs="1" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="SchemaErrors" minOccurs="0" maxOccurs="1">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="XMLError" type="XMLError" minOccurs="1" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="SVRLReports" minOccurs="0" maxOccurs="1">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element ref="svrl:schematron-output" minOccurs="0" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="XMLError">
+        <xs:sequence>
+            <xs:element name="ColNr" type="xs:int" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="LineNr" type="xs:int" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="LineTxt" type="xs:string" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="ErrorLevel" type="xs:int" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="ErrorCode" type="xs:int" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="ErrorMessage" type="xs:string" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>

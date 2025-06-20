@@ -1,0 +1,90 @@
+@if (issue) {
+    <main class="main">
+        <div class="thread">
+            <!-- Comment -->
+
+            <app-issue-card [issue]="top">
+                <app-ifcs-dropdown after-meta size="small" [resource]="issue"></app-ifcs-dropdown>
+            </app-issue-card>
+
+            @if (issue.Solution) {
+                <app-issue-card [issue]="solution"></app-issue-card>
+            }
+
+            @if (issue.Reply) {
+                <app-issue-card [issue]="reply"></app-issue-card>
+            }
+
+            @for (comment of discussion; track comment) {
+                <app-issue-card #comment [issue]="comment"></app-issue-card>
+            }
+
+            <div class="create-wrap">
+                <h4 i18n>Add comment</h4>
+
+                <app-ckeditor [(value)]="newComment"></app-ckeditor>
+
+                @if (!submittingComment) {
+                    <button
+                        i18n-label
+                        label="Submit"
+                        type="button"
+                        pButton
+                        class="p-button-rounded"
+                        (click)="submitComment()"
+                    ></button>
+                }
+
+                @if (submittingComment) {
+                    <div class="spinner"></div>
+                }
+            </div>
+        </div>
+
+        <div class="sideRight">
+            <div class="discussionStatus">
+                <div class="label" i18n>Status</div>
+                <div class="status">
+                    <img class="statusImg" [src]="issueHelper.getStatusImage(issue)" />
+                    @if (issue.Open) {
+                        <span i18n>Open</span>
+                    } @else {
+                        <span i18n>Closed</span>
+                    }
+                </div>
+            </div>
+
+            <div class="assigned-to">
+                <div class="label" i18n>Assigned to</div>
+                @if (issue.Assigned_32_to) {
+                    <div class="value">{{ issue.Assigned_32_to._view_.displayName }}</div>
+                }
+            </div>
+
+            <div>
+                <div class="label" i18n>Labels</div>
+
+                <div class="pills">
+                    @for (label of issue.Labels; track label) {
+                        <app-label-pill
+                            [label]="label.Label"
+                            [color]="label.Color"
+                            [description]="label.Description"
+                        ></app-label-pill>
+                    }
+                </div>
+            </div>
+
+            <!-- TODO -->
+            <!-- <hr /> -->
+            <!-- <button
+            i18n-label
+            label="Subscribe"
+            type="button"
+            pButton
+            class="p-button-rounded"
+            icon="pi pi-bell"
+        ></button> -->
+        </div>
+    </main>
+}

@@ -1,0 +1,174 @@
+@if (displayMode == "card") {
+    <div class="specification-card" [class.highlighted]="specification.isHighlighted">
+        <div class="spec-type">{{ specHelper.translateSpecificationType(specificationType) }}</div>
+
+        <div class="title-row">
+            @if (hasIcon()) {
+                <img [src]="getIconUrl()" (error)="handleMissingImage($event)" />
+            }
+
+            <a class="title" [routerLink]="getOverviewRouterLink()">{{ specification.name }}</a>
+        </div>
+
+        <div class="description-row" [class.no-description]="!getDescription()">
+            @if (getDescription()) {
+                <div
+                    class="description"
+                    [innerHTML]="getDescription()"
+                    [title]="getDescription()"
+                ></div>
+            }
+        </div>
+
+        @if (highlightedVersion) {
+            <div class="version-label">
+                v{{ highlightedVersion.versionId }}
+                @if (highlightedVersion.publicationDate) {
+                    -
+                    {{ highlightedVersion.publicationDate }}
+                }
+            </div>
+        }
+
+        <div class="actions-row">
+            <ng-container *ngTemplateOutlet="actions"></ng-container>
+        </div>
+    </div>
+}
+
+@if (displayMode == "table-row") {
+    <ng-container [class.highlighted]="specification.isHighlighted">
+        <td class="img-row">
+            @if (hasIcon()) {
+                <img [src]="getIconUrl()" (error)="handleMissingImage($event)" />
+            }
+        </td>
+
+        <td class="title-row">
+            <a class="title" [routerLink]="getOverviewRouterLink()">{{ specification.name }}</a>
+        </td>
+
+        <td class="spec-type">{{ specHelper.translateSpecificationType(specificationType) }}</td>
+
+        <td class="description" [innerHTML]="getDescription()" [title]="getDescription()"></td>
+
+        <td class="version-label">
+            @if (highlightedVersion) {
+                v{{ highlightedVersion.versionId }}
+                @if (highlightedVersion.publicationDate) {
+                    -
+                    {{ highlightedVersion.publicationDate }}
+                }
+            }
+        </td>
+
+        <td class="actions-row">
+            <ng-container *ngTemplateOutlet="actions"></ng-container>
+        </td>
+    </ng-container>
+}
+
+<ng-template #actions>
+    <!-- Message -->
+    @if (highlightedVersion && highlightedVersion.rootMessage) {
+        <a [routerLink]="['/message-model-tree', highlightedVersion.rootMessage._id_]" i18n>
+            Tree view
+        </a>
+    }
+
+    @if (validatorSyntaxBinding$ | async; as syntaxBinding) {
+        <a [routerLink]="['/validator', syntaxBinding._id_]" i18n> Validate </a>
+    }
+
+    <!-- Ontology -->
+    @if (highlightedVersion && highlightedVersion.ontology) {
+        <a
+            [href]="
+                'api/v1/specification/ontology/' +
+                highlightedVersion.ontology._id_ +
+                '/version/' +
+                highlightedVersion._id_ +
+                '/webvowl'
+            "
+            target="_blank"
+            i18n
+        >
+            Graph view
+        </a>
+
+        <a [routerLink]="['/ontology/treeview', highlightedVersion._id_]" i18n> Tree view </a>
+    }
+    @if (isOntology() && highlightedVersion) {
+        <a
+            [href]="
+                'api/v1/specification/ontology/' +
+                highlightedVersion.ontology._id_ +
+                '/version/' +
+                highlightedVersion._id_ +
+                '?format=ttl'
+            "
+            target="_blank"
+        >
+            <span i18n>Export ttl</span>
+            <i class="pi pi-fw pi-download"></i>
+        </a>
+    }
+
+    <!-- Taxonomy -->
+    @if (highlightedVersion && highlightedVersion.taxonomySpec) {
+        <a [routerLink]="['/taxonomy/treeview', highlightedVersion._id_]" i18n> Tree view </a>
+    }
+
+    <!-- External specification - single link -->
+    @if (highlightedVersion && (highlightedVersion.externalSpec?.links?.length ?? 0) == 1) {
+        @for (link of highlightedVersion.externalSpec.links; track link) {
+            <a target="_blank" [href]="link.url" class="external-link">
+                <span class="ellipsis">{{ link.label }}</span>
+                <i class="pi pi-fw pi-external-link"></i>
+            </a>
+        }
+    }
+
+    <!-- External specification - multiple links -->
+    @if (highlightedVersion && (highlightedVersion.externalSpec?.links?.length ?? 0) > 1) {
+        <p-overlayPanel #dropdown>
+            <ng-template pTemplate>
+                <div class="external-links-dropdown">
+                    @for (link of highlightedVersion.externalSpec.links; track link) {
+                        <a [href]="link.url" target="_blank">
+                            <span>{{ link.label }}</span>
+                            <i class="pi pi-fw pi-external-link"></i>
+                        </a>
+                    }
+                </div>
+            </ng-template>
+        </p-overlayPanel>
+        <a (click)="dropdown.toggle($event)">
+            <span i18n>Navigate</span>
+        </a>
+    }
+
+    <!-- Technical specification - single document -->
+    @if (highlightedVersion && (highlightedVersion.technicalSpec?.docs?.length ?? 0) == 1) {
+        @for (doc of highlightedVersion.technicalSpec.docs; track doc) {
+            <app-file-object-view [fileObject]="doc" i18n-label label="Download">
+            </app-file-object-view>
+        }
+    }
+
+    <!-- Technical specification - multiple documents -->
+    @if (highlightedVersion && (highlightedVersion.technicalSpec?.docs?.length ?? 0) > 1) {
+        <p-overlayPanel #dropdown>
+            <ng-template pTemplate>
+                <div class="download-docs-dropdown">
+                    @for (doc of highlightedVersion.technicalSpec.docs; track doc) {
+                        <app-file-object-view [fileObject]="doc"></app-file-object-view>
+                    }
+                </div>
+            </ng-template>
+        </p-overlayPanel>
+        <a (click)="dropdown.toggle($event)">
+            <span i18n>Download</span>
+        </a>
+    }
+</ng-template>

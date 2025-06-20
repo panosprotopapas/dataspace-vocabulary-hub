@@ -1,0 +1,30 @@
+CONTEXT "SemanticTreehouse"
+
+    API "MessageMappingInfo" FOR User : I[MessageMapping] BOX
+        [ "sourceMessage"       : mappingFor
+        , "targetMessage"       : targetMessageLocal
+        , "elementMappings"     : partOfMessageMapping~ BOX
+            [ "sourceElement"   : srcOfMapping
+            , "targetElement"   : tgtOfMappingLocal
+            ]
+        ]
+
+    INTERFACE "List all message mappings" FOR Beheerder, Administrator : "_SESSION";V[SESSION*MessageMapping] CRuD BOX <TABLE sortable sortBy="Project" order="asc">
+    [   "Mapping specification" : I                   cRud
+    ,   "Project"               : mappingFor;rootNode~;isVersionOf;specProject cRud
+    ,   "Source message"        : mappingFor          cRud <Message>
+    ,   "Target message"        : targetMessageLocal  cRud <Message>
+    ]
+
+    INTERFACE "Message mapping" FOR Beheerder, Administrator : I[MessageMapping]  BOX <FORM>
+    [   "Mapping specification" : I                           cRud
+    ,   "Source message"        : mappingFor                  cRud
+    ,   "Target message"        : targetMessageLocal          cRUd
+    ,   "Element mapping"       : partOfMessageMapping~       cRuD BOX <TABLE sortable sortBy="Label" order="asc">
+        [   "Source element"    : srcOfMapping                cRud
+        ,   "Target element"    : tgtOfMappingLocal           cRud
+        ,   "Annotations"       : hasAnnotation;description   cRud
+        ]
+    ]
+
+ENDCONTEXT

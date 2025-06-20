@@ -1,0 +1,161 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        message-mapping/message-mapping.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>Message mapping</h3>
+<!-- Box-FORM.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-form
+        isRootBox
+        crud="cRud" 
+        [interfaceComponent]="this" 
+        [resource]="resource"
+        propertyName="Message_32_mapping"
+        [data]="[resource.data]"
+        tgtResourceType="MessageMapping"
+        placeholder="Add existing MessageMapping"
+        isUni
+        isTot
+    >
+        <ng-template [boxFormTemplate]="[resource.data]" let-resource>
+            <div class="formgrid grid">
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Mapping specification</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Mapping_32_specification"
+                            propertyName="Mapping_32_specification"
+                            label="Mapping specification"
+                            crud="cRud"
+                            placeholder="Add MessageMapping"
+                            tgtResourceType="MessageMapping"
+                            isUni
+                            isTot
+                        ></app-atomic-object>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Source message</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Source_32_message"
+                            propertyName="Source_32_message"
+                            label="Source message"
+                            crud="cRud"
+                            placeholder="Add Message"
+                            tgtResourceType="Message"
+                            isUni
+                            isTot
+                        ></app-atomic-object>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Target message</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Target_32_message"
+                            propertyName="Target_32_message"
+                            label="Target message"
+                            crud="cRUd"
+                            placeholder="Add Message"
+                            tgtResourceType="Message"
+                            isUni
+                            
+                        ></app-atomic-object>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Element mapping</label>
+                    <div class="box-form-value">
+                        <!-- Box-TABLE.html -->
+                        <div >
+                            <app-box-table
+                                crud="cRuD"
+                                [interfaceComponent]="this"
+                                [resource]="resource"
+                                propertyName="Element_32_mapping"
+                                [data]="resource.Element_32_mapping"
+                                tgtResourceType="ElementMapping"
+                                placeholder="Add existing ElementMapping"
+                                sortable sortBy="_sortValues_.Label" sortOrder="asc"
+                                
+                            >
+                                <ng-template boxTableHeader>
+                                    <th pSortableColumn="_sortValues_.Source_32_element">
+                                        <span>Source element</span>
+                                        <p-sortIcon field="_sortValues_.Source_32_element"></p-sortIcon>
+                                    </th>
+                                    <th pSortableColumn="_sortValues_.Target_32_element">
+                                        <span>Target element</span>
+                                        <p-sortIcon field="_sortValues_.Target_32_element"></p-sortIcon>
+                                    </th>
+                                    <th>Annotations</th>
+                                </ng-template>
+                                <ng-template [boxTableRow]="resource.Element_32_mapping" let-resource>
+                                    <td>
+                                        <!-- Atomic-OBJECT.html -->
+                                        <app-atomic-object
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Source_32_element"
+                                            propertyName="Source_32_element"
+                                            label="Source element"
+                                            crud="cRud"
+                                            placeholder="Add Element"
+                                            tgtResourceType="Element"
+                                            isUni
+                                            isTot
+                                        ></app-atomic-object>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-OBJECT.html -->
+                                        <app-atomic-object
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Target_32_element"
+                                            propertyName="Target_32_element"
+                                            label="Target element"
+                                            crud="cRud"
+                                            placeholder="Add Element"
+                                            tgtResourceType="Element"
+                                            isUni
+                                            
+                                        ></app-atomic-object>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-BIGALPHANUMERIC.html -->
+                                        <app-atomic-bigalphanumeric
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Annotations"
+                                            propertyName="Annotations"
+                                            label="Annotations"
+                                            crud="cRud"
+                                            
+                                            
+                                        ></app-atomic-bigalphanumeric>
+                                    </td>
+                                </ng-template>
+                            </app-box-table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </app-box-form>
+</div>
+
+<ng-template #loading>
+    <app-box-form-loading></app-box-form-loading>
+</ng-template>

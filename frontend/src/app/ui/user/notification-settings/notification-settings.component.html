@@ -1,0 +1,59 @@
+<div class="header">
+    <div class="page-subtitle" i18n>Settings</div>
+
+    <h1 class="page-title" i18n>Notifications</h1>
+</div>
+
+<div class="explanation" i18n>
+    Configure how you want to receive notifications via email about issues, changes to specs and
+    other activity. You can override your global level on a per-project basis.
+</div>
+
+@if (settings(); as settings) {
+    <div class="form-row">
+        <h5 class="form-title" i18n>Notification email address</h5>
+
+        <input type="text" pInputText [(ngModel)]="email" (ngModelChange)="setEmail()" />
+    </div>
+
+    @if (defaultConfig(); as defaultConfig) {
+        @if (defaultConfig.level._label_) {
+            <div class="form-row">
+                <h5 class="form-title" i18n>Global notification level</h5>
+                <select
+                    [ngModel]="defaultConfig.level._label_"
+                    (ngModelChange)="updateConfigLevel(defaultConfig, $event)"
+                >
+                    @for (level of levels; track level) {
+                        <option [value]="level">{{ level }}</option>
+                    }
+                </select>
+            </div>
+        }
+    }
+
+    <div class="form-row">
+        <h5 class="form-title" i18n>Projects</h5>
+
+        @if (projects(); as projects) {
+            <div class="projects">
+                @for (project of projects; track project) {
+                    <div class="project">
+                        <div class="label">{{ project._label_ }}</div>
+
+                        <select
+                            [ngModel]="projectLevels()[project._id_]"
+                            (ngModelChange)="updateProjectLevel(project, $event)"
+                        >
+                            <option value="global" i18n>global</option>
+
+                            @for (level of levels; track level) {
+                                <option [value]="level">{{ level }}</option>
+                            }
+                        </select>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+}

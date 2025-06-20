@@ -1,0 +1,71 @@
+/*
+ * Generated code by Ampersand compiler
+ * File:        $targetFilePath$
+ * Template:    $templateFilePath$
+ * Context:     $contextName$
+ */
+
+// Imports
+import { HttpClient } from '@angular/common/http';
+import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
+import { Router, ActivatedRoute, ParamMap } from '@angular/router';
+import { firstValueFrom, from, map, Observable, switchMap, tap } from 'rxjs';
+import { AmpersandInterfaceComponent } from 'src/app/shared/interfacing/ampersand-interface.class';
+import { BackendService } from '../backend.service';
+import { MessageService } from 'primeng/api';
+
+import { $ifcNamePascal$Interface } from './$ifcNameKebab$.interface';
+
+@Component({
+  selector: 'app-$ifcNameKebab$',
+  templateUrl: './$ifcNameKebab$.component.html',
+  // styleUrls: ['./$ifcNameKebab$.component.scss'],
+})
+export class $ifcNamePascal$Component extends AmpersandInterfaceComponent<$ifcNamePascal$Interface> implements OnInit {
+  constructor(
+    private route: ActivatedRoute,
+    protected service: BackendService,
+    private router: Router,
+    http: HttpClient,
+    messageService: MessageService,
+  ) {
+    super(http, messageService);
+  }
+
+  async ngOnInit() {
+    $if(isSessionInterface)$this.refresh();$else$if (!this.resourceId) {
+      this.route.paramMap.subscribe(async (params: ParamMap) => {
+        let resourceId = params.get('id')!;
+        if (resourceId === null) {
+          this.router.navigate(['/404'], { skipLocationChange: true });
+        }
+        this.resourceId = resourceId;
+        this.refresh();
+      });
+    }$endif$
+  }$if(!isSessionInterface)$
+
+
+  async ngOnChanges(changes: SimpleChanges) {
+    if (changes['resourceId']) {
+      this.refresh();
+    }
+  }$endif$
+  
+  async refresh() {
+    $if(isSessionInterface)$this.resource = undefined as any;
+    this.setResource(
+      '$source$',
+      '1',
+      await firstValueFrom(this.service.get$ifcNamePascal$()),
+    );$else$if (this.resourceId) {
+      this.resource = undefined as any;
+      this.setResource(
+        '$source$',
+        this.resourceId,
+        await firstValueFrom(this.service.get$ifcNamePascal$(this.resourceId)),
+      );
+    }$endif$
+  }
+}
+

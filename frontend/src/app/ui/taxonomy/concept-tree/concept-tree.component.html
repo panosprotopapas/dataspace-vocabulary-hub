@@ -1,0 +1,68 @@
+<div [class]="{ header: true, primary: mode == 'primary-tree' }">
+    @if (taxonomyTree) {
+        <div class="label">
+            {{ taxonomyTree.taxonomy.name }}
+        </div>
+
+        @if (mode == "primary-tree") {
+            <select (change)="onChangeVersion($event)" class="p-input">
+                @for (version of sortedVersions(); track version) {
+                    <option [value]="version._id_" [selected]="version._id_ === taxonomyVersionId">
+                        {{ version.Id }}
+                    </option>
+                }
+            </select>
+        } @else {
+            <div>{{ taxonomyTree?.versionId }}</div>
+        }
+
+        <div class="buttons">
+            <app-pane-draggable-handle />
+
+            @if (mode == "secondary-tree") {
+                <button
+                    type="button"
+                    pButton
+                    class="close-btn p-button-rounded p-button-text p-button-icon-only p-button-sm"
+                    icon="pi pi-times-circle"
+                    (click)="closeClicked.emit()"
+                ></button>
+            }
+        </div>
+
+        @if (loading) {
+            <div class="spinner"></div>
+        }
+    }
+</div>
+
+<!-- Filters -->
+<div class="filters">
+    <app-search-input
+        class="search"
+        [(query)]="options.searchQuery"
+        (keyup)="searchKeyUp($event)"
+        (queryChange)="searchQueryChanged()"
+    ></app-search-input>
+
+    @if (options.searchQuery) {
+        <div class="num-search-results">
+            {{ this.numConceptsMatch(options.searchQuery) }} concept{{
+                this.numConceptsMatch(options.searchQuery) == 1 ? "" : "s"
+            }}
+            match
+        </div>
+    }
+</div>
+
+<div class="concepts">
+    @for (root of roots; track root) {
+        <app-concept-leaf
+            [concept]="root"
+            [options]="options"
+            (selectConcept)="selectConcept.emit($event)"
+        ></app-concept-leaf>
+    }
+</div>
+
+<app-h-drag-btn (dragChange)="onDragChange($event)"></app-h-drag-btn>

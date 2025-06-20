@@ -1,0 +1,30 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(20px);
+  max-width: 900px;
+  padding-bottom: 40px;
+}
+
+.head {
+  @include flex-row(15px);
+  align-items: baseline;
+
+  .external-help {
+    @include flex-row(5px, $center-y: true);
+  }
+}
+
+.form-group {
+  @include flex-col(5px);
+  max-width: 400px;
+}
+
+.radios {
+  @include flex-row;
+}
+
+.radio-label {
+  @include flex-row($center-y: true, $gap: 5px);
+  color: var(--text-primary);
+}

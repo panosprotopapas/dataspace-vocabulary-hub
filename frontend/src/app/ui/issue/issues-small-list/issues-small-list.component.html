@@ -1,0 +1,24 @@
+@for (issue of getIssues(); track issue) {
+    <a class="issue" [routerLink]="['/issue', issue._id_]">
+        <img class="statusImg" [src]="issueHelper.getStatusImage(issue)" />
+
+        <div class="body">
+            <div class="title-wrap">
+                <span class="title">{{ issue._view_.title }}</span>
+            </div>
+
+            <div class="meta">
+                <span>#{{ issue._view_.id }}</span>
+
+                <span>{{ issue.Submitter?._label_ }}</span>
+
+                <span i18n-title title="Submit date">{{ issue.Submitted }}</span>
+
+                <!-- TODO: number of comments -->
+                <!-- <div class="comments">
+                99<i class="pi pi-comment"></i>
+            </div> -->
+            </div>
+        </div>
+    </a>
+}

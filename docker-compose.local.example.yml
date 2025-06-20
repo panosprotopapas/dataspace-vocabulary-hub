@@ -1,0 +1,8 @@
+# If you'd like to add your own docker compose services, copy
+# this file to `docker-compose.local.yml`, which will be ignored
+# by git.
+include:
+  - ./docker-compose.yml
+
+services:
+  # Any custom services you'd like to include.

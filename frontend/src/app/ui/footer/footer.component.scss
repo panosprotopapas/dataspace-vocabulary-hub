@@ -1,0 +1,23 @@
+@use "../../../styles/abstracts" as *;
+
+:host {
+  @include flex-row($center-y: true);
+  margin-top: auto; // Stick to bottom of parent
+  color: var(--grey-400);
+  padding-top: 30px;
+}
+
+a {
+  color: var(--grey-400);
+}
+
+.sth-logo {
+  height: 30px;
+  opacity: 0.2;
+  margin: 0 auto;
+}
+
+.tno-logo {
+  height: 20px;
+  opacity: 0.2;
+}

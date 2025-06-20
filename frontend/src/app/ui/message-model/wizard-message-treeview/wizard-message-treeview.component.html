@@ -1,0 +1,10 @@
+<app-wizard-bar [activeStep]="2" [messageId]="messageId()"></app-wizard-bar>
+
+@if (messageId(); as _messageId) {
+    <app-canvas
+        [isEditor]="true"
+        [messageId]="_messageId"
+        [baseUrl]="'/message-model/wizard/step-2/' + _messageId"
+        (messageVersionChanged)="messageId.set($event)"
+    />
+}

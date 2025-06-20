@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: APACHE-2.0
+
+annotations:
+  category: Vocabulary Hub
+  licenses: Apache-2.0
+
+apiVersion: v2
+
+# This is the version number of the application being deployed. This version number should be
+# incremented each time you make changes to the application. Versions are not expected to
+# follow Semantic Versioning. They should reflect the version the application is using.
+# It is recommended to use it with quotes.
+# Prefix appVersion with 'v' following the tag of the images from git release tags
+appVersion: "v3.6.0"
+
+# This is the chart version. This version number should be incremented each time you make changes
+# to the chart and its templates, including the app version.
+# Versions are expected to follow Semantic Versioning (https://semver.org/)
+version: 1.5.0
+
+name: semantic-treehouse
+type: application
+description: Semantic Treehouse allows data sharing communities to create, publish and maintain vocabularies and data models
+home: https://semantic-treehosue.nl
+icon: 	https://www.semantic-treehouse.nl/img/logo.svg
+keywords:
+- vocabulary hub
+- data model
+- ontology
+- taxonomy
+- vocabulary
+- schema
+- data spaces
+- semantic interoperability
+maintainers:
+- name: TNO
+  url: https://tno.nl
+sources:
+- https://gitlab.com/semantic-treehouse/semantic-treehouse-mirror

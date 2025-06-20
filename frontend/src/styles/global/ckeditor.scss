@@ -1,0 +1,46 @@
+// Some small tweaks of ckeditor styling
+
+@use "../abstracts" as *;
+
+app-ckeditor {
+  .ck-toolbar {
+    border: none !important;
+    padding-left: 0 !important;
+
+    .ck-heading-dropdown {
+      width: 100px !important;
+      .ck-dropdown__arrow {
+        flex-shrink: 0 !important;
+      }
+    }
+
+    .ck-toolbar__separator {
+      background-color: var(--grey-300) !important;
+    }
+  }
+
+  // Content area
+  .ck-editor__editable_inline {
+    min-height: 100px;
+
+    &.ck-blurred {
+      border-color: var(--grey-400) !important;
+    }
+
+    &.ck-rounded-corners {
+      border-radius: 5px !important;
+    }
+  }
+
+  // Hide "source" button label
+  .ck-source-editing-button {
+    .ck-button__label {
+      display: none !important;
+    }
+  }
+
+  // Table left align
+  .ck-content .table {
+    margin: 1em 0;
+  }
+}

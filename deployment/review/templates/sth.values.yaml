@@ -1,0 +1,76 @@
+# Based on chart version 0.8.0
+# This is a template that contains Gitlab CI env variables. These will 
+# be substituted before applied for the MR review environment.
+image: 
+  repository: $STH_PRIVATE_IMAGE
+  tag: mr-$CI_MERGE_REQUEST_IID
+  pullPolicy: Always
+
+flyway:
+  image:
+    repository: $FLYWAY_PRIVATE_IMAGE
+    tag: mr-$CI_MERGE_REQUEST_IID
+    pullPolicy: Always
+
+sth:
+  serverUrl: $CI_ENVIRONMENT_URL
+  debugMode: true
+  productionMode: false
+  initialAdminEmail: $STH_REVIEW_APP_ADMIN_EMAIL
+  config: |-
+    settings:
+      oauthlogin.identityProviders:
+        admin:
+          class: SemanticTreehouse\SIAM\IDP\ReviewAdminFakeIDP
+
+notificationService:
+  enabled: true
+  mailCredentialsExistingSecretName: ""
+  mailHost: "mail-service.staging.svc.cluster.local"
+  mailPort: 587
+  mailAutoTls: false
+  
+jsonSchemaProprocessor:
+  enabled: true
+  url: "http://jschema-preprocessor.staging.svc.cluster.local:80"
+
+xmlValidator:
+  enabled: true
+  url: "http://xml-validator.staging.svc.cluster.local:80/validation-request"
+
+jsonValidator:
+  enabled: true
+  url: "http://json-validator.staging.svc.cluster.local:3000/validate"
+
+webVowl:
+  enabled: true
+  url: "https://webvowl.semantic-treehouse.nl"
+
+database:
+  existingService: "mariadb-staging.staging.svc.cluster.local"
+  port: 3306
+  schemaName: $DATABASE_SCHEMA_NAME
+
+  sthUser:
+    existingSecret: "review-sth-db-user"
+  migrationUser:
+    existingSecret: "review-migration-db-user"
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/whitelist-source-range: "$STH_REVIEW_APP_WHITELIST_IP_RANGE"
+  hosts:
+    - host: "$REVIEW_ENV_HOSTNAME"
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls:
+    - secretName: tls-cert-letsencrypt-sth-app-review-$CI_ENVIRONMENT_SLUG
+      hosts:
+        - $REVIEW_ENV_HOSTNAME
+
+podSecurityContext:
+  fsGroup: 33 # Default GID of php:apache user www-data

@@ -1,0 +1,112 @@
+settings:
+  ### Application global settings
+  global.productionEnv: true
+  # global.debugMode: set in environment variable
+  global.scriptTimeout: 30
+  # global.defaultTimezone: Europe/Amsterdam # see http://php.net/manual/en/timezones.php for a list of supported timezones
+
+  # global.serverURL: set in environment variable
+  # global.apiPath: api/v1 # relative path to current api
+  # global.absolutePath: null # is set during application bootstrap
+
+  # global.allowedMimeTypes:
+  #   - application/vnd.ms-excel
+  #   - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  #   - application/excel
+  #   - application/pdf
+  #   - text/xml
+
+  global.version: v3.6.0
+
+  ### Mysql settings (provided by compiler)
+  # mysql.dbHost: set in environment variable
+  # mysql.dbName: set in environment variable
+  # mysql.dbUser: set in environment variable
+  # mysql.dbPass: set in environment variable
+
+  ### Frontend settings
+  frontend.homePage: "/Projects" # Angular route. Don't put a '#' in front of the path
+  
+  ### RBAC (Role Based Access Control)
+  # null implies that everyone has access, use empty list [] to disable for all, or specify a list with allowed roles
+  rbac.importerRoles: [Administrator]
+  rbac.adminRoles: [Administrator]
+  rbac.accessibleInterfacesIfcId: AccessibleInterfaces
+
+  ### Session
+  session.expirationTime: 432000 # expiration time in seconds 432.000 sec = 5 days
+  session.loginEnabled: true # enable/disable login functionality (requires SIAM module)
+  session.loginPage: "/ext/Login"
+
+  ### Transaction settings
+  # transactions.ignoreInvariantViolations: false # for debugging can be set to true (transactions will be committed regardless off invariant violations)
+  # transactions.skipUniInjConjuncts: false # TODO: remove after fix for issue #535
+  # transactions.interfaceAutoSaveChanges: true # specifies whether changes in interface are directly communicated (saved) to server
+
+  ### Notification settings
+  # notifications.defaultShowSignals: true
+  # notifications.defaultShowInfos: true
+  # notifications.defaultShowWarnings: true
+  # notifications.defaultShowSuccesses: true
+  # notifications.defaultAutoHideSuccesses: true
+  # notifications.defaultShowErrors: true
+  # notifications.defaultShowInvariants: true
+
+  ### ExecEngine settings
+  # execengine.execEngineRoleNames: [ExecEngine]
+  # execengine.autoRerun: true
+  execengine.maxRunCount: 20 # larger than default (10) needed for cleaning up large tree structures of elements
+
+## List of other config files (are loaded after the extensions below)
+config:
+  - config/customizations.yaml # specific config for certain deployment
+
+## Named list of extensions
+extensions:
+  GoogleCloudStorage:
+    bootstrap: src/bootstrap/googleCloudStorage.php
+    config:
+      ## Enable GCS extension for persisting data folder
+      ## Can be overwriten by env STH_GCS_ENABLED
+      GoogleCloudStorage.enabled: false
+      
+      ## The Google Cloud project id to use
+      # GoogleCloudStorage.projectId:
+      
+      ## GCS bucket name to use
+      ## Can also be set by env STH_GCS_BUCKET_NAME
+      # GoogleCloudStorage.bucketName:
+      
+      ## GCS bucket path prefix to use a specific folder in the bucket
+      # GoogleCloudStorage.pathPrefix:
+
+  QueryOptimizations:
+    bootstrap: src/bootstrap/queryOptimizations.php
+    # config:
+
+  ApiLoader:
+    bootstrap: src/bootstrap/apiLoader.php
+    
+  RegisterSymfonyServices:
+    bootstrap: src/bootstrap/registerSymfonyServices.php
+
+  EValidator:
+    config:
+      # EValidator.validatorServiceEndpoint: # set using environment variable STH_VALIDATOR_ENDPOINT
+      # EValidator.accessTokens: [] # for project specific access-tokens, add to customizations.yaml
+
+  InputValidators:
+    bootstrap: src/bootstrap/inputValidators.php
+    
+  EventToNotifications:
+    bootstrap: src/bootstrap/eventToNotifications.php
+
+  ExecEngineFunctions:
+    bootstrap: src/bootstrap/execEngineFunctions.php
+
+  OAuthLogin:
+    config:
+      oauthlogin.enabled: true
+      # path 'redirect-after-login' triggers frontend to route back to page where status 401 was raised.
+      oauthlogin.redirectAfterLogin: "#/redirect-after-login" # can be relative to global.serverURL or absolute starting with http(s)://
+      oauthlogin.redirectAfterLoginFailure: "#/error?message=" # can be relative to global.serverURL or absolute starting with http(s)://

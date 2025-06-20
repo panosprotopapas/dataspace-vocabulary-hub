@@ -1,0 +1,102 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        accounts/accounts.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>Accounts</h3>
+<!-- Box-TABLE.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-table
+        isRootBox
+        crud="cRuD"
+        [interfaceComponent]="this"
+        [resource]="resource"
+        propertyName="Accounts"
+        [data]="resource.data"
+        tgtResourceType="Account"
+        placeholder="Add existing Account"
+        sortable sortBy="_sortValues_.Last_32_login" sortOrder="desc"
+        
+    >
+        <ng-template boxTableHeader>
+            <th pSortableColumn="_sortValues_.Account">
+                <span>Account</span>
+                <p-sortIcon field="_sortValues_.Account"></p-sortIcon>
+            </th>
+            <th>Represents</th>
+            <th pSortableColumn="_sortValues_.Org_32_account">
+                <span>Org account</span>
+                <p-sortIcon field="_sortValues_.Org_32_account"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Last_32_login">
+                <span>Last login</span>
+                <p-sortIcon field="_sortValues_.Last_32_login"></p-sortIcon>
+            </th>
+        </ng-template>
+        <ng-template [boxTableRow]="resource.data" let-resource>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Account"
+                    propertyName="Account"
+                    label="Account"
+                    crud="cRud"
+                    placeholder="Add Account"
+                    tgtResourceType="Account"
+                    isUni
+                    isTot
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Represents"
+                    propertyName="Represents"
+                    label="Represents"
+                    crud="cRud"
+                    placeholder="Add Representative"
+                    tgtResourceType="Representative"
+                    
+                    
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Org_32_account"
+                    propertyName="Org_32_account"
+                    label="Org account"
+                    crud="cRud"
+                    placeholder="Add Organization"
+                    tgtResourceType="Organization"
+                    isUni
+                    
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-DATETIME.html -->
+                <app-atomic-datetime
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Last_32_login"
+                    propertyName="Last_32_login"
+                    label="Last login"
+                    crud="cRud"
+                    isUni
+                    
+                ></app-atomic-datetime>
+            </td>
+        </ng-template>
+    </app-box-table>
+</div>
+
+<ng-template #loading>
+    <app-box-table-loading [nrOfRows]="10"></app-box-table-loading>
+</ng-template>

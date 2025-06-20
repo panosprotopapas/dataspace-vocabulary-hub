@@ -1,0 +1,9 @@
+@use "../../../../styles/abstracts" as *;
+
+form {
+  @include flex-col(15px);
+}
+
+.form-group {
+  @include flex-col;
+}

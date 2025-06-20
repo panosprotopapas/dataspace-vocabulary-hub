@@ -1,0 +1,80 @@
+<div [class]="'alert alert-' + severity()">
+    <div class="head">
+        <i [class]="icon"></i>
+        <span class="message">
+            {{ rule().violations[0].message }}
+        </span>
+        @if (rule().count > rule().violations.length) {
+            <span class="count" i18n>
+                (showing: {{ rule().violations.length }}/{{ rule().count }})
+            </span>
+        } @else {
+            <span class="count" i18n>(count: {{ rule().count }})</span>
+        }
+    </div>
+
+    <div class="body">
+        @for (issue of rule().violations; track issue) {
+            <table class="br-table">
+                @if (rule().fpi || rule().ruleId || issue.fpi) {
+                    <tr>
+                        <th i18n>Rule</th>
+                        <td i18n>
+                            {{
+                                rule().fpi ||
+                                    rule().ruleId ||
+                                    issue.fpi ||
+                                    "No rule identifier available"
+                            }}
+                        </td>
+                    </tr>
+                }
+
+                <tr>
+                    <th i18n>Flag</th>
+                    <td>{{ issue.flag }}</td>
+                </tr>
+
+                <tr>
+                    <th i18n>Location</th>
+                    <td>{{ issue.location }}</td>
+                </tr>
+
+                @if (issue.see) {
+                    <tr>
+                        <td i18n>See</td>
+                        <td>
+                            <a [href]="issue.see" target="_blank" i18n>Documentation</a>
+                        </td>
+                    </tr>
+                }
+
+                <tr>
+                    <th i18n>Context</th>
+                    <td>{{ rule().context }}</td>
+                </tr>
+
+                <tr>
+                    <th i18n>Test</th>
+                    <td>{{ issue.test }}</td>
+                </tr>
+            </table>
+
+            <div class="lines">
+                @for (
+                    line of validatorService.getXmlLines(
+                        validationResult().validationRequest,
+                        issue.lineNr,
+                        2
+                    );
+                    track $index
+                ) {
+                    <div class="line" [class.highlight]="line.number === issue.lineNr">
+                        <div class="number">{{ line.number }}</div>
+                        <pre>{{ line.line }}</pre>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

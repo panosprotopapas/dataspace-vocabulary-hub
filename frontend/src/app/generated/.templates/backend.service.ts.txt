@@ -1,0 +1,82 @@
+/*
+ * Generated code by Ampersand compiler
+ * File:        $targetFilePath$
+ * Template:    $templateFilePath$
+ * Context:     $contextName$
+ */
+
+import { Injectable } from '@angular/core';
+import {
+  HttpClient,
+  HttpContext,
+  HttpHeaders,
+  HttpParams,
+} from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+type Options = {
+  headers?:
+    | HttpHeaders
+    | {
+        [header: string]: string | string[];
+      };
+  context?: HttpContext;
+  observe?: 'body';
+  params?:
+    | HttpParams
+    | {
+        [param: string]:
+          | string
+          | number
+          | boolean
+          | ReadonlyArray<string | number | boolean>;
+      };
+  reportProgress?: boolean;
+  responseType?: 'json';
+  withCredentials?: boolean;
+  transferCache?:
+    | {
+        includeHeaders?: string[];
+      }
+    | boolean;
+};
+
+import * as cpt from './project.concepts';
+
+$ifcs:{ifc|import { $ifc.ifcNamePascal$Interface \} from './$ifc.ifcNameKebab$/$ifc.ifcNameKebab$.interface';
+}$
+@Injectable()
+export class BackendService {
+  apiDefaultOptions = { params: { metaData: false, navIfc: false } };
+
+  constructor(private http: HttpClient) {}
+  
+  /********************************************************
+   * API calls for components that have a UI component
+   ********************************************************/$uis:{ifc|
+  public get$ifc.ifcNamePascal$($if(!ifc.isSessionInterface)$id: string$endif$): Observable<$ifc.ifcNamePascal$Interface> {
+    return this.http.get<$ifc.ifcNamePascal$Interface>(
+      `resource/$if(ifc.isSessionInterface)$SESSION/1$else$$ifc.srcConcept$/\${id\}$endif$/$ifc.ifcName$`,
+    );
+  \}
+}$
+  /********************************************************
+   * API calls for components that DON'T have a UI component
+   ********************************************************/$apis:{ifc|
+  public get$ifc.ifcNamePascal$($if(!ifc.isSessionInterface)$id: string, $endif$options?: Options): Observable<$ifc.ifcNamePascal$Interface> {
+    return this.http.get<$ifc.ifcNamePascal$Interface>(
+      `resource/$if(ifc.isSessionInterface)$SESSION/1$else$$ifc.srcConcept$/\${id\}$endif$/$ifc.ifcName$`, {
+        ...this.apiDefaultOptions,
+        ...options, 
+      \},
+    );
+  \}
+}$
+  /********************************************************
+   * API calls for resources
+   ********************************************************/$concepts:{concept|
+  public get$concept.cptId$Resources<View>() {
+    return this.http.get<cpt.WithView<cpt.$concept.cptId$, View>[]>(`resource/$concept.cptId$`);
+  \}
+}$}
+

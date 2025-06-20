@@ -1,0 +1,88 @@
+CONTEXT "SemanticTreehouse"
+
+--[Issue]------------------------------------------------------------------------------------------
+  CONCEPT Issue ""
+  
+    iid                 :: Issue * IssueIID_AI [UNI]
+      CONCEPT IssueIID_AI ""
+        REPRESENT IssueIID_AI TYPE INTEGER
+        ROLE ExecEngine MAINTAINS "Assign issue iid"
+        RULE "Assign issue iid" : I[Issue] |- iid;iid~
+        VIOLATION ( TXT "{EX}InsAtom;IssueIID_AI"
+                  , TXT "{EX}InsPair;iid;Issue;", SRC I, TXT ";IssueIID_AI;_NEW"
+                  )
+    title              :: Issue * Title [UNI,TOT]
+      REPRESENT Title TYPE ALPHANUMERIC
+
+    submitter         :: Issue * Account [UNI]
+    issueSupportedBy  :: Issue * Organization     MEANING "Issue is supported by an organization"
+
+    project           :: Issue * Project [UNI]
+
+    request           :: Issue * Request [UNI]
+      REPRESENT Request TYPE BIGALPHANUMERIC
+    isOpen              :: Issue * Issue [PROP] MEANING "An issue is open or closed"
+    
+    assignedTo        :: Issue * Account [UNI]
+    issueAbout             :: Issue * Artefact
+    solution          :: Issue * Solution [UNI]
+      REPRESENT Solution TYPE BIGALPHANUMERIC
+    dateCreated       :: Issue * Date [UNI]
+      REPRESENT Date TYPE DATE
+    issueLabel             :: Issue * LabelObject
+
+      -- Temporary rule until we have a mechanism to specify which labels can be selected for a certain issue depending on the project
+      RULE "Issue label must be a label from the same project" : issueLabel |- project;project[LabelObject*Project]~
+      MESSAGE "Selected label is not part of the same project as the issue itself"
+
+    issueAttachment        :: Issue * FileObject
+    
+    isProcessedByExecEngine :: Issue * Issue [PROP]
+      PURPOSE RELATION isProcessedByExecEngine 
+      {+ This indicates that the issue is processed by the exec engine. 
+      When this relation is not set (i.e. a new issue is created within the transaction) 
+      additional information about the issue must be added (e.g. the submitter, date, status, etc). 
+      +}
+    
+      ROLE ExecEngine MAINTAINS "Create new issue"
+      RULE "Create new issue" : I[Issue]-isProcessedByExecEngine |- -I
+      MEANING "All issues must be processed by the exec engine"
+      VIOLATION ( TXT "{EX}InsPair;isOpen;Issue;", SRC I, TXT ";Issue;", SRC I -- mark a 'open' by default
+                , TXT "{EX}InsPair;dateCreated;Issue;", SRC I, TXT ";Date;{php}date(DATE_ISO8601)"
+                , TXT "{EX}InsPair;project;Issue;", SRC I, TXT ";Project;", SRC issueAbout;artefactProject
+                , TXT "{EX}InsPair;isProcessedByExecEngine;Issue;", SRC I, TXT ";Issue;", SRC I
+                , TXT "{EX}InsPair;submitter;Issue;", SRC I, TXT ";Account;", SRC V;"_SESSION";sessionAccount
+                , TXT "{EX}InsPair;issueSupportedBy;Issue;", SRC I, TXT ";Organization;", SRC V;"_SESSION";sessionAccount;accOrg -- \/ sessionRepresentative;repOrg
+                --, TXT "{EX}RerunExecEngine;rule:Create new issue"
+                )
+
+--[CRPost]-----------------------------------------------------------------------------------------
+
+-- TODO!
+-- Refactor CRPost, by merging it into DiscussionPost. This requires to also create a corresponding artefact for every Issue.
+
+  CONCEPT CRPost ""
+    crpSubmitter        :: CRPost * Account [UNI,TOT]
+    crpConcerns         :: CRPost * Issue [UNI,TOT]
+    crpPost             :: CRPost * Post [UNI]
+      REPRESENT Post TYPE BIGALPHANUMERIC
+    crpDateCreated      :: CRPost * Date [UNI]
+      REPRESENT Date TYPE DATE
+    
+    -- TODO: remove code below when CRUD functionality is ready??
+    newCrp              :: Issue * Post [UNI]
+      ROLE ExecEngine MAINTAINS "Auto-create Posts"
+      RULE "Auto-create Posts": newCrp |- -V
+      VIOLATION (TXT "{EX}_;NewStruct_;CRPost"
+                  ,TXT "_;crpSubmitter_;CRPost_;_NEW_;Account_;", SRC V;"_SESSION";sessionAccount -- Dat dit bestaat moet je feitelijk controleren, anders is-ie leeg.
+                  ,TXT "_;crpConcerns_;CRPost_;_NEW_;Issue_;", SRC I
+                  ,TXT "_;crpPost_;CRPost_;_NEW_;Post_;", TGT I
+                  ,TXT "_;crpDateCreated_;CRPost_;_NEW_;Date_;{php}date(DATE_ISO8601)"
+              ,TXT "{EX}_;DelPair_;newCrp_;Issue_;", SRC I, TXT "_;Post_;", TGT I
+              )
+      
+      ROLE ExecEngine MAINTAINS "Auto-del posts that don't concern an Issue"
+      RULE "Auto-del posts that don't concern an Issue" : I |- crpConcerns;crpConcerns~
+      VIOLATION (TXT "{EX}DelAtom;CRPost;", SRC I)
+
+ENDCONTEXT

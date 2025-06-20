@@ -1,0 +1,10 @@
+CONTEXT "SemanticTreehouse"
+
+-- The community binds all aspects together: Projects, Organizations, Groups
+CONCEPT Community ""
+  VIEW Community : Community (name)
+
+RELATION name[Community*Name] [UNI,TOT]
+  REPRESENT Name TYPE ALPHANUMERIC
+
+ENDCONTEXT

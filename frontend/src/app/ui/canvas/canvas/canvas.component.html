@@ -1,0 +1,269 @@
+@for (pane of panes; track pane.paneId) {
+    <!-- Drop indicator -->
+    @if ($index == dropIndicator) {
+        <div
+            class="drop-indicator"
+            appDraggablePane
+            [paneIndex]="dropIndicator"
+            (dropPane)="dropPane($event, dropIndicator)"
+        ></div>
+    }
+
+    @if (pane.type == "element_tree") {
+        @if (pane.primary) {
+            <app-element-tree
+                [id]
+                #primaryTree
+                mode="primary-tree"
+                [isEditor]="isEditor()"
+                [messageId]="pane.rootElementId"
+                [messageModel]="messageModel()"
+                [selectedElementIds]="selectedElementIds()"
+                (rootLoaded)="rootElementLoaded()"
+                (selectElement)="onSelectElement(pane.paneId, $event)"
+                (addSubElementEmitter)="onAddSubElementEvent($event)"
+                (leafDrop)="onLeafDrop($event)"
+                (changeVersion)="onChangeMessageVersion($event)"
+                [paneIndex]="$index"
+                (dragPaneOver)="dragPaneOver($index)"
+                (dropPane)="dropPane($event, $index)"
+                (dragPaneEnd)="dragPaneEnd()"
+                [class]="{ tree: true, 'has-details': paneHasDetails()[pane.paneId] }"
+            />
+        } @else {
+            <app-element-tree
+                #secondaryTree
+                mode="secondary-tree"
+                [isEditor]="isEditor()"
+                [messageId]="pane.rootElementId"
+                [selectedElementIds]="selectedElementIds()"
+                (rootLoaded)="linkTrees()"
+                (selectElement)="onSelectElement(pane.paneId, $event)"
+                (leafDrop)="onLeafDrop($event)"
+                (closeClicked)="closePane(pane.paneId)"
+                [paneIndex]="$index"
+                (dragPaneOver)="dragPaneOver($index)"
+                (dropPane)="dropPane($event, $index)"
+                (dragPaneEnd)="dragPaneEnd()"
+                [class]="{ 'has-details': paneHasDetails()[pane.paneId] }"
+            />
+        }
+    } @else if (pane.type == "concept_tree") {
+        <app-concept-tree
+            #conceptTree
+            [taxonomyVersionId]="pane.taxonomyVersionId"
+            [mode]="pane.primary ? 'primary-tree' : 'secondary-tree'"
+            [selectedConceptIds]="selectedConceptIds()"
+            (rootLoaded)="onTaxonomyLoaded(pane.paneId, $event)"
+            (selectConcept)="onSelectConcept(pane.paneId, $event)"
+            (closeClicked)="closePane(pane.paneId)"
+            (changeVersion)="onChangeTaxonomyVersion($event)"
+            [paneIndex]="$index"
+            (dragPaneOver)="dragPaneOver($index)"
+            (dropPane)="dropPane($event, $index)"
+            (dragPaneEnd)="dragPaneEnd()"
+            [class]="{ 'has-details': paneHasDetails()[pane.paneId] }"
+        />
+    } @else if (pane.type == "imported_ontologies") {
+        @if (this.primaryTree()?.root()) {
+            <app-imported-ontologies-tree
+                [selectedElements]="selectedElements()"
+                (closeClicked)="closePane(pane.paneId)"
+                [paneIndex]="$index"
+                (dragPaneOver)="dragPaneOver($index)"
+                (dropPane)="dropPane($event, $index)"
+                (dragPaneEnd)="dragPaneEnd()"
+            />
+        }
+    } @else if (pane.type == "ontology_tree") {
+        <app-ontology-tree
+            [ontologyVersionId]="pane.ontologyVersionId"
+            (closeClicked)="closePane(pane.paneId)"
+            [paneIndex]="$index"
+            (dragPaneOver)="dragPaneOver($index)"
+            (dropPane)="dropPane($event, $index)"
+            (dragPaneEnd)="dragPaneEnd()"
+            (ontologyLoaded)="ontologyLoaded.emit($event)"
+        />
+    }
+
+    <!-- Details -->
+    @if (paneHasDetails()[pane.paneId]) {
+        <app-details-col [@slideOpen]="'open'" [rememberWidthKey]="pane.type">
+            @for (detail of details(); track detail.paneId + $index) {
+                @if (detail.paneId == pane.paneId) {
+                    @if (detail.type == "element") {
+                        @if (pane.type == "element_tree" && pane.primary && isEditor()) {
+                            <app-my-element-editor
+                                #elementEditor
+                                class="element-editor"
+                                [elementId]="detail.elementId"
+                                (patched)="onElementPatched()"
+                                (closeClicked)="closeDetail(detail)"
+                            >
+                            </app-my-element-editor>
+                        } @else {
+                            <app-element-details
+                                #elementDetails
+                                [elementId]="detail.elementId"
+                                (elementMappingClicked)="
+                                    onElementMappingClicked(pane.paneId, $event)
+                                "
+                                (treeShouldRefresh)="refreshTrees()"
+                                (classUriClicked)="openImportedOntologies()"
+                                (closeClicked)="closeDetail(detail)"
+                            ></app-element-details>
+                        }
+                    } @else if (detail.type == "concept") {
+                        @if (pane.type == "concept_tree") {
+                            <app-concept-details
+                                [taxonomyVersionId]="pane.taxonomyVersionId"
+                                [path]="detail.path"
+                                (conceptClicked)="conceptClicked(pane.paneId, $event)"
+                                (broaderClicked)="broaderClicked(pane.paneId, $event)"
+                                (taxonomyVersionClicked)="openConceptTree($event)"
+                                (closeClicked)="closeDetail(detail)"
+                            />
+                        }
+                    }
+                }
+            }
+        </app-details-col>
+    }
+}
+
+@if (dropIndicator == panes.length) {
+    <div
+        class="drop-indicator"
+        appDraggablePane
+        [paneIndex]="dropIndicator"
+        (dropPane)="dropPane($event, panes.length)"
+    ></div>
+}
+
+<!-- Add related trees -->
+@if (relatedOpen()) {
+    <div
+        class="related-trees"
+        appDraggablePane
+        [paneIndex]="panes.length"
+        (dragPaneOver)="dragPaneOver(panes.length)"
+        (dropPane)="dropPane($event, panes.length)"
+    >
+        <div class="header">
+            <div class="label" i18n>Add specification</div>
+            <button type="button" class="close-related-btn" (click)="relatedOpen.set(false)">
+                <i class="pi pi-times-circle"></i>
+            </button>
+        </div>
+
+        <div class="groups">
+            <!-- Mappings -->
+            @if (rootElementJson(); as rootElementJson) {
+                <div class="group">
+                    <div class="section" i18n>Mappings</div>
+
+                    @if (rootElementJson.messageMappings.length === 0) {
+                        <span><i>No message mappings</i></span>
+                    }
+
+                    @for (
+                        messageMapping of rootElementJson.messageMappings;
+                        track messageMapping._id_
+                    ) {
+                        @if (messageMapping.targetMessageLocal) {
+                            <a
+                                [class.already-open]="
+                                    paneIds().includes(messageMapping.targetMessageLocal._id_)
+                                "
+                                (click)="openElementTree(messageMapping.targetMessageLocal._id_)"
+                            >
+                                {{ messageMapping.targetMessageLocal.specVersion._label_ }}
+                            </a>
+                        }
+                    }
+                </div>
+            }
+
+            <!-- Ontologies set on messageModelVersion -->
+            @if (messageModelVersion() && auth.hasActiveRoleMaintainer()) {
+                <div class="group ontologies-group">
+                    <div class="section" i18n>Linked ontologies (beta)</div>
+
+                    @if (messageModelVersion()!.usesDefinitionsFrom.length === 0) {
+                        <span><i>No ontologies linked for this message model version</i></span>
+                    } @else {
+                        <a class="all-imported-ontologies" (click)="openImportedOntologies()" i18n
+                            >All linked ontologies</a
+                        >
+
+                        @for (
+                            ontology of messageModelVersion()!.usesDefinitionsFrom;
+                            track ontology._id_
+                        ) {
+                            <a (click)="openSingleOntologyTree(ontology._id_)">
+                                {{ ontology._label_ }}
+                            </a>
+                        }
+                    }
+                </div>
+            }
+
+            <!-- Versions -->
+            @if (messageModel(); as messageModel) {
+                <div class="group">
+                    <div class="section" i18n>Versions</div>
+                    @for (version of messageModel.Versions; track version) {
+                        @if (version.Message_32_model && version.Published) {
+                            <a (click)="openElementTree(version.Message_32_model._id_)">
+                                <span>{{ version.Version._label_ }}</span>
+                                @if (version.Message_32_model._id_ === messageId()) {
+                                    <span> (current)</span>
+                                }
+                            </a>
+                        }
+                    }
+                </div>
+            }
+        </div>
+
+        <hr />
+
+        <div class="groups">
+            <h4 i18n>Search</h4>
+
+            <p-autoComplete
+                i18n-placeholder
+                placeholder="Search specs"
+                [dropdown]="true"
+                appendTo="body"
+                (onFocus)="loadItems()"
+                (onDropdownClick)="loadItems()"
+                [suggestions]="suggestions()"
+                optionValue="value"
+                (completeMethod)="this.searchQuery.set($event.query)"
+                (onSelect)="searchChange($event)"
+            >
+                <ng-template let-option pTemplate="item">
+                    <div class="flex align-items-center gap-2">
+                        <i class="pi pi-fw" [ngClass]="option.icon"></i>
+                        <span>{{ option.label }}</span>
+                    </div>
+                </ng-template>
+            </p-autoComplete>
+        </div>
+    </div>
+} @else {
+    <div
+        class="add-related-btn"
+        (click)="relatedOpen.set(true)"
+        appDraggablePane
+        [paneIndex]="panes.length"
+        (dragPaneOver)="dragPaneOver(panes.length)"
+        (dropPane)="dropPane($event, panes.length)"
+    >
+        <i class="pi pi-plus"></i>
+
+        <span class="label">Add specification</span>
+    </div>
+}

@@ -1,0 +1,13 @@
+<!-- Toast messages and confirm dialogs are overlays -->
+<p-toast></p-toast>
+<p-confirmDialog />
+
+<app-sidebar class="sidebar"></app-sidebar>
+
+<div class="content" [class.small-padding]="smallContentPadding">
+    <router-outlet></router-outlet>
+
+    @if (showFooter) {
+        <app-footer></app-footer>
+    }
+</div>

@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# Call PHP composer running inside `backend-dev` container.
+# Useful for installing/removing php deps during development.
+# `backend-dev` container must be running
+
+docker compose exec -it backend-dev composer $@

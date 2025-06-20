@@ -1,0 +1,66 @@
+@if (classDTO().subClassOf.length > 0 || getPropertyList().length > 0) {
+    <div class="tree-item-row" (click)="showList = !showList">
+        <i
+            class="pi pi-fw"
+            [ngClass]="{
+                'pi-folder': !showList,
+                'pi-folder-open': showList,
+            }"
+        ></i>
+
+        <div class="label-wrap">
+            <div class="label" [title]="classDTO().uri">{{ classDTO().label ?? "type" }}</div>
+        </div>
+
+        @if (classDTO().deprecated) {
+            <i class="pi pi-exclamation-triangle" title="Deprecated"></i>
+        }
+    </div>
+}
+
+@if (showList) {
+    <div class="tree-item-children">
+        @for (super of classDTO().subClassOf; track super) {
+            <app-class-tree-item
+                [classDTO]="super"
+                [options]="options"
+                [filterPropertyUris]="filterPropertyUris"
+                [mode]="mode"
+                (selectPropertyEmitter)="selectPropertyEmitter.emit($event)"
+            ></app-class-tree-item>
+        }
+
+        @for (prop of getPropertyList(); track prop) {
+            <app-property-tree-item
+                [options]="options"
+                [prop]="prop"
+                [mode]="mode"
+                (selectPropertyEmitter)="selectPropertyEmitter.emit($event)"
+            />
+
+            <!-- Nested ontology tree functionality -->
+            @if (prop.classDTO) {
+                <div class="nested-class-dto">
+                    <app-class-tree-item
+                        [classDTO]="prop.classDTO"
+                        [options]="options"
+                        [filterPropertyUris]="filterPropertyUris"
+                        [mode]="mode"
+                        [showList]="true"
+                        (selectPropertyEmitter)="selectPropertyEmitter.emit($event)"
+                    ></app-class-tree-item>
+                </div>
+            }
+        }
+
+        @if (mode === "add" && getPropertyList().length) {
+            <div class="tree-item-row" (click)="selectAll()">
+                <i class="pi pi-fw pi-plus-circle"></i>
+
+                <div class="label-wrap">
+                    <div class="label" i18n>Add all</div>
+                </div>
+            </div>
+        }
+    </div>
+}

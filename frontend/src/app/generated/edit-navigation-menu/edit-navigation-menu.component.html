@@ -1,0 +1,225 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        edit-navigation-menu/edit-navigation-menu.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>Edit navigation menu</h3>
+<!-- Box-FORM.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-form
+        isRootBox
+        crud="cRud" 
+        [interfaceComponent]="this" 
+        [resource]="resource"
+        propertyName="Edit_32_navigation_32_menu"
+        [data]="resource.data"
+        tgtResourceType="PF__NavMenuItem"
+        placeholder="Add existing PF__NavMenuItem"
+        
+        
+    >
+        <ng-template [boxFormTemplate]="resource.data" let-resource>
+            <div class="formgrid grid">
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Label</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-ALPHANUMERIC.html -->
+                        <app-atomic-alphanumeric
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Label"
+                            propertyName="Label"
+                            label="Label"
+                            crud="cRud"
+                            isUni
+                            isTot
+                        ></app-atomic-alphanumeric>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Parent</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Parent"
+                            propertyName="Parent"
+                            label="Parent"
+                            crud="cRUd"
+                            placeholder="Add PF__NavMenuItem"
+                            tgtResourceType="PF__NavMenuItem"
+                            isUni
+                            
+                        ></app-atomic-object>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Items</label>
+                    <div class="box-form-value">
+                        <!-- Box-TABLE.html -->
+                        <div >
+                            <app-box-table
+                                crud="CRuD"
+                                [interfaceComponent]="this"
+                                [resource]="resource"
+                                propertyName="Items"
+                                [data]="resource.Items"
+                                tgtResourceType="PF__NavMenuItem"
+                                placeholder="Add existing PF__NavMenuItem"
+                                sortable sortBy="_sortValues_.Order" sortOrder="asc"
+                                
+                            >
+                                <ng-template boxTableHeader>
+                                    <th pSortableColumn="_sortValues_.Item">
+                                        <span>Item</span>
+                                        <p-sortIcon field="_sortValues_.Item"></p-sortIcon>
+                                    </th>
+                                    <th pSortableColumn="_sortValues_.Order">
+                                        <span>Order</span>
+                                        <p-sortIcon field="_sortValues_.Order"></p-sortIcon>
+                                    </th>
+                                    <th pSortableColumn="_sortValues_.Visible">
+                                        <span>Visible</span>
+                                        <p-sortIcon field="_sortValues_.Visible"></p-sortIcon>
+                                    </th>
+                                    <th pSortableColumn="_sortValues_.Label">
+                                        <span>Label</span>
+                                        <p-sortIcon field="_sortValues_.Label"></p-sortIcon>
+                                    </th>
+                                    <th>Roles</th>
+                                </ng-template>
+                                <ng-template [boxTableRow]="resource.Items" let-resource>
+                                    <td>
+                                        <!-- View-LINKTO.html -->
+                                        <app-atomic-object
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Item"
+                                            propertyName="Item"
+                                            label="Item"
+                                            crud="cRud"
+                                            isUni
+                                            isTot
+                                        ></app-atomic-object>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-INTEGER.html -->
+                                        <app-atomic-integer
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Order"
+                                            propertyName="Order"
+                                            label="Order"
+                                            crud="cRUd"
+                                            isUni
+                                            
+                                        ></app-atomic-integer>
+                                    </td>
+                                    <td>
+                                        <!-- View-PROPERTY.html -->
+                                        <app-atomic-boolean
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Visible"
+                                            propertyName="Visible"
+                                            label="Visible"
+                                            crud="cRUd"
+                                            isUni
+                                            
+                                        ></app-atomic-boolean>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-ALPHANUMERIC.html -->
+                                        <app-atomic-alphanumeric
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Label"
+                                            propertyName="Label"
+                                            label="Label"
+                                            crud="cRUd"
+                                            isUni
+                                            isTot
+                                        ></app-atomic-alphanumeric>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-OBJECT.html -->
+                                        <app-atomic-object
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Roles"
+                                            propertyName="Roles"
+                                            label="Roles"
+                                            crud="cRud"
+                                            placeholder="Add Role"
+                                            tgtResourceType="Role"
+                                            
+                                            
+                                        ></app-atomic-object>
+                                    </td>
+                                </ng-template>
+                            </app-box-table>
+                        </div>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Interface ref</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Interface_32_ref"
+                            propertyName="Interface_32_ref"
+                            label="Interface ref"
+                            crud="cRUd"
+                            placeholder="Add PF__Interface"
+                            tgtResourceType="PF__Interface"
+                            isUni
+                            
+                        ></app-atomic-object>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Url</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-BIGALPHANUMERIC.html -->
+                        <app-atomic-bigalphanumeric
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Url"
+                            propertyName="Url"
+                            label="Url"
+                            crud="cRUd"
+                            isUni
+                            
+                        ></app-atomic-bigalphanumeric>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Roles</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Roles"
+                            propertyName="Roles"
+                            label="Roles"
+                            crud="cRUd"
+                            placeholder="Add Role"
+                            tgtResourceType="Role"
+                            
+                            
+                        ></app-atomic-object>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </app-box-form>
+</div>
+
+<ng-template #loading>
+    <app-box-form-loading></app-box-form-loading>
+</ng-template>

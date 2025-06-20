@@ -1,0 +1,94 @@
+CONTEXT "SemanticTreehouse"
+
+  CONCEPT Artefact "A annotation artefact for specifications, versions, codelists, elements, etc"
+  
+  -- A manual optimization query is used to get name for VIEW
+  VIEW Artefact : Artefact DEFAULT { name : TXT "placeholder" } ENDVIEW
+  
+  VIEW ArtefactNoView : Artefact {} ENDVIEW
+  
+  {- We don't include the following statements due to the database design that follows
+    CLASSIFY Codelist ISA Artefact
+    CLASSIFY Specification ISA Artefact
+    CLASSIFY Element ISA Artefact
+    etc.
+    
+    instead we refer in the artefact to the object it concerns (i.e. a codelist, specification, element, etc) using the following relations
+  -}
+  
+  -- NOTE! Also update the related query optimizations
+  RELATION aboutSpecification[Artefact*Specification] [UNI,INJ]
+  RELATION aboutSpecVersion[Artefact*SpecVersion] [UNI,INJ]
+  RELATION aboutCodelist[Artefact*Codelist] [UNI,INJ]
+  RELATION aboutElement[Artefact*Element] [UNI,INJ]
+  RELATION aboutSkosConcept[Artefact*SkosConcept] [UNI,INJ]
+  
+  RELATION mngmtNote[Artefact*Note] [UNI] MEANING "Note intended for management purposes. Should not be visible for end-users"
+
+  RELATION artefactMetadata[Artefact*Metadata] [INJ] MEANING "Used for specific data fields that don't apply globally, eg. customer-specific element annotations."
+
+  RELATION artefactLabel[Artefact*LabelObject]
+    RULE "Artefact label must be a label from the same project" : artefactLabel |- artefactProject;project[LabelObject*Project]~
+    MESSAGE "Artefact label must be a label from the same project"
+  
+  RELATION createdBy[Artefact*Account] [UNI]
+  RELATION createdAt[Artefact*DateTime] [UNI]
+
+--[Artefact scope]---------------------------------------------------------------------------------
+  RELATION artefactProject[Artefact*Project] [UNI] -- TODO: make TOT. Requires standardProject to be TOT, and codelist project assignment
+  
+  ROLE ExecEngine MAINTAINS "Set artefactProject for Specification"
+  RULE "Set artefactProject for Specification" : aboutSpecification;specProject |- artefactProject
+  VIOLATION ( TXT "{EX}InsPair;artefactProject;Artefact;", SRC I, TXT ";Project;", TGT I)
+
+  ROLE ExecEngine MAINTAINS "Set artefactProject for SpecVersion"
+  RULE "Set artefactProject for SpecVersion" : aboutSpecVersion;isVersionOf;specProject |- artefactProject
+  VIOLATION ( TXT "{EX}InsPair;artefactProject;Artefact;", SRC I, TXT ";Project;", TGT I)
+
+  ROLE ExecEngine MAINTAINS "Set artefactProject for Element"
+  RULE "Set artefactProject for Element" : aboutElement;elmIsPartOf;rootNode~;isVersionOf;specProject |- artefactProject
+  VIOLATION ( TXT "{EX}InsPair;artefactProject;Artefact;", SRC I, TXT ";Project;", TGT I)
+
+  ROLE ExecEngine MAINTAINS "Set artefactProject for SkosConcept"
+  RULE "Set artefactProject for SkosConcept" : aboutSkosConcept;skosInScheme;specProject |- artefactProject
+  VIOLATION ( TXT "{EX}InsPair;artefactProject;Artefact;", SRC I, TXT ";Project;", TGT I)
+  
+--[EXECENGINE]-------------------------------------------------------------------------------------
+  ROLE ExecEngine MAINTAINS "Create Artefact for Specification"
+  RULE "Create Artefact for Specification" : I[Specification] |- aboutSpecification~;aboutSpecification
+  VIOLATION ( TXT "{EX}InsAtom;Artefact"
+            , TXT "{EX}InsPair;aboutSpecification;Artefact;_NEW;Specification;", SRC I
+            , TXT "{EX}InsPair;createdBy;Artefact;_NEW;Account;", SRC V;"_SESSION";sessionAccount
+            , TXT "{EX}InsPair;createdAt;Artefact;_NEW;DateTime;{php}date(DATE_ISO8601)"
+            )
+
+  ROLE ExecEngine MAINTAINS "Create Artefact for SpecVersion"
+  RULE "Create Artefact for SpecVersion" : I[SpecVersion] |- aboutSpecVersion~;aboutSpecVersion
+  VIOLATION ( TXT "{EX}InsAtom;Artefact"
+            , TXT "{EX}InsPair;aboutSpecVersion;Artefact;_NEW;SpecVersion;", SRC I
+            , TXT "{EX}InsPair;createdBy;Artefact;_NEW;Account;", SRC V;"_SESSION";sessionAccount
+            , TXT "{EX}InsPair;createdAt;Artefact;_NEW;DateTime;{php}date(DATE_ISO8601)"
+            )
+
+  ROLE ExecEngine MAINTAINS "Create Artefact for Codelist"
+  RULE "Create Artefact for Codelist" : I[Codelist] |- aboutCodelist~;aboutCodelist
+  VIOLATION ( TXT "{EX}NewStruct;Artefact", TXT ";aboutCodelist;Artefact;_NEW;Codelist;", SRC I
+            , TXT "{EX}InsPair;createdBy;Artefact;_NEW;Account;", SRC V;"_SESSION";sessionAccount
+            , TXT "{EX}InsPair;createdAt;Artefact;_NEW;DateTime;{php}date(DATE_ISO8601)"
+            )
+  
+  ROLE ExecEngine MAINTAINS "Create Artefact for Element"
+  RULE "Create Artefact for Element" : I[Element] |- aboutElement~;aboutElement
+  VIOLATION ( TXT "{EX}NewStruct;Artefact", TXT ";aboutElement;Artefact;_NEW;Element;", SRC I
+            , TXT "{EX}InsPair;createdBy;Artefact;_NEW;Account;", SRC V;"_SESSION";sessionAccount
+            , TXT "{EX}InsPair;createdAt;Artefact;_NEW;DateTime;{php}date(DATE_ISO8601)"
+            )
+  
+  ROLE ExecEngine MAINTAINS "Create Artefact for SkosConcept"
+  RULE "Create Artefact for SkosConcept" : I[SkosConcept] |- aboutSkosConcept~;aboutSkosConcept
+  VIOLATION ( TXT "{EX}NewStruct;Artefact", TXT ";aboutSkosConcept;Artefact;_NEW;SkosConcept;", SRC I
+            , TXT "{EX}InsPair;createdBy;Artefact;_NEW;Account;", SRC V;"_SESSION";sessionAccount
+            , TXT "{EX}InsPair;createdAt;Artefact;_NEW;DateTime;{php}date(DATE_ISO8601)"
+            )
+  
+ENDCONTEXT

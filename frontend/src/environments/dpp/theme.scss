@@ -1,0 +1,88 @@
+:root {
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #eeeeee;
+  --gray-300: #e0e0e0;
+  --gray-400: #bdbdbd;
+  --gray-500: #9e9e9e;
+  --gray-600: #757575;
+  --gray-700: #616161;
+  --gray-800: #424242;
+  --gray-900: #212121;
+
+  // british spelling grey
+  --grey-50: var(--gray-50);
+  --grey-100: var(--gray-100);
+  --grey-200: var(--gray-200);
+  --grey-300: var(--gray-300);
+  --grey-400: var(--gray-400);
+  --grey-500: var(--gray-500);
+  --grey-600: var(--gray-600);
+  --grey-700: var(--gray-700);
+  --grey-800: var(--gray-800);
+  --grey-900: var(--gray-900);
+
+  // CIRPASS-2 colors
+  --cirpass-green-50: #effefa;
+  --cirpass-green-100: #c7fff0;
+  --cirpass-green-200: #90ffe1;
+  --cirpass-green-300: #51f7d1;
+  --cirpass-green-400: #1de4bc;
+  --cirpass-green-500: #04c8a3;
+  --cirpass-green-600: #009980; // Provided
+  --cirpass-green-700: #05806d;
+  --cirpass-green-800: #0a6558;
+  --cirpass-green-900: #0d544a;
+  --cirpass-green-950: #00332e;
+
+  --cirpass-blue-50: #effaff;
+  --cirpass-blue-100: #dff4ff;
+  --cirpass-blue-200: #b7ecff;
+  --cirpass-blue-300: #77deff;
+  --cirpass-blue-400: #2fceff;
+  --cirpass-blue-500: #04b9f3;
+  --cirpass-blue-600: #0095d0;
+  --cirpass-blue-700: #0076a8;
+  --cirpass-blue-800: #01648b;
+  --cirpass-blue-900: #075273;
+  --cirpass-blue-950: #05354d; // Provided
+
+  --cirpass-orange-50: #fdf7ef;
+  --cirpass-orange-100: #fbebd9;
+  --cirpass-orange-200: #f6d5b2;
+  --cirpass-orange-300: #f1b880;
+  --cirpass-orange-400: #ea914d;
+  --cirpass-orange-500: #e47025; // Povided
+  --cirpass-orange-600: #d65b20;
+  --cirpass-orange-700: #b2451c;
+  --cirpass-orange-800: #8e381e;
+  --cirpass-orange-900: #73311b;
+  --cirpass-orange-950: #3e160c;
+
+  --cirpass: var(--cirpass-orange-500);
+  --cirpass-accent: var(--cirpass-blue-600);
+  --cirpass-text: var(--cirpass);
+
+  // STH coloring
+  --primary-color: var(--cirpass);
+  --primary-color-50: var(--cirpass-orange-50);
+  --primary-color-100: var(--cirpass-orange-100);
+  --primary-color-200: var(--cirpass-orange-200);
+  --primary-color-300: var(--cirpass-orange-300);
+  --primary-color-400: var(--cirpass-orange-400);
+  --primary-color-500: var(--cirpass-orange-500);
+  --primary-color-600: var(--cirpass-orange-600);
+  --primary-color-700: var(--cirpass-orange-700);
+  --primary-color-800: var(--cirpass-orange-800);
+  --primary-color-900: var(--cirpass-orange-900);
+
+  --text-primary: var(--grey-800);
+  --text-secondary: var(--grey-500);
+
+  --sth-accent: var(--cirpass-accent);
+}
+
+/* Specific situations */
+:root {
+  --menu-background: var(--cirpass-blue-950);
+}

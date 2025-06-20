@@ -1,0 +1,1 @@
+ALTER TABLE MetadataType ADD label VARCHAR(255) DEFAULT NULL AFTER "key";

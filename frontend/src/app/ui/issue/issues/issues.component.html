@@ -1,0 +1,147 @@
+<div class="head">
+    <h1 i18n>Issues</h1>
+
+    <div class="spacer"></div>
+
+    <div class="filters">
+        <!-- Search -->
+        <app-search-input
+            class="search"
+            [query]="searchQuery"
+            (queryChange)="queryChange($event)"
+            i18n-placeholder
+            placeholder="Search"
+        ></app-search-input>
+
+        <!-- Filter -->
+        <span class="p-float-label">
+            <p-dropdown
+                inputId="filter"
+                [autoDisplayFirst]="false"
+                [options]="options"
+                [ngModel]="filter"
+                (ngModelChange)="filterChange($event)"
+                optionLabel="name"
+                [style]="{ minWidth: '200px' }"
+                appendTo="body"
+            ></p-dropdown>
+
+            <label for="filter" i18n>Filter</label>
+        </span>
+
+        <div class="spacer"></div>
+
+        <!-- Sort -->
+        <span class="p-float-label">
+            <p-dropdown
+                inputId="sort"
+                [options]="sorts"
+                [ngModel]="sort"
+                (ngModelChange)="sortChange($event)"
+                optionLabel="name"
+                [style]="{ minWidth: '200px' }"
+                appendTo="body"
+            ></p-dropdown>
+
+            <label for="sort" i18n>Sort</label>
+        </span>
+    </div>
+
+    <a
+        [routerLink]="['/issue', 'new']"
+        pButton
+        class="p-button-rounded"
+        i18n-label
+        label="Create new"
+        icon="pi pi-plus"
+    ></a>
+</div>
+
+<div class="box">
+    <hr />
+
+    @if (!issues) {
+        <div class="spinner"></div>
+    }
+
+    @if (issues) {
+        <!-- Issue rows -->
+        <div class="issues">
+            @for (issue of paginatedIssues; track issue) {
+                <a class="issue" [routerLink]="['/issue', issue.ID]">
+                    <img class="statusImg" [src]="issueHelper.getStatusImage(issue)" />
+
+                    <div class="body">
+                        <div class="title" [innerHtml]="highlight(issue.Title, searchQuery)"></div>
+
+                        <div class="meta">
+                            <span [innerHTML]="highlight('#' + issue.IID, searchQuery)"></span>
+
+                            @if (issue.Project) {
+                                <span
+                                    [innerHtml]="highlight(issue.ProjectLabel ?? '', searchQuery)"
+                                ></span>
+                            }
+
+                            <span
+                                [innerHtml]="highlight(issue.SubmitterLabel ?? '', searchQuery)"
+                            ></span>
+
+                            <span i18n-title title="Date created">{{ issue.Submitted }}</span>
+
+                            @if (issue.NumberOfComments > 0) {
+                                <span class="comments"
+                                    ><i class="pi pi-comment"></i>
+                                    {{ issue.NumberOfComments }}</span
+                                >
+                            }
+                        </div>
+
+                        <div class="meta2">
+                            @if (issue.AssignedToLabel) {
+                                <span class="assigned-to">
+                                    <span i18n>Assigned to</span>:
+                                    {{ issue.AssignedToLabel }}
+                                </span>
+                            }
+
+                            @for (label of issue.Labels; track label) {
+                                <app-label-pill
+                                    [label]="label.Label"
+                                    [color]="label.Color"
+                                    [description]="label.Description"
+                                ></app-label-pill>
+                            }
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+
+        <!-- No results -->
+        @if (paginatedIssues.length === 0) {
+            <div class="noResults">
+                <span i18n>No results</span>
+
+                <button
+                    i18n-label
+                    label="Clear filters"
+                    (click)="clearFilters()"
+                    type="button"
+                    pButton
+                    class="p-button-rounded"
+                ></button>
+            </div>
+        }
+
+        <hr />
+    }
+
+    <p-paginator
+        #paginator
+        [first]="page * rowsPerPage"
+        [rows]="rowsPerPage"
+        [totalRecords]="filteredIssues.length"
+        (onPageChange)="onPageChange($event)"
+    ></p-paginator>
+</div>

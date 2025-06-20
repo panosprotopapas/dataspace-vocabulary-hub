@@ -1,0 +1,94 @@
+<app-wizard-bar [activeStep]="3" [messageId]="messageId"> </app-wizard-bar>
+
+<div class="head">
+    <h1 i18n>Export</h1>
+
+    <a
+        class="external-help"
+        href="https://www.semantic-treehouse.nl/docs/wizard/step3-generate-output"
+        target="_blank"
+    >
+        <i class="pi pi-info-circle"></i> <span i18n>Read help</span>
+    </a>
+</div>
+
+<div class="form-group">
+    <label i18n>For syntax</label>
+
+    <div class="radios">
+        @for (s of syntaxes; track s) {
+            <label class="radio-label">
+                <input
+                    type="radio"
+                    [(ngModel)]="syntax"
+                    [value]="s"
+                    name="syntax"
+                    (change)="onSelectSyntax()"
+                />
+
+                {{ s.label }}
+            </label>
+        }
+    </div>
+</div>
+
+@if (syntax.option) {
+    <div class="form-group">
+        <label>{{ syntax.option.label }}</label>
+
+        <div class="radios">
+            @for (c of syntax.option.choices; track c) {
+                <label class="radio-label">
+                    <input
+                        type="radio"
+                        [(ngModel)]="choice"
+                        [value]="c"
+                        name="choice"
+                        (change)="onSelectChoice()"
+                    />
+
+                    {{ c.label }}
+                </label>
+            }
+        </div>
+    </div>
+}
+
+@if (syntax.codes) {
+    @for (c of syntax.codes; track c; let i = $index) {
+        @if (c.isRml) {
+            <div class="form-group">
+                <label i18n>RML style (experimental)</label>
+
+                <div class="radios">
+                    @for (c of ["rml", "yarrrml"]; track c) {
+                        <label class="radio-label">
+                            <input
+                                type="radio"
+                                [(ngModel)]="rmlStyle"
+                                [value]="c"
+                                name="rmlStyle"
+                            />
+
+                            {{ c }}
+                        </label>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (c.isRml && rmlStyle == "yarrrml") {
+            <app-code-example
+                [label]="c.label"
+                [loading]="yarrrml === undefined"
+                [code]="yarrrml ?? ''"
+            ></app-code-example>
+        } @else {
+            <app-code-example
+                [label]="c.label"
+                [loading]="codes[i] === undefined"
+                [code]="codes[i] ?? ''"
+            ></app-code-example>
+        }
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema",
+    "$id": "https://example.com/product-3.schema.json",
+    "title": "Product",
+    "description": "Arrays with min and maxItems and arrays of objects.",
+    "type": "object",
+    "properties": {
+        "productId": {
+            "description": "The unique identifier for a product",
+            "type": "integer"
+        },
+        "productName": {
+            "description": "The name for the product.",
+            "type": "string"
+        },
+        "productTags": {
+            "description": "Search tags that characterize the product.",
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 10,
+            "items": {
+                "type": "string"
+            }
+        },
+        "previousProducts": {
+            "description": "Previous products .",
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 10,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "oldProductId": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    },
+    "required": [
+        "productId",
+        "previousProductIds"
+    ]
+}

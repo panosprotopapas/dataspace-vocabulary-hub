@@ -1,0 +1,63 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema",
+    "$id": "https://example.com/product-2.schema.json",
+    "title": "Product",
+    "description": "Objects with objects in them with only single simple types.",
+    "type": "object",
+    "properties": {
+        "productId": {
+            "description": "The unique identifier for a product",
+            "type": "integer"
+        },
+        "productName": {
+            "description": "The name for the product.",
+            "type": "string"
+        },
+        "productTags": {
+            "description": "Search tags that characterize the product.",
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "previousProducts": {
+            "description": "Previous products .",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "oldProductId": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "owner": {
+            "description": "Owner .",
+            "type": "object",
+            "properties": {
+                "contactPerson": {
+                    "description": "Contact person .",
+                    "type": "object",
+                    "properties": {
+                        "lastName": {
+                            "type": "string"
+                        },
+                        "address": {
+                            "type": "object",
+                            "properties": {
+                                "addressLine1": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "required": [
+        "productId",
+        "owner"
+    ]
+}

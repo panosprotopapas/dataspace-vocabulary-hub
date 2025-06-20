@@ -1,0 +1,126 @@
+CONTEXT "SemanticTreehouse"
+
+VIEW "CodelistName" :  Codelist DEFAULT {org : clGovOrg;orgAbbrName, txt1 : TXT " - ", name : clName} ENDVIEW
+VIEW "CLECode"      : CodelistEntry DEFAULT {code : cleCode} ENDVIEW
+VIEW "EditCLE"      : CodelistEntry { txt : TXT "Edit" } ENDVIEW
+
+--[Public INTERFACES]------------------------------------------------------------------------------
+INTERFACE "Codelists" FOR User : "_SESSION";V[SESSION*Codelist] cRud BOX <TABLE>
+  [ "Codelist"       : I LINKTO INTERFACE "Codelist"
+  , "Last updated"   : clLastUpdate
+  , "External"       : clIsExternal
+  , "Subset"         : clIsSubset
+  ]
+
+INTERFACE "Codelist" FOR User : I[Codelist] cRud BOX <TABS showNavMenu>
+  [ "Codelist" : I BOX <FORM hideSubOnNoRecords>
+      [ "Name"             : clName
+      , "Link"             : clExternalUrl
+      , "Note"             : clNote <NoteMD>
+      , "Maintained by"    : clGovOrg
+      , "Last updated"     : clLastUpdate
+      , "External"         : clIsExternal
+      , "Subset"           : clIsSubset
+      , "List is union of" : clIsUnionOf
+      , "List"             : (I \/ clIsUnionOf);cleCodelist~ BOX <TABLE>
+        [ "Code"           : cleCode
+        , "Description"     : cleDescription
+        , "Added"           : cleDateAdded
+        , "Removed"         : cleDateRemoved
+        , "Status"          : cleStatus
+        , "Note"            : cleNote
+        ]
+      ]
+  , "Used by" : I BOX <FORM hideLabels>
+    [ "Message models"     : elmCodelist~;elmIsVisible BOX <TABLE>
+      [ "Used by element"  : I <ElementPath>
+      , "Part of message"  : elmIsPartOf
+      ]
+    , "As sublist of union codelists"     : clIsUnionOf~ BOX <TABLE>
+      [ "Codelist"          : I[Codelist]
+      ]
+    ]
+  , "Review"             : aboutCodelist[Artefact*Codelist]~ BOX
+    [ "posts"           : dpAbout[DiscussionPost*Artefact]~ cRud BOX
+      [ "date"          : dpDateCreated
+      , "by"            : dpSubmitter
+      , "comment"       : dpContent
+      , "replies"       : dpReplyOf~ BOX
+        [ "date"        : dpDateCreated
+        , "by"          : dpSubmitter
+        , "comment"     : dpContent
+        ]
+      , "closed"        : dpClosed
+      ]
+    ]
+  ]
+
+--[Beheerder INTERFACES]---------------------------------------------------------------------------
+INTERFACE "New/edit codelist" FOR "Beheerder" : I[Codelist] CRuD BOX <TABS showNavMenu>
+  [ "Codelist"          : I BOX <FORM>
+    [ "Name"            : clName                cRUd
+    , "Link"            : clExternalUrl         cRUd
+    , "Note"            : clNote                cRUd <NoteMD>
+    , "Maintained by"   : clGovOrg              cRUd
+    , "Last updated"    : clLastUpdate          cRUd
+    , "Is external"     : clIsExternal          cRUd
+    , "Is subset"       : clIsSubset            cRUd
+    , "Is union of"     : clIsUnionOf           cRUd
+    ]
+  , "Used by" : I BOX <FORM>
+    [ "Message models"     : elmCodelist~;elmIsVisible BOX <TABLE sortable sortBy="Used_32_by_32_element" order="asc" hideOnNoRecords>
+      [ "Used by element"  : I <ElementPath>
+      , "Part of message"  : elmIsPartOf
+      ]
+    , "As sublist of union codelists"     : clIsUnionOf~ BOX <TABLE sortable sortBy="Codelist" order="asc" hideOnNoRecords>
+      [ "Codelist"          : I[Codelist]
+      ]
+    ]
+  , "List"            : cleCodelist~ CRuD BOX <TABLE sortable sortBy="Code" order="asc">
+    [ "Code"            : cleCode U
+    , "Description"     : cleDescription U
+    , "Added"           : cleDateAdded
+    , "Removed"         : cleDateRemoved
+    , "Status"          : cleStatus
+    , "Reported by"     : cleReportedBy
+    , "Edit entry"      : I <EditCLE>
+    ]
+  , "Development"     : aboutCodelist[Artefact*Codelist]~ INTERFACE "Edit artefact"
+  , "Migrate" : I BOX <FORM>
+    [ "Migrate to taxonomy" : migrateToTaxonomy         cRUd
+    , "Taxonomy"            : tmpCodelistTaxonomy 
+    ]
+  ]
+
+INTERFACE "Edit codelist entry" FOR "Beheerder" : I[CodelistEntry] cRud BOX <FORM showNavMenu>
+  [ "List"            : cleCodelist      cRud -- DO NOT ALLOW EDIT
+  , "Code"            : cleCode          cRUd
+  , "Description"     : cleDescription   cRUd
+  , "Date added"      : cleDateAdded     cRUd
+  , "Date removed"    : cleDateRemoved   cRUd
+  , "Status"          : cleStatus        CRUd
+  , "Notes"           : cleNote          cRUd
+  , "Reported by"     : cleReportedBy    cRUd
+  ]
+
+API "CodelistData" FOR SYSTEM : I[Codelist] BOX
+  [ "id"            : I
+  , "name"          : clName
+  , "note"          : clNote
+  , "externalUrl"   : clExternalUrl
+  , "lastUpdate"    : clLastUpdate
+  , "isExternal"    : clIsExternal
+  , "isSubset"      : clIsSubset
+  , "isUnionOf"     : clIsUnionOf LINKTO INTERFACE "CodelistData"
+  , "codes"         : cleCodelist~ BOX
+    [ "id"          : I
+    , "code"        : cleCode
+    , "description" : cleDescription
+    , "dateAdded"   : cleDateAdded
+    , "dateRemoved" : cleDateRemoved
+    , "status"      : cleStatus
+    , "notes"       : cleNote
+    ]
+  ]
+
+ENDCONTEXT

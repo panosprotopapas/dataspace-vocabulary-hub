@@ -1,0 +1,20 @@
+@use "../../../../styles/abstracts" as *;
+@import "../../canvas/styles/tree.scss";
+
+.tree-item-row {
+  &.is-search-match {
+    .label {
+      font-weight: bold;
+    }
+  }
+
+  &.is-child-match:not(.is-search-match) {
+    .label {
+      font-style: italic;
+    }
+  }
+
+  &.is-hidden {
+    display: none;
+  }
+}

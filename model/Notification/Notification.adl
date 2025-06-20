@@ -1,0 +1,75 @@
+CONTEXT "SemanticTreehouse"
+
+    {- REQUIREMENTS
+        1. Users can specify global notification level ()
+        2. Users can specify notification level per group or per project
+        2. 
+    -}
+    
+    -- We don't instantiate events with Ampersand framework
+    -- CONCEPT Event ""
+    -- RELATION type[Event*EventType] [UNI,TOT]
+
+    CONCEPT Notification ""
+
+    -- Notification configuration
+    CONCEPT NotificationConfig ""
+
+        RELATION forAccount[NotificationConfig*Account] [UNI,TOT]
+
+        RELATION defaultNotifConfig[Account*NotificationConfig] [UNI] -- TODO: Add TOT constraint
+
+            ROLE ExecEngine MAINTAINS "Every account has a default notification config"
+            RULE "Every account has a default notification config": I[Account] |- defaultNotifConfig;defaultNotifConfig~
+            VIOLATION ( TXT "{EX}InsAtom;NotificationConfig"
+                      , TXT "{EX}InsPair;forAccount;NotificationConfig;_NEW;Account;", SRC I
+                      , TXT "{EX}InsPair;defaultNotifConfig;Account;", SRC I, TXT ";NotificationConfig;_NEW"
+                      )
+
+        RELATION digest[NotificationConfig*DigestType] [UNI,TOT] DEFAULT TGT VALUE "instant"
+
+        RELATION channel[NotificationConfig*NotificationChannel] [UNI,TOT]
+
+            ROLE ExecEngine MAINTAINS "Every NotificationConfig is attached to a NotificationChannel"
+            RULE "Every NotificationConfig is attached to a NotificationChannel": I[NotificationConfig] |- channel;channel~
+            VIOLATION ( TXT "{EX}InsPair;channel;NotificationConfig;", SRC I, TXT ";NotificationChannel;", SRC forAccount;channelForAccount~ )
+
+        RELATION forProject[NotificationConfig*Project] [UNI]
+
+        RELATION level[NotificationConfig*NotificationLevelPreset] [UNI,TOT] DEFAULT TGT VALUE "participate"
+
+        -- Added but not yet in use
+        RELATION notifConfigEventTypes[NotificationConfig*EventType]
+
+
+    -- Types
+    CONCEPT EventType ""
+        POPULATION "EventType" CONTAINS [ "issue-new" ]
+
+    CONCEPT NotificationLevelPreset ""
+        -- TODO for later: add preset 'custom' in combination with new relation notifConfigEventTypes[NotificationConfig*EventType]
+        POPULATION NotificationLevelPreset CONTAINS [ "all", "participate", "mention", "none" ]
+        RELATION notifLevelEventTypes[NotificationLevelPreset*EventType]
+
+    CONCEPT DigestType ""
+        POPULATION DigestType CONTAINS [ "never", "instant", "daily", "weekly" ]
+
+    CONCEPT NotificationChannelType ""
+        POPULATION "NotificationChannelType" CONTAINS [ "email" ]
+
+    -- Notification channels
+    CONCEPT NotificationChannel ""
+        RELATION channelType[NotificationChannel*NotificationChannelType] [UNI,TOT] DEFAULT TGT VALUE "email"
+        RELATION channelForAccount[NotificationChannel*Account] [UNI,TOT] -- TODO: Add SUR constraint
+        RELATION email[NotificationChannel*Emailaddress] [UNI,TOT]
+            -- TODO: add rule that email is subset of verified account emails
+
+            ROLE ExecEngine MAINTAINS "Every account has at least one notification channel"
+            RULE "Every account has at least one notification channel": I[Account] |- channelForAccount~;channelForAccount
+            VIOLATION ( TXT "{EX}InsAtom;NotificationChannel"
+                      , TXT "{EX}InsPair;channelForAccount;NotificationChannel;_NEW;Account;", SRC I
+                      , TXT "{EX}InsPair;email;NotificationChannel;_NEW;Emailaddress;", SRC accUserid
+                      )
+    
+
+ENDCONTEXT

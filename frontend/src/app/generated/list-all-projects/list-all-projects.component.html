@@ -1,0 +1,140 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        list-all-projects/list-all-projects.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>List all projects</h3>
+<!-- Box-TABLE.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-table
+        isRootBox
+        crud="CRuD"
+        [interfaceComponent]="this"
+        [resource]="resource"
+        propertyName="List_32_all_32_projects"
+        [data]="resource.data"
+        tgtResourceType="Project"
+        placeholder="Add existing Project"
+        sortable sortBy="_sortValues_.Order" sortOrder="asc"
+        
+    >
+        <ng-template boxTableHeader>
+            <th pSortableColumn="_sortValues_.Project">
+                <span>Project</span>
+                <p-sortIcon field="_sortValues_.Project"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Order">
+                <span>Order</span>
+                <p-sortIcon field="_sortValues_.Order"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Name">
+                <span>Name</span>
+                <p-sortIcon field="_sortValues_.Name"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Is_32_public">
+                <span>Is public</span>
+                <p-sortIcon field="_sortValues_.Is_32_public"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Group">
+                <span>Group</span>
+                <p-sortIcon field="_sortValues_.Group"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Account">
+                <span>Account</span>
+                <p-sortIcon field="_sortValues_.Account"></p-sortIcon>
+            </th>
+        </ng-template>
+        <ng-template [boxTableRow]="resource.data" let-resource>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Project"
+                    propertyName="Project"
+                    label="Project"
+                    crud="cRud"
+                    placeholder="Add Project"
+                    tgtResourceType="Project"
+                    isUni
+                    isTot
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- View-SeqNr.html -->
+                <app-atomic-integer
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Order"
+                    propertyName="Order"
+                    label="Order"
+                    crud="cRUd"
+                    isUni
+                    
+                    class="view-seq-nr"
+                ></app-atomic-integer>
+            </td>
+            <td>
+                <!-- Atomic-ALPHANUMERIC.html -->
+                <app-atomic-alphanumeric
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Name"
+                    propertyName="Name"
+                    label="Name"
+                    crud="cRUd"
+                    isUni
+                    isTot
+                ></app-atomic-alphanumeric>
+            </td>
+            <td>
+                <!-- View-PROPERTY.html -->
+                <app-atomic-boolean
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Is_32_public"
+                    propertyName="Is_32_public"
+                    label="Is public"
+                    crud="cRUd"
+                    isUni
+                    
+                ></app-atomic-boolean>
+            </td>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Group"
+                    propertyName="Group"
+                    label="Group"
+                    crud="cRud"
+                    placeholder="Add Group"
+                    tgtResourceType="Group"
+                    isUni
+                    
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Account"
+                    propertyName="Account"
+                    label="Account"
+                    crud="cRud"
+                    placeholder="Add Account"
+                    tgtResourceType="Account"
+                    isUni
+                    
+                ></app-atomic-object>
+            </td>
+        </ng-template>
+    </app-box-table>
+</div>
+
+<ng-template #loading>
+    <app-box-table-loading [nrOfRows]="10"></app-box-table-loading>
+</ng-template>

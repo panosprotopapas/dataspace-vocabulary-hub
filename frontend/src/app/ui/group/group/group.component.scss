@@ -1,0 +1,36 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(40px);
+}
+
+.top {
+  @include flex-col;
+
+  .type {
+    color: var(--text-secondary);
+  }
+  .header {
+    @include flex-row($center-y: true);
+  }
+}
+
+.projects {
+  @include flex-col(5px);
+  .label {
+    color: var(--text-secondary);
+  }
+}
+
+.documents {
+  @include flex-col(5px);
+}
+
+.upcoming-meeting {
+  color: var(--sth-accent);
+  margin-bottom: 5px;
+}
+
+.issues {
+  @include flex-row(15px, $wrap: true);
+}

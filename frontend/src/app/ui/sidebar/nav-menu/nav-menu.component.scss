@@ -1,0 +1,47 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(5px);
+}
+
+ul {
+  margin: 0;
+  padding: 0 0 0 20px;
+  list-style-type: none;
+}
+
+hr {
+  border-color: white;
+  opacity: 0.2;
+}
+
+a {
+  display: block;
+  padding: 6px 0;
+  letter-spacing: 0.5px;
+  color: white;
+  opacity: 0.95;
+
+  .pi {
+    opacity: 0.8;
+    position: relative;
+    top: 1px;
+    font-size: 14px;
+    padding-right: 2px;
+  }
+
+  &:hover,
+  &.active {
+    font-weight: bold;
+    opacity: 1;
+
+    .pi {
+      opacity: 0.9;
+    }
+  }
+
+  // DEV: fade out items without link
+  &:not([href]) {
+    opacity: 0.2;
+  }
+}

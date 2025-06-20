@@ -1,0 +1,1259 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="6154338858131704843" datatype="html">
+        <source>Specifications</source>
+        <target>Specificaties</target>
+      </trans-unit>
+      <trans-unit id="9048491831539037858" datatype="html">
+        <source>View all specifications</source>
+        <target>Bekijk alle specificaties</target>
+      </trans-unit>
+      <trans-unit id="8658377241875728158" datatype="html">
+        <source>Recently viewed</source>
+        <target>Recent bekeken</target>
+      </trans-unit>
+      <trans-unit id="1480558656118496341" datatype="html">
+        <source>group</source>
+        <target>groep</target>
+      </trans-unit>
+      <trans-unit id="1842697765672321383" datatype="html">
+        <source>Export ttl</source>
+        <target>Exporteer ttl</target>
+      </trans-unit>
+      <trans-unit id="8602230900747891574" datatype="html">
+        <source>Navigate</source>
+        <target>Navigeer</target>
+      </trans-unit>
+      <trans-unit id="3099741642167775297" datatype="html">
+        <source>Download</source>
+        <target>Downloaden</target>
+      </trans-unit>
+      <trans-unit id="4895326106573044490" datatype="html">
+        <source>Documentation</source>
+        <target>Documentatie</target>
+      </trans-unit>
+      <trans-unit id="2724055831234181057" datatype="html">
+        <source>Version</source>
+        <target>Versie</target>
+      </trans-unit>
+      <trans-unit id="8597979833319513608" datatype="html">
+        <source> Tree view </source>
+        <target> Boomweergave </target>
+      </trans-unit>
+      <trans-unit id="7975252153657972743" datatype="html">
+        <source> Validate </source>
+        <target> Valideren </target>
+      </trans-unit>
+      <trans-unit id="6377197277508622641" datatype="html">
+        <source> Graph view </source>
+        <target> Graafweergave </target>
+      </trans-unit>
+      <trans-unit id="7118963917562742579" datatype="html">
+        <source>Expand all</source>
+        <target>Alles uitklappen</target>
+      </trans-unit>
+      <trans-unit id="8949980368324060194" datatype="html">
+        <source>Collapse all</source>
+        <target>Alles inklappen</target>
+      </trans-unit>
+      <trans-unit id="1626270852419683091" datatype="html">
+        <source>Definition</source>
+        <target>Definitie</target>
+      </trans-unit>
+      <trans-unit id="6220644406212772187" datatype="html">
+        <source>Usage notes</source>
+        <target>Gebruiksnotities</target>
+      </trans-unit>
+      <trans-unit id="8370168342093122790" datatype="html">
+        <source>Code lists</source>
+        <target>Codelijsten</target>
+      </trans-unit>
+      <trans-unit id="5806404362128761311" datatype="html">
+        <source>Business rules</source>
+        <target>Bedrijfsregels</target>
+      </trans-unit>
+      <trans-unit id="893090892910818101" datatype="html">
+        <source>GDPR flagged</source>
+        <target>AVG markering</target>
+      </trans-unit>
+      <trans-unit id="8065541156110468746" datatype="html">
+        <source>Create new</source>
+        <target>Nieuw</target>
+      </trans-unit>
+      <trans-unit id="2369423116644077158" datatype="html">
+        <source>Versions</source>
+        <target>Versies</target>
+      </trans-unit>
+      <trans-unit id="7040435849789720507" datatype="html">
+        <source>Element mapping</source>
+        <target>Element mapping</target>
+      </trans-unit>
+      <trans-unit id="935187492052582731" datatype="html">
+        <source>Submit</source>
+        <target>Verzenden</target>
+      </trans-unit>
+      <trans-unit id="6559246822757089203" datatype="html">
+        <source>Clear filters</source>
+        <target>Filters wissen</target>
+      </trans-unit>
+      <trans-unit id="4145549873114820939" datatype="html">
+        <source>Graph view</source>
+        <target>Grafiekweergave</target>
+      </trans-unit>
+      <trans-unit id="7524338680639493803" datatype="html">
+        <source>Dev log in</source>
+        <target>Dev inloggen</target>
+      </trans-unit>
+      <trans-unit id="4929778113156900100" datatype="html">
+        <source>Collapse</source>
+        <target>Inklappen</target>
+      </trans-unit>
+      <trans-unit id="1359092845802014498" datatype="html">
+        <source>Expand</source>
+        <target>Uitklappen</target>
+      </trans-unit>
+      <trans-unit id="4323470180912194028" datatype="html">
+        <source>Copy</source>
+        <target>Kopieer</target>
+      </trans-unit>
+      <trans-unit id="2336550011721758066" datatype="html">
+        <source>Log in</source>
+        <target>Inloggen</target>
+      </trans-unit>
+      <trans-unit id="7507948636555938109" datatype="html">
+        <source>Log out</source>
+        <target>Uitloggen</target>
+      </trans-unit>
+      <trans-unit id="8440128775129354214" datatype="html">
+        <source>Privacy</source>
+        <target>Privacy</target>
+      </trans-unit>
+      <trans-unit id="8623978917681527907" datatype="html">
+        <source>Group</source>
+        <target>Groep</target>
+      </trans-unit>
+      <trans-unit id="7091571651222742304" datatype="html">
+        <source>Projects</source>
+        <target>Projecten</target>
+      </trans-unit>
+      <trans-unit id="9039401214816611502" datatype="html">
+        <source>Open action points</source>
+        <target>Openstaande actiepunten</target>
+      </trans-unit>
+      <trans-unit id="2413171611497962745" datatype="html">
+        <source>Due date</source>
+        <target>Vervaldatum</target>
+      </trans-unit>
+      <trans-unit id="3715596725146409911" datatype="html">
+        <source>Owner</source>
+        <target>Eigenaar</target>
+      </trans-unit>
+      <trans-unit id="732188538229209774" datatype="html">
+        <source>For all</source>
+        <target>Voor iedereen</target>
+      </trans-unit>
+      <trans-unit id="397098723873502323" datatype="html">
+        <source>Done</source>
+        <target>Klaar</target>
+      </trans-unit>
+      <trans-unit id="1064116145041965896" datatype="html">
+        <source>Meeting</source>
+        <target>Vergadering</target>
+      </trans-unit>
+      <trans-unit id="3973931101896534797" datatype="html">
+        <source>Date</source>
+        <target>Datum</target>
+      </trans-unit>
+      <trans-unit id="471816275243265264" datatype="html">
+        <source>Location</source>
+        <target>Locatie</target>
+      </trans-unit>
+      <trans-unit id="4733307402565258070" datatype="html">
+        <source>Documents</source>
+        <target>Documenten</target>
+      </trans-unit>
+      <trans-unit id="1176990449799757498" datatype="html">
+        <source>Issues</source>
+        <target>Issues</target>
+      </trans-unit>
+      <trans-unit id="2034032512891620566" datatype="html">
+        <source>Upcoming meeting</source>
+        <target>Aankomende vergadering</target>
+      </trans-unit>
+      <trans-unit id="3076687427621376223" datatype="html">
+        <source>Organization</source>
+        <target>Organisatie</target>
+      </trans-unit>
+      <trans-unit id="8953033926734869941" datatype="html">
+        <source>Name</source>
+        <target>Naam</target>
+      </trans-unit>
+      <trans-unit id="4768749765465246664" datatype="html">
+        <source>Email</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="4145496584631696119" datatype="html">
+        <source>Role</source>
+        <target>Rol</target>
+      </trans-unit>
+      <trans-unit id="5944812089887969249" datatype="html">
+        <source>Groups</source>
+        <target>Groepen</target>
+      </trans-unit>
+      <trans-unit id="2568933134415840099" datatype="html">
+        <source>Upcoming:</source>
+        <target>Aanstaande:</target>
+      </trans-unit>
+      <trans-unit id="1055686627716339120" datatype="html">
+        <source>Archive</source>
+        <target>Archief</target>
+      </trans-unit>
+      <trans-unit id="5701618810648052610" datatype="html">
+        <source>Title</source>
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="2337485514607640701" datatype="html">
+        <source>Add comment</source>
+        <target>Opmerking toevoegen</target>
+      </trans-unit>
+      <trans-unit id="5611592591303869712" datatype="html">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="7593555694782789615" datatype="html">
+        <source>Open</source>
+        <target>Openen</target>
+      </trans-unit>
+      <trans-unit id="1152518605646797923" datatype="html">
+        <source>Submit date</source>
+        <target>Indiendatum</target>
+      </trans-unit>
+      <trans-unit id="8829497237648100098" datatype="html">
+        <source>Filter</source>
+        <target>Filter</target>
+      </trans-unit>
+      <trans-unit id="5114742157723900905" datatype="html">
+        <source>Date created</source>
+        <target>Aanmaakdatum</target>
+      </trans-unit>
+      <trans-unit id="7839102902838664367" datatype="html">
+        <source>No results</source>
+        <target>Geen resultaten</target>
+      </trans-unit>
+      <trans-unit id="6553430699767969228" datatype="html">
+        <source>Publication date</source>
+        <target>Publicatiedatum</target>
+      </trans-unit>
+      <trans-unit id="3538946315854308688" datatype="html">
+        <source>See also</source>
+        <target>Zie ook</target>
+      </trans-unit>
+      <trans-unit id="8718055841967385433" datatype="html">
+        <source> Spreadsheet </source>
+        <target> Spreadsheet </target>
+      </trans-unit>
+      <trans-unit id="2957163997998056771" datatype="html">
+        <source>Validation</source>
+        <target>Validatie</target>
+      </trans-unit>
+      <trans-unit id="7673503889996029515" datatype="html">
+        <source>Schematron</source>
+        <target>Schematron</target>
+      </trans-unit>
+      <trans-unit id="4125446682982552689" datatype="html">
+        <source>Validation rules</source>
+        <target>Validatieregels</target>
+      </trans-unit>
+      <trans-unit id="2055431267980632746" datatype="html">
+        <source>Codelist checks</source>
+        <target>Codelijstcontroles</target>
+      </trans-unit>
+      <trans-unit id="893501769587112180" datatype="html">
+        <source>Related documents</source>
+        <target>Gerelateerde documenten</target>
+      </trans-unit>
+      <trans-unit id="4600045062579522626" datatype="html">
+        <source>Acknowledgements</source>
+        <target>Dankbetuigingen</target>
+      </trans-unit>
+      <trans-unit id="7462301153729425254" datatype="html">
+        <source>Export</source>
+        <target>Exporteren</target>
+      </trans-unit>
+      <trans-unit id="1554341981041708448" datatype="html">
+        <source>Read help</source>
+        <target>Hulp</target>
+      </trans-unit>
+      <trans-unit id="5797351340797536" datatype="html">
+        <source>Syntax</source>
+        <target>Syntax</target>
+      </trans-unit>
+      <trans-unit id="7301441953667167426" datatype="html">
+        <source>Import ontologies</source>
+        <target>Ontologieën importeren</target>
+      </trans-unit>
+      <trans-unit id="4255413212513720078" datatype="html">
+        <source>Ontologies</source>
+        <target>Ontologieën</target>
+      </trans-unit>
+      <trans-unit id="3759003077903469831" datatype="html">
+        <source>Select an ontology</source>
+        <target>Selecteer een ontologie</target>
+      </trans-unit>
+      <trans-unit id="3325180562659478330" datatype="html">
+        <source>name</source>
+        <target>naam</target>
+      </trans-unit>
+      <trans-unit id="4924587818000679748" datatype="html">
+        <source>Root class for message</source>
+        <target>Stamconcept voor bericht</target>
+      </trans-unit>
+      <trans-unit id="878772870649947370" datatype="html">
+        <source>Message name</source>
+        <target>Berichtnaam</target>
+      </trans-unit>
+      <trans-unit id="2776005957135471188" datatype="html">
+        <source>Model version</source>
+        <target>Modelversie</target>
+      </trans-unit>
+      <trans-unit id="3071253946562701936" datatype="html">
+        <source>Redirecting...</source>
+        <target>Doorverwijzen...</target>
+      </trans-unit>
+      <trans-unit id="5457938796893098392" datatype="html">
+        <source>Release notes</source>
+        <target>Versie-informatie</target>
+      </trans-unit>
+      <trans-unit id="8117668572148231876" datatype="html">
+        <source>Project</source>
+        <target>Project</target>
+      </trans-unit>
+      <trans-unit id="2875675682296358500" datatype="html">
+        <source>Message model</source>
+        <target>Berichtmodel</target>
+      </trans-unit>
+      <trans-unit id="2454050363478003966" datatype="html">
+        <source>Login</source>
+        <target>Inloggen</target>
+      </trans-unit>
+      <trans-unit id="3065999226257043936" datatype="html">
+        <source>Dev mode login</source>
+        <target>Dev mode login</target>
+      </trans-unit>
+      <trans-unit id="8406758884788495116" datatype="html">
+        <source>Account id</source>
+        <target>Account id</target>
+      </trans-unit>
+      <trans-unit id="8926538804187293197" datatype="html">
+        <source>Please login using:</source>
+        <target>Log in met:</target>
+      </trans-unit>
+      <trans-unit id="7448808151142843482" datatype="html">
+        <source>Created by</source>
+        <target>Aangemaakt door</target>
+      </trans-unit>
+      <trans-unit id="5505637243815082364" datatype="html">
+        <source>Authors</source>
+        <target>Auteurs</target>
+      </trans-unit>
+      <trans-unit id="6511882108366913037" datatype="html">
+        <source>Contributors</source>
+        <target>Bijdragers</target>
+      </trans-unit>
+      <trans-unit id="3653079542736393761" datatype="html">
+        <source>URI that uniquely identies this taxonomy concept</source>
+        <target>URI dat dit taxonomieconcept uniek identificeert</target>
+      </trans-unit>
+      <trans-unit id="6646656784659094889" datatype="html">
+        <source>Alternative label</source>
+        <target>Alternatief label</target>
+      </trans-unit>
+      <trans-unit id="8375288549185840956" datatype="html">
+        <source>An alternative label for the concept. E.g. acronyms, abbreviations and spelling variants</source>
+        <target>Een alternatief label voor het concept. Bijv. acroniemen, afkortingen en spellingsvarianten</target>
+      </trans-unit>
+      <trans-unit id="3070424823433004652" datatype="html">
+        <source>Broader</source>
+        <target>Bovenliggend begrip</target>
+      </trans-unit>
+      <trans-unit id="5634632368144743561" datatype="html">
+        <source>Narrower</source>
+        <target>Onderliggend begrip</target>
+      </trans-unit>
+      <trans-unit id="9052308171857853266" datatype="html">
+        <source>Used in</source>
+        <target>Gebruikt in</target>
+      </trans-unit>
+      <trans-unit id="5724320866734212607" datatype="html">
+        <source> SKOS ttl </source>
+        <target> SKOS ttl </target>
+      </trans-unit>
+      <trans-unit id="6392918669949841614" datatype="html">
+        <source>Date added</source>
+        <target>Datum toegevoegd</target>
+      </trans-unit>
+      <trans-unit id="5570426725984959268" datatype="html">
+        <source>Date removed</source>
+        <target>Datum verwijderd</target>
+      </trans-unit>
+      <trans-unit id="676188202391799015" datatype="html">
+        <source>Validator</source>
+        <target>Validator</target>
+      </trans-unit>
+      <trans-unit id="8503622199111330103" datatype="html">
+        <source> Validation rules </source>
+        <target> Validatieregels </target>
+      </trans-unit>
+      <trans-unit id="4663106118542244070" datatype="html">
+        <source> Codelist checks </source>
+        <target> Codelijstcontroles </target>
+      </trans-unit>
+      <trans-unit id="5977569536062232041" datatype="html">
+        <source>Select example</source>
+        <target>Voorbeeld selecteren</target>
+      </trans-unit>
+      <trans-unit id="7235514637490750567" datatype="html">
+        <source>- no example -</source>
+        <target>- geen voorbeeld -</target>
+      </trans-unit>
+      <trans-unit id="9009129797853347244" datatype="html">
+        <source> (disabled when &gt; 10.000 lines)</source>
+        <target> (uitgeschakeld bij &gt; 10.000 regels)</target>
+      </trans-unit>
+      <trans-unit id="383620144627945123" datatype="html">
+        <source>Add/edit example</source>
+        <target>Voorbeeld bewerken</target>
+      </trans-unit>
+      <trans-unit id="5731705756739559433" datatype="html">
+        <source>Validate message </source>
+        <target>Bericht valideren </target>
+      </trans-unit>
+      <trans-unit id="7021915342683652683" datatype="html">
+        <source>Validating message </source>
+        <target>Bericht valideren </target>
+      </trans-unit>
+      <trans-unit id="5025395082855455973" datatype="html">
+        <source>Validation result</source>
+        <target>Validatieresultaat</target>
+      </trans-unit>
+      <trans-unit id="3095326046477152528" datatype="html">
+        <source>2. Schema validation</source>
+        <target>2. Schema validatie</target>
+      </trans-unit>
+      <trans-unit id="8513520893972484662" datatype="html">
+        <source>No schema provided to check with</source>
+        <target>Geen schema opgegeven om te controleren</target>
+      </trans-unit>
+      <trans-unit id="4583403621616861443" datatype="html">
+        <source>There are no additional validation rules checked</source>
+        <target>Er zijn geen extra validatie regels gecontroleerd</target>
+      </trans-unit>
+      <trans-unit id="8462130792607498110" datatype="html">
+        <source>Rule</source>
+        <target>Regel</target>
+      </trans-unit>
+      <trans-unit id="6399687296226064781" datatype="html">
+        <source>Flag</source>
+        <target>Vlag</target>
+      </trans-unit>
+      <trans-unit id="6594334664356245979" datatype="html">
+        <source>See</source>
+        <target>Bekijk</target>
+      </trans-unit>
+      <trans-unit id="889581076845216138" datatype="html">
+        <source>Context</source>
+        <target>Context</target>
+      </trans-unit>
+      <trans-unit id="6563391987554512024" datatype="html">
+        <source>Test</source>
+        <target>Test</target>
+      </trans-unit>
+      <trans-unit id="6979620318532725244" datatype="html">
+        <source>4. Detailed validation reports</source>
+        <target>4. Gedetailleerde validatierapporten</target>
+      </trans-unit>
+      <trans-unit id="4948195052432667594" datatype="html">
+        <source>The following validation reports are formatted in</source>
+        <target>De volgende validatierapporten zijn opgemaakt in</target>
+      </trans-unit>
+      <trans-unit id="8441003953804655133" datatype="html">
+        <source> Schematron Validation Report Language (SVRL) </source>
+        <target> Schematron Validation Report Language (SVRL) </target>
+      </trans-unit>
+      <trans-unit id="6562837256432853368" datatype="html">
+        <source>format.</source>
+        <target>formaat.</target>
+      </trans-unit>
+      <trans-unit id="5963022169709650750" datatype="html">
+        <source>Or upload example (maximum file size:</source>
+        <target>Of voorbeeld uploaden (maximale bestandsgrootte:</target>
+      </trans-unit>
+      <trans-unit id="6741284229325574630" datatype="html">
+        <source>Codelists</source>
+        <target>Codelijsten</target>
+      </trans-unit>
+      <trans-unit id="5874794238234631522" datatype="html">
+        <source>People</source>
+        <target>Personen</target>
+      </trans-unit>
+      <trans-unit id="8539325943407755549" datatype="html">
+        <source>Organizations</source>
+        <target>Organisaties</target>
+      </trans-unit>
+      <trans-unit id="1604823060459595401" datatype="html">
+        <source>Uploads</source>
+        <target>Uploads</target>
+      </trans-unit>
+      <trans-unit id="8675432263399119284" datatype="html">
+        <source>My groups</source>
+        <target>Mijn groepen</target>
+      </trans-unit>
+      <trans-unit id="7281049042829284754" datatype="html">
+        <source>Specification</source>
+        <target>Specificatie</target>
+      </trans-unit>
+      <trans-unit id="5833626790712999947" datatype="html">
+        <source>Issue</source>
+        <target>Issue</target>
+      </trans-unit>
+      <trans-unit id="7679269576693445490" datatype="html">
+        <source>Codelist</source>
+        <target>Codelijst</target>
+      </trans-unit>
+      <trans-unit id="8066608938393600549" datatype="html">
+        <source>Message</source>
+        <target>Bericht</target>
+      </trans-unit>
+      <trans-unit id="4458459302903878536" datatype="html">
+        <source>Ontology</source>
+        <target>Ontologie</target>
+      </trans-unit>
+      <trans-unit id="7595747859335764773" datatype="html">
+        <source>Technical standard</source>
+        <target>Technische standaard</target>
+      </trans-unit>
+      <trans-unit id="4914451223686800006" datatype="html">
+        <source>External specification</source>
+        <target>Externe specificatie</target>
+      </trans-unit>
+      <trans-unit id="3204606902800222081" datatype="html">
+        <source>Taxonomy</source>
+        <target>Taxonomie</target>
+      </trans-unit>
+      <trans-unit id="4580988005648117665" datatype="html">
+        <source>Search</source>
+        <target>Zoeken</target>
+      </trans-unit>
+      <trans-unit id="4031190280739566335" datatype="html">
+        <source>Last updated</source>
+        <target>Laatst bijgewerkt</target>
+      </trans-unit>
+      <trans-unit id="6736404413477208257" datatype="html">
+        <source>External</source>
+        <target>Extern</target>
+      </trans-unit>
+      <trans-unit id="7179266133540871584" datatype="html">
+        <source>Subset</source>
+        <target>Deelverzameling</target>
+      </trans-unit>
+      <trans-unit id="4452462106654096287" datatype="html">
+        <source>View full </source>
+        <target>Volledige weergave </target>
+      </trans-unit>
+      <trans-unit id="8186013988289067040" datatype="html">
+        <source>Code</source>
+        <target>Code</target>
+      </trans-unit>
+      <trans-unit id="4902817035128594900" datatype="html">
+        <source>Description</source>
+        <target>Omschrijving</target>
+      </trans-unit>
+      <trans-unit id="431667734919737710" datatype="html">
+        <source>Maintained by:</source>
+        <target>Onder beheer van:</target>
+      </trans-unit>
+      <trans-unit id="7565716024468232322" datatype="html">
+        <source>Links</source>
+        <target>Links</target>
+      </trans-unit>
+      <trans-unit id="4065401769722872083" datatype="html">
+        <source>Additional documentation</source>
+        <target>Aanvullende documentatie</target>
+      </trans-unit>
+      <trans-unit id="1616102757855967475" datatype="html">
+        <source>All</source>
+        <target>Alle</target>
+      </trans-unit>
+      <trans-unit id="4852115625162521529" datatype="html">
+        <source>Open issues</source>
+        <target>Openstaande issues</target>
+      </trans-unit>
+      <trans-unit id="4059741040496920692" datatype="html">
+        <source>My issues</source>
+        <target>Mijn issues</target>
+      </trans-unit>
+      <trans-unit id="3334295125733538101" datatype="html">
+        <source>My organisation&apos;s issues</source>
+        <target>Issues van mijn organisatie</target>
+      </trans-unit>
+      <trans-unit id="3026818870245572968" datatype="html">
+        <source>Last comment</source>
+        <target>Laatste opmerking</target>
+      </trans-unit>
+      <trans-unit id="1024885073443175859" datatype="html">
+        <source>Meetings</source>
+        <target>Vergaderingen</target>
+      </trans-unit>
+      <trans-unit id="4788666697426129732" datatype="html">
+        <source>Group members</source>
+        <target>Groepsleden</target>
+      </trans-unit>
+      <trans-unit id="5234680448900972394" datatype="html">
+        <source>New issue</source>
+        <target>Nieuw issue</target>
+      </trans-unit>
+      <trans-unit id="1955280138914914248" datatype="html">
+        <source>Used by</source>
+        <target>Gebruikt door</target>
+      </trans-unit>
+      <trans-unit id="7841036057340401489" datatype="html">
+        <source>Add meeting</source>
+        <target>Vergadering toevoegen</target>
+      </trans-unit>
+      <trans-unit id="6520246691828015671" datatype="html">
+        <source>Visible to people not in group</source>
+        <target>Zichtbaar voor mensen buiten de groep</target>
+      </trans-unit>
+      <trans-unit id="3782838445076149629" datatype="html">
+        <source> public </source>
+        <target> publiek </target>
+      </trans-unit>
+      <trans-unit id="8893390761160292681" datatype="html">
+        <source>My account</source>
+        <target>Mijn account</target>
+      </trans-unit>
+      <trans-unit id="2671188526709488190" datatype="html">
+        <source>Specification name</source>
+        <target>Specificatie naam</target>
+      </trans-unit>
+      <trans-unit id="8870032856770220955" datatype="html">
+        <source>Message namespace URI</source>
+        <target>Bericht naamruimte URI</target>
+      </trans-unit>
+      <trans-unit id="8708493646875293250" datatype="html">
+        <source>Create message model</source>
+        <target>Maak berichtmodel</target>
+      </trans-unit>
+      <trans-unit id="9176405277879096090" datatype="html">
+        <source>Export to DCAT</source>
+        <target>Exporteren naar DCAT</target>
+      </trans-unit>
+      <trans-unit id="8338329156440749602" datatype="html">
+        <source>Export as spreadsheet (XLSX)</source>
+        <target>Exporteren naar spreadsheet (XLSX)</target>
+      </trans-unit>
+      <trans-unit id="2113554687832766016" datatype="html">
+        <source>Export as SKOS</source>
+        <target>Exporteren naar SKOS</target>
+      </trans-unit>
+      <trans-unit id="1314646547178786053" datatype="html">
+        <source>Example values</source>
+        <target>Voorbeeld waarden</target>
+      </trans-unit>
+      <trans-unit id="4394975651921450111" datatype="html">
+        <source>External list</source>
+        <target>Externe lijst</target>
+      </trans-unit>
+      <trans-unit id="8293921984534516072" datatype="html">
+        <source> Show only GDPR flagged </source>
+        <target> Toon alleen AVG gemarkeerd </target>
+      </trans-unit>
+      <trans-unit id="5777262646202019115" datatype="html">
+        <source>Edit message</source>
+        <target>Bewerk bericht</target>
+      </trans-unit>
+      <trans-unit id="4614303172599905622" datatype="html">
+        <source>Tree view</source>
+        <target>Boomweergave</target>
+      </trans-unit>
+      <trans-unit id="5377078063439833222" datatype="html">
+        <source> Edit </source>
+        <target> Bewerk </target>
+      </trans-unit>
+      <trans-unit id="8389089208391751707" datatype="html">
+        <source>Allowed values</source>
+        <target>Toegestane waarden</target>
+      </trans-unit>
+      <trans-unit id="3146815812493244221" datatype="html">
+        <source>Restrictions</source>
+        <target>Beperkingen</target>
+      </trans-unit>
+      <trans-unit id="6286037250766429054" datatype="html">
+        <source>yes</source>
+        <target>ja</target>
+      </trans-unit>
+      <trans-unit id="9067087522650724803" datatype="html">
+        <source>Is attribute (@)</source>
+        <target>Is attribuut (@)</target>
+      </trans-unit>
+      <trans-unit id="4053489877577740960" datatype="html">
+        <source>Is attribute</source>
+        <target>Is attribuut</target>
+      </trans-unit>
+      <trans-unit id="5698046514233867599" datatype="html">
+        <source>Choose</source>
+        <target>Kiezen</target>
+      </trans-unit>
+      <trans-unit id="1021192695397884422" datatype="html">
+        <source>Message basis</source>
+        <target>Bericht fundament</target>
+      </trans-unit>
+      <trans-unit id="3853030160059978530" datatype="html">
+        <source>A predefined network of terms</source>
+        <target>Een vooraf gedefinieerd netwerk van termen</target>
+      </trans-unit>
+      <trans-unit id="812485292520610087" datatype="html">
+        <source>Sample data</source>
+        <target>Voorbeeld data</target>
+      </trans-unit>
+      <trans-unit id="8176603466128022185" datatype="html">
+        <source>A sample file in CSV or JSON format of messages you exchange.</source>
+        <target>Een voorbeeldbestand in CSV of JSON-formaat van de berichten die u uitwisselt.</target>
+      </trans-unit>
+      <trans-unit id="6627551976444260400" datatype="html">
+        <source>or</source>
+        <target>of</target>
+      </trans-unit>
+      <trans-unit id="652194468073484595" datatype="html">
+        <source>Pick file</source>
+        <target>Kies bestand</target>
+      </trans-unit>
+      <trans-unit id="6037058751904781178" datatype="html">
+        <source>Upload new version</source>
+        <target>Upload nieuwe versie</target>
+      </trans-unit>
+      <trans-unit id="5977268743936957541" datatype="html">
+        <source>File replaced</source>
+        <target>Bestand vervangen</target>
+      </trans-unit>
+      <trans-unit id="6850246260405159674" datatype="html">
+        <source>Add next level descendants</source>
+        <target>Voeg volgend niveau toe</target>
+      </trans-unit>
+      <trans-unit id="3780799021350420580" datatype="html">
+        <source>For syntax</source>
+        <target>Voor syntax</target>
+      </trans-unit>
+      <trans-unit id="3958306475775956559" datatype="html">
+        <source>Other codelist</source>
+        <target>Andere codelijst</target>
+      </trans-unit>
+      <trans-unit id="699516412590876585" datatype="html">
+        <source><x id="START_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;i&gt;"/>Not used by any message<x id="CLOSE_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;/i&gt;"/></source>
+        <target> <x id="START_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;i&gt;"/> Wordt door geen enkel bericht gebruikt<x id="CLOSE_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;/i&gt;"/> </target>
+      </trans-unit>
+      <trans-unit id="5016419499983434110" datatype="html">
+        <source>Accounts</source>
+        <target>Accounts</target>
+      </trans-unit>
+      <trans-unit id="8917661186031383890" datatype="html">
+        <source> Specification of semantics and structure of data at level of information model. </source>
+        <target> Specificatie van semantiek en structuur van gegevens op informatiemodelniveau. </target>
+      </trans-unit>
+      <trans-unit id="5165764183385206498" datatype="html">
+        <source>JSON schema</source>
+        <target>JSON schema</target>
+      </trans-unit>
+      <trans-unit id="2357599911921846854" datatype="html">
+        <source> Specification of the structure and validation rules of JSON data at level of technical model. </source>
+        <target> Specificatie van de structuur en validatieregels van JSON-data op technisch modelniveau. </target>
+      </trans-unit>
+      <trans-unit id="2113004023452374489" datatype="html">
+        <source> Specification of information at level of conceptual model expressed in RDFS, OWL and/or SHACL. </source>
+        <target> Specificatie van informatie op conceptueel modelniveau uitgedrukt in RDFS, OWL en/of SHACL. </target>
+      </trans-unit>
+      <trans-unit id="2531037643465454982" datatype="html">
+        <source> Specification of hierarchical classification of concepts. </source>
+        <target> Specificatie van hiërarchische classificatie van concepten. </target>
+      </trans-unit>
+      <trans-unit id="7091524297898622756" datatype="html">
+        <source> A record of specification document that is managed outside this platform and provided as a download. </source>
+        <target> Een registratie van een specificatiedocument dat buiten dit platform wordt beheerd en als download wordt aangeboden. </target>
+      </trans-unit>
+      <trans-unit id="3990147123533774096" datatype="html">
+        <source>A record of a specification that is provided outside this platform, e.g. on Github, a website or other online location.</source>
+        <target>Een registratie van een specificatie die buiten dit platform wordt verstrekt, b.v. op Github, een website of andere online locatie.</target>
+      </trans-unit>
+      <trans-unit id="7649342882714394936" datatype="html">
+        <source>Export subset to CSV</source>
+        <target>Exporteer deelverzameling naar CSV</target>
+      </trans-unit>
+      <trans-unit id="5788328512211503348" datatype="html">
+        <source> CSV </source>
+        <target> CSV </target>
+      </trans-unit>
+      <trans-unit id="6341731490373446721" datatype="html">
+        <source>Export first 2 levels of specification</source>
+        <target>Exporteer eerste 2 niveaus van de specificatie</target>
+      </trans-unit>
+      <trans-unit id="7886877038549816065" datatype="html">
+        <source>Export full specification up to 5 levels deep</source>
+        <target>Exporteer volledige specificatie tot 5 niveaus diep</target>
+      </trans-unit>
+      <trans-unit id="8315737438316137934" datatype="html">
+        <source>New review comment</source>
+        <target>Nieuwe review opmerking</target>
+      </trans-unit>
+      <trans-unit id="3742537372195836887" datatype="html">
+        <source>No review comments</source>
+        <target>Geen review opmerkingen</target>
+      </trans-unit>
+      <trans-unit id="4502286564339177240" datatype="html">
+        <source>Reply</source>
+        <target>Beantwoord</target>
+      </trans-unit>
+      <trans-unit id="8746090622723127731" datatype="html">
+        <source>Has open issues / review comments</source>
+        <target>Heeft openstaande issues / review opmerkingen</target>
+      </trans-unit>
+      <trans-unit id="7518316330402032370" datatype="html">
+        <source>Review comments</source>
+        <target>Review opmerkingen</target>
+      </trans-unit>
+      <trans-unit id="2547274340271663703" datatype="html">
+        <source>Message mappings</source>
+        <target>Bericht mappings</target>
+      </trans-unit>
+      <trans-unit id="5229934357992628990" datatype="html">
+        <source>Schema(s)</source>
+        <target>Schema(s)</target>
+      </trans-unit>
+      <trans-unit id="3209074762959188222" datatype="html">
+        <source>No schema file</source>
+        <target>Geen schemabestand</target>
+      </trans-unit>
+      <trans-unit id="4062120856158265397" datatype="html">
+        <source>Message to validate</source>
+        <target>Bericht om te valideren</target>
+      </trans-unit>
+      <trans-unit id="7314113174326046985" datatype="html">
+        <source> Show message editor</source>
+        <target> Toon berichtbewerker</target>
+      </trans-unit>
+      <trans-unit id="2968833648560773038" datatype="html">
+        <source>1. Syntax validation</source>
+        <target>1. Syntax validatie</target>
+      </trans-unit>
+      <trans-unit id="6340045095440186800" datatype="html">
+        <source>Valid syntax</source>
+        <target>Correcte syntax</target>
+      </trans-unit>
+      <trans-unit id="1066178633032426631" datatype="html">
+        <source>Complies with schema(s)</source>
+        <target>Voldoet aan schema(s)</target>
+      </trans-unit>
+      <trans-unit id="926196871368598898" datatype="html">
+        <source>Highlight mapped elements</source>
+        <target>Markeer gemapte elementen</target>
+      </trans-unit>
+      <trans-unit id="5780429851473141733" datatype="html">
+        <source>Mappings</source>
+        <target>Mappings</target>
+      </trans-unit>
+      <trans-unit id="3939154237030873646" datatype="html">
+        <source>Show only with open comments/issues</source>
+        <target>Toon alleen met openstaande opmerkingen</target>
+      </trans-unit>
+      <trans-unit id="7995824546575539685" datatype="html">
+        <source>No issues</source>
+        <target>Geen issues</target>
+      </trans-unit>
+      <trans-unit id="5146398958364876914" datatype="html">
+        <source>Sort</source>
+        <target>Sorteer</target>
+      </trans-unit>
+      <trans-unit id="5360427333630664595" datatype="html">
+        <source>Add sub element</source>
+        <target>Subelement toevoegen</target>
+      </trans-unit>
+      <trans-unit id="468209131809942226" datatype="html">
+        <source>A pre-existing model in JSON schema format</source>
+        <target>Een bestaand model in JSON-schemaformaat</target>
+      </trans-unit>
+      <trans-unit id="4250905165662943281" datatype="html">
+        <source>Import JSON schemas</source>
+        <target>JSON-schema&apos;s importeren</target>
+      </trans-unit>
+      <trans-unit id="3234182785850669444" datatype="html">
+        <source>Select a JSON schema</source>
+        <target>Selecteer een JSON-schema</target>
+      </trans-unit>
+      <trans-unit id="7370602962355051496" datatype="html">
+        <source>JSON Schemas</source>
+        <target>JSON-schema&apos;s</target>
+      </trans-unit>
+      <trans-unit id="6252070156626006029" datatype="html">
+        <source>None</source>
+        <target>Geen</target>
+      </trans-unit>
+      <trans-unit id="3583250778888755480" datatype="html">
+        <source>A blank message you customize later.</source>
+        <target>Een leeg bericht dat je later kunt aanpassen.</target>
+      </trans-unit>
+      <trans-unit id="8704734832581157486" datatype="html">
+        <source>JSON pointer to root</source>
+        <target>JSON pointer naar de root</target>
+      </trans-unit>
+      <trans-unit id="5460298821396217667" datatype="html">
+        <source>Created </source>
+        <target>Aangemaakt </target>
+      </trans-unit>
+      <trans-unit id="3780227551238965040" datatype="html">
+        <source>by </source>
+        <target>door </target>
+      </trans-unit>
+      <trans-unit id="291719662106265726" datatype="html">
+        <source>Add new sub elements</source>
+        <target>Nieuwe sub elementen toevoegen</target>
+      </trans-unit>
+      <trans-unit id="8478591887120673601" datatype="html">
+        <source>Linked ontologies (beta)</source>
+        <target>Gekoppelde ontologieën (beta)</target>
+      </trans-unit>
+      <trans-unit id="6968582981225699901" datatype="html">
+        <source>Add specification</source>
+        <target>Open specificatie</target>
+      </trans-unit>
+      <trans-unit id="7390504818916914402" datatype="html">
+        <source>Search specs</source>
+        <target>Zoek specificatie</target>
+      </trans-unit>
+      <trans-unit id="7417257895023691000" datatype="html">
+        <source> Select an element from the primary tree to explore the class in the linked ontology </source>
+        <target> Selecteer een element uit de primaire boom om de klasse in de gekoppelde ontologie te verkennen </target>
+      </trans-unit>
+      <trans-unit id="1070722543425590781" datatype="html">
+        <source>Add all</source>
+        <target>Voeg alle toe</target>
+      </trans-unit>
+      <trans-unit id="6075514905267059395" datatype="html">
+        <source> Schema validation</source>
+        <target> Schema validatie</target>
+      </trans-unit>
+      <trans-unit id="8142117907586366398" datatype="html">
+        <source> Additional validation rules</source>
+        <target> Aanvullende validatie regels</target>
+      </trans-unit>
+      <trans-unit id="5401357490322379688" datatype="html">
+        <source>No additional validation rules</source>
+        <target>Geen aanvullende validatie regels</target>
+      </trans-unit>
+      <trans-unit id="2624994517506512703" datatype="html">
+        <source>3. Additional validation rules</source>
+        <target>3. Aanvullende validatie regels</target>
+      </trans-unit>
+      <trans-unit id="5505392663151788799" datatype="html">
+        <source>All rules validated successfully</source>
+        <target>Alle regels succesvol gevalideerd</target>
+      </trans-unit>
+      <trans-unit id="1284059221800574438" datatype="html">
+        <source>Example data</source>
+        <target>Voorbeeld data</target>
+      </trans-unit>
+      <trans-unit id="2626524189713295717" datatype="html">
+        <source>RML style (experimental)</source>
+        <target>RML stijl (experimenteel)</target>
+      </trans-unit>
+      <trans-unit id="8650499415827640724" datatype="html">
+        <source>Type</source>
+        <target>Type</target>
+      </trans-unit>
+      <trans-unit id="528393284657296926" datatype="html">
+        <source>New specification</source>
+        <target>Nieuwe specificatie</target>
+      </trans-unit>
+      <trans-unit id="3696293626271545471" datatype="html">
+        <source>All linked ontologies</source>
+        <target>Alle gelinkte ontologieën</target>
+      </trans-unit>
+      <trans-unit id="4126909511973957993" datatype="html">
+        <source>Issue is supported by</source>
+        <target>Issue wordt ondersteund door</target>
+      </trans-unit>
+      <trans-unit id="1234709746630139322" datatype="html">
+        <source>Confirmation</source>
+        <target>Bevestig</target>
+      </trans-unit>
+      <trans-unit id="6133719462087409728" datatype="html">
+        <source>Add next level descendants?</source>
+        <target>Voeg volgend niveau toe?</target>
+      </trans-unit>
+      <trans-unit id="6486741954178355636" datatype="html">
+        <source>Add all properties?</source>
+        <target>Voeg alle eigenschappen toe?</target>
+      </trans-unit>
+      <trans-unit id="2154216727411550160" datatype="html">
+        <source>message</source>
+        <target>bericht</target>
+      </trans-unit>
+      <trans-unit id="981319174278311534" datatype="html">
+        <source>taxonomy</source>
+        <target>taxonomie</target>
+      </trans-unit>
+      <trans-unit id="8097956088247279299" datatype="html">
+        <source>ontology</source>
+        <target>ontologie</target>
+      </trans-unit>
+      <trans-unit id="2087097204345037372" datatype="html">
+        <source>external</source>
+        <target>extern</target>
+      </trans-unit>
+      <trans-unit id="3919449092796392280" datatype="html">
+        <source>technical standard</source>
+        <target>technische standaard</target>
+      </trans-unit>
+      <trans-unit id="2766284665727476130" datatype="html">
+        <source>json schema</source>
+        <target>json schema</target>
+      </trans-unit>
+      <trans-unit id="5184969311087369725" datatype="html">
+        <source>Fixed value</source>
+        <target>Vaste waarde</target>
+      </trans-unit>
+      <trans-unit id="5138640648625611722" datatype="html">
+        <source>Minimum inclusive value</source>
+        <target>Minimale inclusieve waarde</target>
+      </trans-unit>
+      <trans-unit id="2172591261681900171" datatype="html">
+        <source>Maximum inclusive value</source>
+        <target>Maximale inclusieve waarde</target>
+      </trans-unit>
+      <trans-unit id="903945798951399489" datatype="html">
+        <source>Minimum exclusive value</source>
+        <target>Minimale exclusieve waarde</target>
+      </trans-unit>
+      <trans-unit id="8527102993868835672" datatype="html">
+        <source>Maximum exclusive value</source>
+        <target>Maximale exclusieve waarde</target>
+      </trans-unit>
+      <trans-unit id="1892743527894983780" datatype="html">
+        <source>Max total digits</source>
+        <target>Max totaal aantal cijfers</target>
+      </trans-unit>
+      <trans-unit id="7192231359889331595" datatype="html">
+        <source>Max fraction digits</source>
+        <target>Max aantal decimalen</target>
+      </trans-unit>
+      <trans-unit id="7320288230223571670" datatype="html">
+        <source>Minimum length</source>
+        <target>Minimale lengte</target>
+      </trans-unit>
+      <trans-unit id="2153689519928120433" datatype="html">
+        <source>Maximum length</source>
+        <target>Maximale lengte</target>
+      </trans-unit>
+      <trans-unit id="9147710945891108942" datatype="html">
+        <source>Exact length</source>
+        <target>Exacte lengte</target>
+      </trans-unit>
+      <trans-unit id="2831010256547728369" datatype="html">
+        <source>Text pattern (regex)</source>
+        <target>Tekstpatroon (regex)</target>
+      </trans-unit>
+      <trans-unit id="3845091998410163843" datatype="html">
+        <source>Schema specification </source>
+        <target>Schema specificatie </target>
+      </trans-unit>
+      <trans-unit id="8497552799767194090" datatype="html">
+        <source>(count: <x id="INTERPOLATION" equiv-text="{{ rule().count }}"/>)</source>
+        <target>(aantal: <x id="INTERPOLATION" equiv-text="{{ rule().count }}"/>)</target>
+      </trans-unit>
+      <trans-unit id="6735932450346031884" datatype="html">
+        <source> (showing: <x id="INTERPOLATION" equiv-text="{{ rule().violations.length }}"/>/<x id="INTERPOLATION_1" equiv-text="{{ rule().count }}"/>) </source>
+        <target> (weergave: <x id="INTERPOLATION" equiv-text="{{ rule().violations.length }}"/>/<x id="INTERPOLATION_1" equiv-text="{{ rule().count }}"/>) </target>
+      </trans-unit>
+      <trans-unit id="7708270344948043036" datatype="html">
+        <source>
+          <x id="INTERPOLATION" equiv-text="{{ rule().fpi || rule().ruleId || issue.fpi || &quot;No rule identifier available&quot; }}"/>
+        </source>
+        <target>
+          <x id="INTERPOLATION" equiv-text="{{ rule().fpi || rule().ruleId || issue.fpi || &quot;Geen regel-identificatie beschikbaar&quot; }}"/>
+        </target>
+      </trans-unit>
+      <trans-unit id="3809798952097764163" datatype="html">
+        <source> (line <x id="INTERPOLATION" equiv-text="{{ issue().line }}"/>:<x id="INTERPOLATION_1" equiv-text="{{ issue().column }}"/>)</source>
+        <target> (regel <x id="INTERPOLATION" equiv-text="{{ issue().line }}"/>:<x id="INTERPOLATION_1" equiv-text="{{ issue().column }}"/>)</target>
+      </trans-unit>
+      <trans-unit id="5935969893572774002" datatype="html">
+        <source> (disabled)</source>
+        <target> (inactief)</target>
+      </trans-unit>
+      <trans-unit id="546766753072101168" datatype="html">
+        <source>Labels</source>
+        <target>Labels</target>
+      </trans-unit>
+      <trans-unit id="1275448925027859216" datatype="html">
+        <source>Json schema specification</source>
+        <target>Json-schema specificatie</target>
+      </trans-unit>
+      <trans-unit id="3084980629125238329" datatype="html">
+        <source>Message treeview</source>
+        <target>Berichtboom</target>
+      </trans-unit>
+      <trans-unit id="8961970964349967673" datatype="html">
+        <source>Ontology treeview</source>
+        <target>Ontologieboom</target>
+      </trans-unit>
+      <trans-unit id="4143538483514678722" datatype="html">
+        <source>Taxonomy treeview</source>
+        <target>Taxonomieboom</target>
+      </trans-unit>
+      <trans-unit id="3182874006342561197" datatype="html">
+        <source>Sample type</source>
+        <target>Voorbeeld type</target>
+      </trans-unit>
+      <trans-unit id="5152967018783785903" datatype="html">
+        <source>Make sure your csv file contains a header row with column names.</source>
+        <target>Zorg ervoor dat uw csv-bestand een kopregel met kolomnamen bevat.</target>
+      </trans-unit>
+      <trans-unit id="9132856667753438807" datatype="html">
+        <source>Source element must be picked from the primary tree</source>
+        <target>Bronelement moet uit de primaire boom worden gekozen</target>
+      </trans-unit>
+      <trans-unit id="7102096926110988245" datatype="html">
+        <source>Please drop on an element</source>
+        <target>Sleep op een element</target>
+      </trans-unit>
+      <trans-unit id="4960240974752505525" datatype="html">
+        <source>Moving elements around causes a mismatch with the imported ontologies. &lt;br&gt; &lt;br&gt; Are you absolutely sure you want to move <x id="PH" equiv-text="sourceElem.data.label"/> to be a child of <x id="PH_1" equiv-text="targetElem.data.label"/>?</source>
+        <target>Het verplaatsen van elementen veroorzaakt een mismatch met de geïmporteerde ontologieën. &lt;br&gt; &lt;br&gt; Weet u zeker dat u <x id="PH" equiv-text="sourceElem.data.label"/> wilt verplaatsen als onderliggend element van <x id="PH_1" equiv-text="targetElem.data.label"/>?</target>
+      </trans-unit>
+      <trans-unit id="1020916556376045007" datatype="html">
+        <source>Move <x id="PH" equiv-text="sourceElem.data.label"/> to be a child of <x id="PH_1" equiv-text="targetElem.data.label"/>?</source>
+        <target>Verplaats <x id="PH" equiv-text="sourceElem.data.label"/> als onderliggend element van <x id="PH_1" equiv-text="targetElem.data.label"/>?</target>
+      </trans-unit>
+      <trans-unit id="1877104663708353683" datatype="html">
+        <source>A server error occurred while moving the element</source>
+        <target>Er is een serverfout opgetreden bij het verplaatsen van het element</target>
+      </trans-unit>
+      <trans-unit id="6759205696902713848" datatype="html">
+        <source>Warning</source>
+        <target>Waarschuwing</target>
+      </trans-unit>
+      <trans-unit id="3254201031188069851" datatype="html">
+        <source>Move element</source>
+        <target>Element verplaatsen</target>
+      </trans-unit>
+      <trans-unit id="5530867475323488483" datatype="html">
+        <source>No message mapping found from &apos;<x id="PH" equiv-text="sourceElem.root.data.msgInfo?.modelName"/> <x id="PH_1" equiv-text="sourceElem.root.data.msgInfo?.versionId"/>&apos; to &apos;<x id="PH_2" equiv-text="targetElem.root.data.msgInfo?.modelName"/> <x id="PH_3" equiv-text="targetElem.root.data.msgInfo?.versionId"/>&apos;, creating automatically...</source>
+        <target>Geen mapping gevonden van &apos;<x id="PH" equiv-text="sourceElem.root.data.msgInfo?.modelName"/> <x id="PH_1" equiv-text="sourceElem.root.data.msgInfo?.versionId"/>&apos; naar &apos;<x id="PH_2" equiv-text="targetElem.root.data.msgInfo?.modelName"/> <x id="PH_3" equiv-text="targetElem.root.data.msgInfo?.versionId"/>&apos;, wordt automatisch aangemaakt...</target>
+      </trans-unit>
+      <trans-unit id="5017675671083698729" datatype="html">
+        <source>Creating mapping from <x id="PH" equiv-text="sourceElem.data.label"/> to <x id="PH_1" equiv-text="targetElem.data.label"/></source>
+        <target>Mapping wordt aangemaakt van <x id="PH" equiv-text="sourceElem.data.label"/> naar <x id="PH_1" equiv-text="targetElem.data.label"/></target>
+      </trans-unit>
+      <trans-unit id="459846565670024354" datatype="html">
+        <source>Notification settings</source>
+        <target>Notificatie-instellingen</target>
+      </trans-unit>
+      <trans-unit id="4930506384627295710" datatype="html">
+        <source>Settings</source>
+        <target>Instellingen</target>
+      </trans-unit>
+      <trans-unit id="5851560788527570644" datatype="html">
+        <source>Notifications</source>
+        <target>Notificaties</target>
+      </trans-unit>
+      <trans-unit id="5854761031557682251" datatype="html">
+        <source> Configure how you want to receive notifications via email about issues, changes to specs and other activity. You can override your global level on a per-project basis. </source>
+        <target> Configureer hoe u via e-mail meldingen wilt ontvangen over issues, wijzigingen in specificaties en andere activiteiten. U kunt uw globale niveau per project overschrijven. </target>
+      </trans-unit>
+      <trans-unit id="8201659245778640305" datatype="html">
+        <source>Notification email address</source>
+        <target>E-mailadres voor notificaties</target>
+      </trans-unit>
+      <trans-unit id="2493500520980544179" datatype="html">
+        <source>Global notification level</source>
+        <target>Globaal notificatieniveau</target>
+      </trans-unit>
+      <trans-unit id="7921790143208540938" datatype="html">
+        <source>global</source>
+        <target>globaal</target>
+      </trans-unit>
+      <trans-unit id="7499325663493369740" datatype="html">
+        <source>Error fetching projects</source>
+        <target>Fout bij ophalen van projecten</target>
+      </trans-unit>
+      <trans-unit id="8268667949314090532" datatype="html">
+        <source>Error fetching settings</source>
+        <target>Fout bij ophalen van instellingen</target>
+      </trans-unit>
+      <trans-unit id="1620098552918275416" datatype="html">
+        <source>Error updating settings</source>
+        <target>Fout bij bijwerken van instellingen</target>
+      </trans-unit>
+      <trans-unit id="8342003927592015929" datatype="html">
+        <source>Error updating config</source>
+        <target>Fout bij bijwerken van configuratie</target>
+      </trans-unit>
+      <trans-unit id="2061378542842501730" datatype="html">
+        <source>Error saving notification settings</source>
+        <target>Fout bij opslaan van notificatie-instellingen</target>
+      </trans-unit>
+      <trans-unit id="1528804680880673476" datatype="html">
+        <source>Error deleting config</source>
+        <target>Fout bij verwijderen van configuratie</target>
+      </trans-unit>
+      <trans-unit id="4648900870671159218" datatype="html">
+        <source>Success</source>
+        <target>Succes</target>
+      </trans-unit>
+      <trans-unit id="1960072412483074607" datatype="html">
+        <source>Notification settings saved</source>
+        <target>Notificatie-instellingen opgeslagen</target>
+      </trans-unit>
+      <trans-unit id="6467497495941707625" datatype="html">
+        <source>Attachments</source>
+        <target>Bijlagen</target>
+      </trans-unit>
+      <trans-unit id="8235419386075820707" datatype="html">
+        <source>Assigned to</source>
+        <target>Toegewezen aan</target>
+      </trans-unit>
+      <trans-unit id="8212967045588995287" datatype="html">
+        <source>Forbidden. Check that you have the right roles to do this.</source>
+        <target>Verboden. Controleer of u de juiste rollen heeft om dit te doen.</target>
+      </trans-unit>
+      <trans-unit id="6277938931113971705" datatype="html">
+        <source>Error loading validator info.</source>
+        <target>Fout bij het laden van de validator-info.</target>
+      </trans-unit>
+      <trans-unit id="870985334709343154" datatype="html">
+        <source>Not visible in viewing mode</source>
+        <target>Niet zichtbaar in bekijkmodus</target>
+      </trans-unit>
+      <trans-unit id="7860418101283165917" datatype="html">
+        <source>Closed</source>
+        <target>Gesloten</target>
+      </trans-unit>
+      <trans-unit id="8897485551227392134" datatype="html">
+        <source>Show property target class</source>
+        <target>Toon target class</target>
+      </trans-unit>
+      <trans-unit id="1099334377133616411" datatype="html">
+        <source>Show used properties</source>
+        <target>Toon gebruikte properties</target>
+      </trans-unit>
+      <trans-unit id="6767507527148794848" datatype="html">
+        <source>closed</source>
+        <target>gesloten</target>
+      </trans-unit>
+      <trans-unit id="2765507593757945216" datatype="html">
+        <source>New organization</source>
+        <target>Nieuwe organisatie</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

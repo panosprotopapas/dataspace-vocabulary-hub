@@ -1,0 +1,21 @@
+CONTEXT "SemanticTreehouse"
+
+--[MESSAGE MODELS]---------------------------------------------------------------------------------
+  CONCEPT MessageModel "A message model is a a hierarchical data model in which the data elements are organized into a tree-like structure"
+    CLASSIFY MessageModel ISA Specification
+
+--[MESSAGE MODEL VERSIONS]-------------------------------------------------------------------------
+  CONCEPT MessageModelVersion ""
+    CLASSIFY MessageModelVersion ISA SpecVersion
+
+  -- Use RELATION isVersionOf[SpecVersion*Specification] for link between MessageModelVersion and MessageModel
+
+--[IMPORTS]----------------------------------------------------------------------------------------
+  RELATION usesDefinitionsFrom[MessageModelVersion*OntologyVersion]
+  RELATION usesJsonSchemaDefinitionsFrom[MessageModelVersion*JsonSchemaSpecVersion]
+
+--[CONTENT]----------------------------------------------------------------------------------------
+  RELATION rootNode[MessageModelVersion*Message] [UNI,INJ,SUR]
+    -- Replaces RELATION messageVersion[Message*StdVersion] [UNI,TOT]
+
+ENDCONTEXT

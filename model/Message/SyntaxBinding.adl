@@ -1,0 +1,35 @@
+CONTEXT "SemanticTreehouse"
+
+    CONCEPT SyntaxBinding "A message syntax specification"
+        VIEW SyntaxBinding : SyntaxBinding DEFAULT { name : name } ENDVIEW
+
+    CONCEPT SyntaxType ""
+        POPULATION SyntaxType CONTAINS [ "XML", "JSON" ]
+
+    RELATION name[SyntaxBinding*Name] [UNI,TOT]
+    RELATION syntaxType[SyntaxBinding*SyntaxType] [UNI,TOT]
+    RELATION bindingFor[SyntaxBinding*MessageModelVersion] [UNI,TOT]
+
+----[VALIDATOR configuration]------------------------
+    RELATION validatorEnabled           [SyntaxBinding] [PROP] MEANING "Specifies if syntax binding can be used in validator"
+    RELATION validateSchema             [SyntaxBinding] [PROP] MEANING "Specifies if XML/JSON schema must be checked when validating message instances"
+    RELATION validateBRs                [SyntaxBinding] [PROP] MEANING "Specifies if business rule administrated in STH must be checked when validating message instances"
+    RELATION validateCodelists          [SyntaxBinding] [PROP] MEANING "Specifies if codelists must be checked when validating message instances"
+
+        RULE "Business rule and codelist validation not available for JSON syntax bindings": 
+            I /\ syntaxType;"JSON";syntaxType~ |- -(validateBRs \/ validateCodelists)
+
+    RELATION syntaxExampleObject        [SyntaxBinding*ExampleObject] MEANING "Specifies examples for this syntax binding"
+    RELATION includeGeneratedSchema     [SyntaxBinding] [PROP]
+        MEANING "Includes Wizard generated schema in the validation process"
+
+    -- For XML
+    RELATION rootSchema                 [SyntaxBinding*XSDFile] [UNI]
+    RELATION syntaxSchematronObject     [SyntaxBinding*SchematronObject] MEANING "Specifies additional schematron rules that must be checked when validating message instances"
+
+    -- For JSON
+    RELATION schemaFromJsonSchemaSpecVersion [SyntaxBinding * JsonSchemaSpecVersion]
+        MEANING "Specifies Json Schemas to include in the validation"
+
+    -- TODO: RULE: A root node must exist for a message model version if isSchemaGeneratedFromMessageModel is true.
+ENDCONTEXT

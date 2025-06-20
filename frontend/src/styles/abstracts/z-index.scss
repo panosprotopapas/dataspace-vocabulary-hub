@@ -1,0 +1,18 @@
+/**
+ * Helper file for a global z-index registery, to prevent components having to 
+ * use stuff like `z-index: 9999`
+ **/
+
+$z-index: 1;
+@function increment-z-index() {
+  $z-index: $z-index + 1 !global;
+  @return $z-index;
+}
+
+/* BOTTOM*/
+
+$z-nav: increment-z-index();
+$z-more: increment-z-index();
+$z-mobile-menu: increment-z-index();
+
+/* TOP */

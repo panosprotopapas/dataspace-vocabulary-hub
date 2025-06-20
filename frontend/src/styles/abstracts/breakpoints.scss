@@ -1,0 +1,16 @@
+/**
+ * Breakpoints 
+ */
+
+$mobileBreakpoint: 768px;
+
+@mixin mobile {
+  @media (max-width: $mobileBreakpoint - 0.1px) {
+    @content;
+  }
+}
+@mixin desktop {
+  @media (min-width: $mobileBreakpoint) {
+    @content;
+  }
+}

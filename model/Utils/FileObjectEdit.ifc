@@ -1,0 +1,21 @@
+CONTEXT "SemanticTreehouse"
+
+    -- NOTE! For this interface a customized html view is specified
+    INTERFACE "Edit upload" FOR "Administrator" : I[FileObject] cRuD BOX <FORM showNavMenu>
+        [ "File"            : I
+        , "Display name"    : displayName       cRUd
+        , "Path to file"    : filePath          cRUd
+        , "Seq nr"          : seqNr             cRUd
+        , "Used by"         : I BOX <FORM>
+            [ "Specifications"      : specDocumentation[Specification*FileObject]~
+            , "Specification icon files" : specIconFileObject[Specification*FileObject]~
+            , "Spec versions"       : specVersionDocumentation[SpecVersion*FileObject]~
+            , "Schematron objects"  : fileRef[SchematronObject*FileObject]~
+            , "Issue"               : issueAttachment[Issue*FileObject]~
+            , "Meeting agenda"      : meetingAgenda[Meeting*FileObject]~
+            , "Meeting minutes"     : meetingMinutes[Meeting*FileObject]~
+            , "Message XSDs"        : rootSchema[SyntaxBinding*XSDFile]~;bindingFor
+            ]
+        ]
+ 
+ENDCONTEXT

@@ -1,0 +1,165 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        edit-codelist-entry/edit-codelist-entry.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>Edit codelist entry</h3>
+<!-- Box-FORM.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-form
+        isRootBox
+        crud="cRud" 
+        [interfaceComponent]="this" 
+        [resource]="resource"
+        propertyName="Edit_32_codelist_32_entry"
+        [data]="[resource.data]"
+        tgtResourceType="CodelistEntry"
+        placeholder="Add existing CodelistEntry"
+        isUni
+        isTot
+    >
+        <ng-template [boxFormTemplate]="[resource.data]" let-resource>
+            <div class="formgrid grid">
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">List</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.List"
+                            propertyName="List"
+                            label="List"
+                            crud="cRud"
+                            placeholder="Add Codelist"
+                            tgtResourceType="Codelist"
+                            isUni
+                            isTot
+                        ></app-atomic-object>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Code</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-ALPHANUMERIC.html -->
+                        <app-atomic-alphanumeric
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Code"
+                            propertyName="Code"
+                            label="Code"
+                            crud="cRUd"
+                            isUni
+                            
+                        ></app-atomic-alphanumeric>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Description</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-BIGALPHANUMERIC.html -->
+                        <app-atomic-bigalphanumeric
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Description"
+                            propertyName="Description"
+                            label="Description"
+                            crud="cRUd"
+                            isUni
+                            
+                        ></app-atomic-bigalphanumeric>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Date added</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-DATE.html -->
+                        <app-atomic-date
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Date_32_added"
+                            propertyName="Date_32_added"
+                            label="Date added"
+                            crud="cRUd"
+                            isUni
+                            
+                        ></app-atomic-date>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Date removed</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-DATE.html -->
+                        <app-atomic-date
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Date_32_removed"
+                            propertyName="Date_32_removed"
+                            label="Date removed"
+                            crud="cRUd"
+                            isUni
+                            
+                        ></app-atomic-date>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Status</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Status"
+                            propertyName="Status"
+                            label="Status"
+                            crud="CRUd"
+                            placeholder="Add CLEStatus"
+                            tgtResourceType="CLEStatus"
+                            isUni
+                            
+                        ></app-atomic-object>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Notes</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-BIGALPHANUMERIC.html -->
+                        <app-atomic-bigalphanumeric
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Notes"
+                            propertyName="Notes"
+                            label="Notes"
+                            crud="cRUd"
+                            
+                            
+                        ></app-atomic-bigalphanumeric>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Reported by</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Reported_32_by"
+                            propertyName="Reported_32_by"
+                            label="Reported by"
+                            crud="cRUd"
+                            placeholder="Add Organization"
+                            tgtResourceType="Organization"
+                            isUni
+                            
+                        ></app-atomic-object>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </app-box-form>
+</div>
+
+<ng-template #loading>
+    <app-box-form-loading></app-box-form-loading>
+</ng-template>

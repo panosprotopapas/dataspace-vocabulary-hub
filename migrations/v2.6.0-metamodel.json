@@ -1,0 +1,30 @@
+{
+    "atoms": [],
+    "links": [
+      {
+        "links": [
+          { "src": "Edit_32_community", "tgt": "Administrator" },
+          { "src": "Edit_32_subscription_32_type", "tgt": "Account_32_manager" },
+          { "src": "List_32_all_32_communities", "tgt": "Administrator" }
+        ],
+        "relation": "pf_ifcRoles[PF_Interface*Role]"
+      },
+      {
+        "links": [],
+        "relation": "isAPI[PF_Interface*PF_Interface]"
+      },
+      {
+        "links": [
+          { "src": "Edit_32_community", "tgt": "Edit community" },
+          { "src": "Edit_32_subscription_32_type", "tgt": "Edit subscription type" },
+          { "src": "List_32_all_32_communities", "tgt": "List all communities" }
+        ],
+        "relation": "label[PF_Interface*PF_Label]"
+      },
+      {
+        "links": [],
+        "relation": "label[Role*PF_Label]"
+      }
+    ]
+  }
+  

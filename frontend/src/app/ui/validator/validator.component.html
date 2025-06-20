@@ -1,0 +1,62 @@
+@if (validatorService.projects().length) {
+    <div class="validator-wrap">
+        <div class="left">
+            <app-validator-selector
+                [syntaxId]="syntaxId()"
+                (syntaxSelected)="onSyntaxSelected($event)"
+            />
+            @if (validatorSelection.version && validatorSelection.syntax) {
+                <app-syntax-info
+                    [version]="validatorSelection.version"
+                    [syntax]="validatorSelection.syntax"
+                ></app-syntax-info>
+            }
+        </div>
+
+        <div class="right">
+            <app-validator-request
+                [selectedSyntax]="validatorSelection.syntax"
+                (validationResult)="onValidationResult($event)"
+            ></app-validator-request>
+        </div>
+    </div>
+    <!-- Debuggin validator selection -->
+    <!-- <pre
+        >{{
+            {
+                project: validatorSelection.project?._id_,
+                spec: validatorSelection.spec?._id_,
+                version: validatorSelection.version?._id_,
+                syntax: validatorSelection.syntax?._id_,
+            } | json
+        }}
+    </pre> -->
+    @if (lastValidationResult) {
+        <app-validator-result [validationResult]="lastValidationResult"></app-validator-result>
+    }
+} @else if (validatorService.loadError()) {
+    <div class="validator-wrap">
+        <div class="left">
+            <h4 i18n>Validator</h4>
+            <div class="error-msg">
+                <p class="error" i18n>Error loading validator info.</p>
+            </div>
+        </div>
+    </div>
+} @else {
+    <div class="validator-wrap">
+        <div class="left">
+            <h4 i18n>Validator</h4>
+            <p-skeleton height="2rem" styleClass="mr-2"></p-skeleton>
+            <p-skeleton height="2rem" styleClass="mr-2"></p-skeleton>
+            <p-skeleton height="2rem" styleClass="mr-2"></p-skeleton>
+            <p-skeleton height="2rem" styleClass="mr-2"></p-skeleton>
+        </div>
+
+        <div class="right">
+            <h4 i18n>Message to validate</h4>
+            <p-skeleton height="2rem"></p-skeleton>
+            <p-skeleton height="10rem"></p-skeleton>
+        </div>
+    </div>
+}

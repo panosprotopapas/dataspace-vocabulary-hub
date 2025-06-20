@@ -1,0 +1,18 @@
+<!-- Language switcher -->
+@if (availableLocales.length > 0) {
+    <div class="locales" (click)="localesDropdown.toggle($event)">
+        <i class="pi pi-fw pi-language"></i>
+        <span>{{ getCurrentLocale()?.label }}</span>
+
+        <app-dropdown class="dropdown" #localesDropdown>
+            @for (locale of availableLocales; track locale) {
+                <a
+                    [class.current]="getCurrentLocale() === locale"
+                    (click)="switchLocale(locale.baseHref)"
+                >
+                    {{ locale.label }}
+                </a>
+            }
+        </app-dropdown>
+    </div>
+}

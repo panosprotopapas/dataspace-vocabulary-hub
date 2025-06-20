@@ -1,0 +1,14 @@
+CONTEXT "SemanticTreehouse"
+    
+    CONCEPT SchematronObject ""
+
+    RELATION name               [SchematronObject*Name] [UNI]
+    RELATION selectedByDefault  [SchematronObject] [PROP]
+    RELATION fileRef            [SchematronObject*FileObject] [UNI]
+    RELATION content            [SchematronObject*CodeBlock] [UNI]
+
+    RULE "SchematronObject integrity" : I /\ fileRef;fileRef~ |- I-(content;content~)
+    MESSAGE "A schematron object can either refer to a file or have specification content, not both"
+    VIOLATION (TXT "Schematron object ", SRC I, TXT " with name '", SRC name, TXT "' doesn't satisfy this constraint")
+
+ENDCONTEXT

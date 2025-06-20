@@ -1,0 +1,5 @@
+@for (item of data; track item; let i = $index) {
+    <div>
+        <button pButton (click)="handleClick(item)" label="{{ item.label }}" type="button"></button>
+    </div>
+}

@@ -1,0 +1,30 @@
+{
+    "atoms": [],
+    "links": [
+      {
+        "links": [
+          { "src": "List_32_all_32_message_32_mappings", "tgt": "Beheerder" },
+          { "src": "List_32_all_32_message_32_mappings", "tgt": "Administrator" },
+          { "src": "Message_32_mapping", "tgt": "Beheerder" },
+          { "src": "Message_32_mapping", "tgt": "Administrator" }
+        ],
+        "relation": "pf_ifcRoles[PF_Interface*Role]"
+      },
+      {
+        "links": [],
+        "relation": "isAPI[PF_Interface*PF_Interface]"
+      },
+      {
+        "links": [
+          { "src": "List_32_all_32_message_32_mappings", "tgt": "List all message mappings" },
+          { "src": "Message_32_mapping", "tgt": "Message mapping" }
+        ],
+        "relation": "label[PF_Interface*PF_Label]"
+      },
+      {
+        "links": [],
+        "relation": "label[Role*PF_Label]"
+      }
+    ]
+  }
+  

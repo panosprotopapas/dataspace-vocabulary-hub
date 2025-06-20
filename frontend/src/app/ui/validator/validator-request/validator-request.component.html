@@ -1,0 +1,69 @@
+<h4 i18n>Message to validate</h4>
+
+<div class="example-wrap">
+    <div class="form-group">
+        <label for="exampleSelect" i18n>Select example</label>
+        <select
+            [(ngModel)]="selectedExample"
+            id="exampleSelect"
+            (change)="loadExample(selectedExample)"
+        >
+            <option value="" selected="selected" i18n>- no example -</option>
+            @for (example of selectedSyntax()?.examples; track example) {
+                <option [ngValue]="example">
+                    {{ example.name }}
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="exampleUpload">
+            <ng-container i18n>Or upload example (maximum file size:</ng-container>
+            {{ validatorService.maxUploadSize() || "unknown" }})
+        </label>
+
+        <p-fileUpload
+            #myFileUpload
+            mode="basic"
+            chooseLabel="Choose"
+            i18n-chooseLabel
+            [multiple]="false"
+            (onSelect)="onSelectFile($event)"
+        ></p-fileUpload>
+    </div>
+</div>
+
+<div class="form-group">
+    <label>
+        <input [(ngModel)]="showEditor" type="checkbox" [checked]="nrOfLines > 10000" />
+        <span i18n> Show message editor</span>
+        @if (nrOfLines > 10000) {
+            <span i18n> (disabled when > 10.000 lines)</span>
+        }
+    </label>
+</div>
+
+@if (showEditor) {
+    <div class="form-group">
+        <label for="exampleUpload" i18n>Add/edit example</label>
+        <app-ace-editor [(value)]="messageToValidate" />
+    </div>
+}
+
+<div>
+    <button
+        class="validate-btn b-button-rounded"
+        type="button"
+        pButton
+        [disabled]="!selectedSyntax() || isValidating || isEmptyRequest()"
+        (click)="validate()"
+    >
+        @if (!isValidating) {
+            <span i18n>Validate message </span>
+        } @else {
+            <span i18n>Validating message </span>
+            <div class="spinner" style="height: 20px; width: 20px"></div>
+        }
+    </button>
+</div>

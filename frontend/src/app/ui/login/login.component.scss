@@ -1,0 +1,33 @@
+@use "../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(30px);
+}
+
+.secondary {
+  color: var(--text-secondary);
+}
+
+.dev-login {
+  @include flex-col();
+  .row {
+    @include flex-row($center-y: true);
+  }
+}
+
+.oauth-login {
+  @include flex-col;
+
+  .providers {
+    @include flex-row($gap: 20px);
+
+    a {
+      @include flex-col($gap: 5px, $center-y: true);
+
+      img {
+        height: 50px;
+        object-fit: contain;
+      }
+    }
+  }
+}

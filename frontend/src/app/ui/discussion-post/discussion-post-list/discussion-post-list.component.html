@@ -1,0 +1,89 @@
+@for (post of posts; track post) {
+    <div class="discussion-post">
+        <div class="main-row">
+            <div class="content-col">
+                <div class="meta">
+                    <img
+                        class="statusImg"
+                        [src]="
+                            'assets/images/issue/' +
+                            (post.closed ? 'solved' : 'in_progress') +
+                            '.svg'
+                        "
+                    />
+
+                    <!-- <span>{{ post._view_.label }}</span> -->
+
+                    <span>{{ post.by._label_ }}</span>
+
+                    <span i18n-title title="Submit date">{{ post.date }}</span>
+
+                    <span class="spacer"></span>
+
+                    <app-ifcs-dropdown [resource]="post" size="small" [alwaysRender]="true">
+                        <li>
+                            <a style="cursor: pointer" (click)="newReplyOn = post._id_" i18n
+                                >Reply</a
+                            >
+                        </li>
+                    </app-ifcs-dropdown>
+                </div>
+
+                <div class="comment" [appMarkdown]="post.comment"></div>
+            </div>
+        </div>
+
+        <div class="replies" [class.has-replies]="post.replies.length > 0">
+            @for (reply of post.replies; track reply) {
+                <div class="reply main-row">
+                    <div class="content-col">
+                        <div class="meta">
+                            <!-- <span>{{ reply._view_.label }}</span> -->
+
+                            <span>{{ reply.by._label_ }}</span>
+
+                            <span i18n-title title="Submit date">{{ reply.date }}</span>
+                        </div>
+
+                        <div class="comment" [appMarkdown]="reply.comment"></div>
+                    </div>
+                </div>
+            }
+
+            @if (newReplyOn != post._id_) {
+                <a (click)="newReplyOn = post._id_" style="cursor: pointer" i18n>Reply</a>
+            }
+
+            @if (newReplyOn == post._id_) {
+                <app-discussion-post-form
+                    (createPost)="
+                        onCreateReply({ parentDiscussionPostId: post._id_, body: $event.body })
+                    "
+                    [loading]="submittingReply"
+                    [title]="false"
+                ></app-discussion-post-form>
+            }
+        </div>
+    </div>
+}
+
+<div>
+    @if (!newDiscussionPost) {
+        <button
+            (click)="newDiscussionPost = true"
+            type="button"
+            pButton
+            class="p-button-rounded p-button-outlined p-button-sm"
+            icon="pi pi-plus"
+            i18n-label
+            label="Create new"
+        ></button>
+    }
+
+    @if (newDiscussionPost) {
+        <app-discussion-post-form
+            (createPost)="onCreateDiscussionPost($event)"
+            [loading]="submittingDiscussionPost"
+        ></app-discussion-post-form>
+    }
+</div>

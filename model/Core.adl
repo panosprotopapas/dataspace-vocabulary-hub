@@ -1,0 +1,83 @@
+CONTEXT "SemanticTreehouse"
+
+--[Datatypes and other generic concepts]-----------------------------------------------------------
+  CONCEPT Date ""
+  REPRESENT Date TYPE DATE
+
+  CONCEPT Identifier ""
+  REPRESENT Identifier TYPE ALPHANUMERIC
+  
+  CONCEPT Label ""
+  REPRESENT Label TYPE ALPHANUMERIC
+  
+  CONCEPT Note ""
+  REPRESENT Note TYPE BIGALPHANUMERIC
+  VIEW "Note"   : Note HTML TEMPLATE "Note.html" ENDVIEW
+  VIEW "NoteMD" : Note HTML TEMPLATE "View-Markdown.html" ENDVIEW -- Template for notes that support Markdown
+
+  CONCEPT Language ""
+  POPULATION "Language" CONTAINS [ "en", "nl" ]
+
+  CONCEPT Path ""
+  REPRESENT Path TYPE BIGALPHANUMERIC
+
+  CONCEPT CodeBlock ""
+  REPRESENT CodeBlock TYPE HUGEALPHANUMERIC
+  VIEW "XMLCode" : CodeBlock HTML TEMPLATE "XMLCode.html" ENDVIEW
+  
+  CONCEPT XMLTag ""
+  REPRESENT XMLTag TYPE ALPHANUMERIC
+  
+  CONCEPT XMLPath ""
+  REPRESENT XMLPath TYPE BIGALPHANUMERIC
+  CLASSIFY XMLPath ISA Path
+  
+  CONCEPT LinkObject "a generic class to link to other web resources"
+  RELATION linkLabel[LinkObject*Label] [UNI,TOT]
+  RELATION linkURL[LinkObject*URL] [UNI,TOT]
+  RELATION linkIconFile[LinkObject*FilePath] [UNI]
+
+  CONCEPT LabelObject ""
+  IDENT LabelObject : LabelObject (project,label)
+  VIEW LabelObject : LabelObject DEFAULT { label: label } ENDVIEW
+  RELATION project[LabelObject*Project] [UNI,TOT]
+  RELATION label[LabelObject*Label] [UNI,TOT]
+    REPRESENT Label TYPE ALPHANUMERIC
+  RELATION description[LabelObject*Description] [UNI]
+    REPRESENT Description TYPE BIGALPHANUMERIC
+  RELATION color[LabelObject*Color] [UNI]
+    REPRESENT Color TYPE ALPHANUMERIC
+
+  CONCEPT URL "a uniform resource locator as defined by RFCxxxx"
+  REPRESENT URL TYPE BIGALPHANUMERIC
+  VIEW URL : URL DEFAULT HTML TEMPLATE "View-URL.html" ENDVIEW
+  
+--[Namespaces]-------------------------------------------------------------------------------------
+  CONCEPT Namespace ""
+  VIEW "Namespace" : Namespace DEFAULT {label : nsAbbr} ENDVIEW
+  VIEW "FullNamespace" : Namespace {nsAbbr : nsAbbr, txt1 : TXT " (", nsURI : nsURI, txt2 : TXT ")"} ENDVIEW
+  
+  CONCEPT NsAbbr ""
+  REPRESENT NsAbbr TYPE ALPHANUMERIC  
+  
+  CONCEPT URI ""
+  REPRESENT URI TYPE ALPHANUMERIC
+  
+  nsURI               :: Namespace * URI [UNI] -- NOT INJ, because e.g. for the same URI a different abbr (prefix) can be defined for message models
+  nsAbbr              :: Namespace * NsAbbr [UNI] -- NOT INJ, because e.g. for the same URI a different abbr (prefix) can be defined for message models
+  
+--[MULTIPLICITY]-----------------------------------------------------------------------------------
+  CONCEPT Multiplicity ""
+  REPRESENT Multiplicity TYPE ALPHANUMERIC
+  VIEW Multiplicity : Multiplicity DEFAULT HTML TEMPLATE "View-Multiplicity.html" ENDVIEW
+    
+  getMultiplicity :: Multiplicity * Multiplicity MEANING "Multipicity is greater or equal to multiplicity"
+  
+  POPULATION Multiplicity CONTAINS ["0", "1", "2", "n", "?"]
+  POPULATION getMultiplicity CONTAINS [("n","n"),("n","2"),("n","1"),("n","0"),("n","?")
+                                      ,("2","2"),("2","1"),("2","0"),("2","?")
+                                      ,("1","1"),("1","0"),("1","?")
+                                      ,("0","0"),("0","?")
+                                      ]
+
+ENDCONTEXT

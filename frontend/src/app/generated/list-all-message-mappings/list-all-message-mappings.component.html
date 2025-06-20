@@ -1,0 +1,107 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        list-all-message-mappings/list-all-message-mappings.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>List all message mappings</h3>
+<!-- Box-TABLE.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-table
+        isRootBox
+        crud="CRuD"
+        [interfaceComponent]="this"
+        [resource]="resource"
+        propertyName="List_32_all_32_message_32_mappings"
+        [data]="resource.data"
+        tgtResourceType="MessageMapping"
+        placeholder="Add existing MessageMapping"
+        sortable sortBy="_sortValues_.Project" sortOrder="asc"
+        
+    >
+        <ng-template boxTableHeader>
+            <th pSortableColumn="_sortValues_.Mapping_32_specification">
+                <span>Mapping specification</span>
+                <p-sortIcon field="_sortValues_.Mapping_32_specification"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Project">
+                <span>Project</span>
+                <p-sortIcon field="_sortValues_.Project"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Source_32_message">
+                <span>Source message</span>
+                <p-sortIcon field="_sortValues_.Source_32_message"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Target_32_message">
+                <span>Target message</span>
+                <p-sortIcon field="_sortValues_.Target_32_message"></p-sortIcon>
+            </th>
+        </ng-template>
+        <ng-template [boxTableRow]="resource.data" let-resource>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Mapping_32_specification"
+                    propertyName="Mapping_32_specification"
+                    label="Mapping specification"
+                    crud="cRud"
+                    placeholder="Add MessageMapping"
+                    tgtResourceType="MessageMapping"
+                    isUni
+                    isTot
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Project"
+                    propertyName="Project"
+                    label="Project"
+                    crud="cRud"
+                    placeholder="Add Project"
+                    tgtResourceType="Project"
+                    isUni
+                    isTot
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Source_32_message"
+                    propertyName="Source_32_message"
+                    label="Source message"
+                    crud="cRud"
+                    placeholder="Add Message"
+                    tgtResourceType="Message"
+                    isUni
+                    isTot
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Target_32_message"
+                    propertyName="Target_32_message"
+                    label="Target message"
+                    crud="cRud"
+                    placeholder="Add Message"
+                    tgtResourceType="Message"
+                    isUni
+                    
+                ></app-atomic-object>
+            </td>
+        </ng-template>
+    </app-box-table>
+</div>
+
+<ng-template #loading>
+    <app-box-table-loading [nrOfRows]="10"></app-box-table-loading>
+</ng-template>

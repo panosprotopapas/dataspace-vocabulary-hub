@@ -1,0 +1,11 @@
+<!-- Box-OntologyClassPicker.html -->
+<app-ontology-class-picker
+    [resource]="resource.$name$"
+    [interfaceComponent]="this"
+    [property]="resource.$name$.uri"
+    propertyName="uri"
+    label="$label$"
+    crud="cRUd"
+    $if(exprIsUni)$isUni$endif$
+    $if(exprIsTot)$isTot$endif$
+></app-ontology-class-picker>

@@ -1,0 +1,26 @@
+CONTEXT "SemanticTreehouse"
+
+--[ONTOLOGY MODELS]---------------------------------------------------------------------------------
+  CONCEPT JsonSchemaSpecification "A JSON Schema Specification."
+    CLASSIFY JsonSchemaSpecification ISA Specification
+
+--[ONTOLOGY MODEL VERSIONS]-------------------------------------------------------------------------
+  CONCEPT JsonSchemaSpecVersion "A version of a JSON Schema Specification with external or local content, can be used in the Wizard."
+    CLASSIFY JsonSchemaSpecVersion ISA SpecVersion
+
+--[IMPORTS]----------------------------------------------------------------------------------------
+
+
+--[CONTENT]----------------------------------------------------------------------------------------
+  RELATION localContent[JsonSchemaSpecVersion*HugeContent] [UNI] -- Keep [UNI], php code that caches the graph depends on this requirement
+    REPRESENT HugeContent TYPE HUGEALPHANUMERIC
+
+  RELATION externalUrl[JsonSchemaSpecVersion*URL] [UNI]
+
+  ROLE ExecEngine MAINTAINS "Preprocess json schema external url"
+  RULE "Preprocess json schema external url": externalUrl[JsonSchemaSpecVersion*URL] |- -V
+  VIOLATION ( TXT "{EX}_;PreProcessJsonSchema_;", SRC I, TXT "_;", TGT I
+            , TXT "{EX}_;DelPair_;externalUrl_;JsonSchemaSpecVersion_;", SRC I, TXT "_;URL_;", TGT I
+            )
+
+ENDCONTEXT

@@ -1,0 +1,155 @@
+@import "../../../../styles/abstracts";
+
+:host.card-row-mode {
+  @include flex-col;
+
+  .specification-card {
+    padding: 15px;
+    background: var(--grey-100);
+    border-radius: 10px;
+    width: 260px;
+    flex-grow: 1;
+    @include flex-col($gap: 10px);
+
+    &.highlighted {
+      background: var(--primary-color-50);
+    }
+
+    .spec-type {
+      color: var(--text-secondary);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: -5px;
+    }
+
+    .title-row {
+      @include flex-row($gap: 5px, $center-y: true);
+
+      img {
+        width: 40px;
+        height: 40px;
+        border-radius: 5px;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      .title {
+        flex: 1;
+        font-weight: bold;
+      }
+    }
+
+    .description-row {
+      flex-grow: 1;
+
+      &.no-description {
+        margin-top: -10px;
+      }
+
+      .description {
+        line-height: 1.5;
+        @include ellipsisMultiLine(3);
+      }
+    }
+
+    .version-label {
+      color: var(--text-secondary);
+      margin-bottom: -5px;
+    }
+
+    .actions-row {
+      @include flex-row($gap: 5px, $center-y: true);
+      flex-wrap: wrap;
+
+      a:not(:last-child) {
+        &::after {
+          content: "•";
+          padding-left: 2px;
+        }
+      }
+      a {
+        cursor: pointer;
+      }
+    }
+
+    .read-more {
+      margin-top: -10px;
+    }
+
+    .external-link {
+      display: flex;
+
+      .ellipsis {
+        @include ellipsis;
+      }
+    }
+
+    .pi {
+      margin-left: 0.5em;
+      font-size: 0.8em;
+    }
+  }
+}
+
+:host.table-row-mode {
+  vertical-align: top;
+
+  .img-row {
+    width: 55px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+
+    img {
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+  }
+
+  .title-row {
+    width: 250px;
+  }
+
+  .spec-type {
+    color: var(--text-secondary);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    width: 100px;
+  }
+
+  .description {
+    max-width: 500px; // needed to make ellipsis work
+    @include ellipsis();
+  }
+
+  .version-label {
+    width: 160px;
+    color: var(--text-secondary);
+  }
+
+  .actions-row {
+    width: 300px;
+    > * {
+      padding: 5px;
+    }
+  }
+}
+
+// dropdowns are rendered outside the <app-root>
+.external-links-dropdown,
+.download-docs-dropdown {
+  @include flex-col();
+}
+
+.spec-card-dropdown {
+  @include flex-col(0px);
+
+  a {
+    display: block;
+    padding: 10px;
+  }
+}

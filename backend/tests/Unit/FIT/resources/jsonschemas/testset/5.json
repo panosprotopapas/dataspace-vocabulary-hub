@@ -1,0 +1,32 @@
+{
+    "$id": "https://www.semantic-treehouse.nl/fit/jsonschema/testset/5.json",
+    "$schema": "https://json-schema.org/draft-07/schema",
+    "title": "Product Details: ID, old IDs and Name lookup. Uses allOf and own props.",
+    "type": "object",
+    "allOf": [
+        {
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "format": "uri"
+                }
+            }
+        },
+        {
+            "properties": {
+                "oldIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "uri"
+                    }
+                }
+            }
+        }
+    ],
+    "properties": {
+        "name": {
+            "type": "string"
+        }
+    }
+}

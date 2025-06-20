@@ -1,0 +1,46 @@
+{
+    "links": [
+        {
+            "links": [
+                {
+                    "src": "Json_32_Schema_32_Specification",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Json_32_Schema_32_Specification_32_version",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Edit_32_Json_32_Schema_32_Specification",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Edit_32_Json_32_Schema_32_Specification_32_version",
+                    "tgt": "Beheerder"
+                }
+            ],
+            "relation": "pf_ifcRoles[PF_Interface*Role]"
+        },
+        {
+            "links": [
+                {
+                    "src": "Json_32_Schema_32_Specification",
+                    "tgt": "Json Schema Specification"
+                },
+                {
+                    "src": "Json_32_Schema_32_Specification_32_version",
+                    "tgt": "Json Schema Specification version"
+                },
+                {
+                    "src": "Edit_32_Json_32_Schema_32_Specification",
+                    "tgt": "Edit Json Schema Specification"
+                },
+                {
+                    "src": "Edit_32_Json_32_Schema_32_Specification_32_version",
+                    "tgt": "Edit Json Schema Specification version"
+                }
+            ],
+            "relation": "label[PF_Interface*PF_Label]"
+        }
+    ]
+}

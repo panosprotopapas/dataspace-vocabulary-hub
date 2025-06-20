@@ -1,0 +1,690 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        conceptview/conceptview.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>ConceptView</h3>
+<!-- Box-TABS.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-tabs
+      isRootBox
+      crud="cRud"
+      [interfaceComponent]="this"
+      [resource]="resource"
+      propertyName="ConceptView"
+      [data]="[resource.data]"
+      tgtResourceType="SkosConcept" 
+      placeholder="Add SkosConcept"
+      isUni
+      isTot
+      
+    >
+        <ng-template tab label="Semantics" let-resource>
+            <!-- Box-FORM.html -->
+            <div >
+                <app-box-form
+                    crud="cRud" 
+                    [interfaceComponent]="this" 
+                    [resource]="resource"
+                    propertyName="Semantics"
+                    [data]="[resource.Semantics]"
+                    tgtResourceType="SkosConcept"
+                    placeholder="Add existing SkosConcept"
+                    isUni
+                    isTot
+                >
+                    <ng-template [boxFormTemplate]="[resource.Semantics]" let-resource>
+                        <div class="formgrid grid">
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">Local name</label>
+                                <div class="box-form-value">
+                                    <!-- Atomic-ALPHANUMERIC.html -->
+                                    <app-atomic-alphanumeric
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.Local_32_name"
+                                        propertyName="Local_32_name"
+                                        label="Local name"
+                                        crud="cRud"
+                                        isUni
+                                        isTot
+                                    ></app-atomic-alphanumeric>
+                                </div>
+                            </div>
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">Definition</label>
+                                <div class="box-form-value">
+                                    <!-- Atomic-BIGALPHANUMERIC.html -->
+                                    <app-atomic-bigalphanumeric
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.Definition"
+                                        propertyName="Definition"
+                                        label="Definition"
+                                        crud="cRud"
+                                        isUni
+                                        
+                                    ></app-atomic-bigalphanumeric>
+                                </div>
+                            </div>
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">URI</label>
+                                <div class="box-form-value">
+                                    <!-- Atomic-OBJECT.html -->
+                                    <app-atomic-object
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.URI"
+                                        propertyName="URI"
+                                        label="URI"
+                                        crud="cRud"
+                                        placeholder="Add SkosConcept"
+                                        tgtResourceType="SkosConcept"
+                                        isUni
+                                        isTot
+                                    ></app-atomic-object>
+                                </div>
+                            </div>
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">Preferred label</label>
+                                <div class="box-form-value">
+                                    <!-- Atomic-ALPHANUMERIC.html -->
+                                    <app-atomic-alphanumeric
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.Preferred_32_label"
+                                        propertyName="Preferred_32_label"
+                                        label="Preferred label"
+                                        crud="cRud"
+                                        isUni
+                                        
+                                    ></app-atomic-alphanumeric>
+                                </div>
+                            </div>
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">Alternative label</label>
+                                <div class="box-form-value">
+                                    <!-- Atomic-ALPHANUMERIC.html -->
+                                    <app-atomic-alphanumeric
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.Alternative_32_label"
+                                        propertyName="Alternative_32_label"
+                                        label="Alternative label"
+                                        crud="cRud"
+                                        
+                                        
+                                    ></app-atomic-alphanumeric>
+                                </div>
+                            </div>
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">Broader</label>
+                                <div class="box-form-value">
+                                    <!-- Atomic-OBJECT.html -->
+                                    <app-atomic-object
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.Broader"
+                                        propertyName="Broader"
+                                        label="Broader"
+                                        crud="cRud"
+                                        placeholder="Add SkosConcept"
+                                        tgtResourceType="SkosConcept"
+                                        
+                                        
+                                    ></app-atomic-object>
+                                </div>
+                            </div>
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">Narrower</label>
+                                <div class="box-form-value">
+                                    <!-- Atomic-OBJECT.html -->
+                                    <app-atomic-object
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.Narrower"
+                                        propertyName="Narrower"
+                                        label="Narrower"
+                                        crud="cRud"
+                                        placeholder="Add SkosConcept"
+                                        tgtResourceType="SkosConcept"
+                                        
+                                        
+                                    ></app-atomic-object>
+                                </div>
+                            </div>
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">Usage notes</label>
+                                <div class="box-form-value">
+                                    <!-- Atomic-BIGALPHANUMERIC.html -->
+                                    <app-atomic-bigalphanumeric
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.Usage_32_notes"
+                                        propertyName="Usage_32_notes"
+                                        label="Usage notes"
+                                        crud="cRud"
+                                        
+                                        
+                                    ></app-atomic-bigalphanumeric>
+                                </div>
+                            </div>
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">References</label>
+                                <div class="box-form-value">
+                                    <!-- View-URL.html -->
+                                    <app-atomic-url
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.References"
+                                        propertyName="References"
+                                        label="References"
+                                        crud="cRud"
+                                        isUni
+                                        
+                                    ></app-atomic-url>
+                                </div>
+                            </div>
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">Scheme</label>
+                                <div class="box-form-value">
+                                    <!-- Atomic-OBJECT.html -->
+                                    <app-atomic-object
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.Scheme"
+                                        propertyName="Scheme"
+                                        label="Scheme"
+                                        crud="cRud"
+                                        placeholder="Add Taxonomy"
+                                        tgtResourceType="Taxonomy"
+                                        isUni
+                                        isTot
+                                    ></app-atomic-object>
+                                </div>
+                            </div>
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">Hide tree export</label>
+                                <div class="box-form-value">
+                                    <!-- View-PROPERTY.html -->
+                                    <app-atomic-boolean
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.Hide_32_tree_32_export"
+                                        propertyName="Hide_32_tree_32_export"
+                                        label="Hide tree export"
+                                        crud="cRud"
+                                        isUni
+                                        
+                                    ></app-atomic-boolean>
+                                </div>
+                            </div>
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">Meta data</label>
+                                <div class="box-form-value">
+                                    <!-- Box-FORM.html -->
+                                    <div >
+                                        <app-box-form
+                                            crud="cRud" 
+                                            [interfaceComponent]="this" 
+                                            [resource]="resource"
+                                            propertyName="Meta_32_data"
+                                            [data]="resource.Meta_32_data"
+                                            tgtResourceType="Metadata"
+                                            placeholder="Add existing Metadata"
+                                            
+                                            
+                                        >
+                                            <ng-template [boxFormTemplate]="resource.Meta_32_data" let-resource>
+                                                <div class="formgrid grid">
+                                                    <div class="field col-12 box-form-field">
+                                                        <label class="box-form-label">key</label>
+                                                        <div class="box-form-value">
+                                                            <!-- Atomic-ALPHANUMERIC.html -->
+                                                            <app-atomic-alphanumeric
+                                                                [resource]="resource"
+                                                                [interfaceComponent]="this"
+                                                                [property]="resource.key"
+                                                                propertyName="key"
+                                                                label="key"
+                                                                crud="cRud"
+                                                                isUni
+                                                                isTot
+                                                            ></app-atomic-alphanumeric>
+                                                        </div>
+                                                    </div>
+                                                    <div class="field col-12 box-form-field">
+                                                        <label class="box-form-label">value</label>
+                                                        <div class="box-form-value">
+                                                            <!-- Atomic-BIGALPHANUMERIC.html -->
+                                                            <app-atomic-bigalphanumeric
+                                                                [resource]="resource"
+                                                                [interfaceComponent]="this"
+                                                                [property]="resource.value"
+                                                                propertyName="value"
+                                                                label="value"
+                                                                crud="cRud"
+                                                                isUni
+                                                                
+                                                            ></app-atomic-bigalphanumeric>
+                                                        </div>
+                                                    </div>
+                                                    <div class="field col-12 box-form-field">
+                                                        <label class="box-form-label">label</label>
+                                                        <div class="box-form-value">
+                                                            <!-- Atomic-ALPHANUMERIC.html -->
+                                                            <app-atomic-alphanumeric
+                                                                [resource]="resource"
+                                                                [interfaceComponent]="this"
+                                                                [property]="resource.label"
+                                                                propertyName="label"
+                                                                label="label"
+                                                                crud="cRud"
+                                                                isUni
+                                                                
+                                                            ></app-atomic-alphanumeric>
+                                                        </div>
+                                                    </div>
+                                                    <div class="field col-12 box-form-field">
+                                                        <label class="box-form-label">description</label>
+                                                        <div class="box-form-value">
+                                                            <!-- Atomic-BIGALPHANUMERIC.html -->
+                                                            <app-atomic-bigalphanumeric
+                                                                [resource]="resource"
+                                                                [interfaceComponent]="this"
+                                                                [property]="resource.description"
+                                                                propertyName="description"
+                                                                label="description"
+                                                                crud="cRud"
+                                                                isUni
+                                                                
+                                                            ></app-atomic-bigalphanumeric>
+                                                        </div>
+                                                    </div>
+                                                    <div class="field col-12 box-form-field">
+                                                        <label class="box-form-label">seqNr</label>
+                                                        <div class="box-form-value">
+                                                            <!-- View-SeqNr.html -->
+                                                            <app-atomic-integer
+                                                                [resource]="resource"
+                                                                [interfaceComponent]="this"
+                                                                [property]="resource.seqNr"
+                                                                propertyName="seqNr"
+                                                                label="seqNr"
+                                                                crud="cRud"
+                                                                isUni
+                                                                
+                                                                class="view-seq-nr"
+                                                            ></app-atomic-integer>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </ng-template>
+                                        </app-box-form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-template>
+                </app-box-form>
+            </div>
+        </ng-template>
+        <ng-template tab label="Used in" let-resource>
+            <!-- Box-FORM.html -->
+            <div >
+                <app-box-form
+                    crud="cRud" 
+                    [interfaceComponent]="this" 
+                    [resource]="resource"
+                    propertyName="Used_32_in"
+                    [data]="[resource.Used_32_in]"
+                    tgtResourceType="SkosConcept"
+                    placeholder="Add existing SkosConcept"
+                    isUni
+                    isTot
+                >
+                    <ng-template [boxFormTemplate]="[resource.Used_32_in]" let-resource>
+                        <div class="formgrid grid">
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">Taxonomy versions</label>
+                                <div class="box-form-value">
+                                    <!-- Atomic-OBJECT.html -->
+                                    <app-atomic-object
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.Taxonomy_32_versions"
+                                        propertyName="Taxonomy_32_versions"
+                                        label="Taxonomy versions"
+                                        crud="cRud"
+                                        placeholder="Add TaxonomyVersion"
+                                        tgtResourceType="TaxonomyVersion"
+                                        
+                                        
+                                    ></app-atomic-object>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-template>
+                </app-box-form>
+            </div>
+        </ng-template>
+        <ng-template tab label="artefact" let-resource>
+            <!-- Box-RAW.html -->
+            <div >
+                <app-box-raw
+                    crud="cRud"
+                    [interfaceComponent]="this"
+                    [resource]="resource"
+                    propertyName="artefact"
+                    [data]="[resource.artefact]"
+                    tgtResourceType="Artefact"
+                    isUni
+                    
+                >
+                    <ng-template [boxRawTemplate]="[resource.artefact]" let-resource>
+                        <div>
+                             <!-- Box-TABLE.html -->
+                             <div >
+                                 <app-box-table
+                                     crud="cRud"
+                                     [interfaceComponent]="this"
+                                     [resource]="resource"
+                                     propertyName="issues"
+                                     [data]="resource.issues"
+                                     tgtResourceType="Issue"
+                                     placeholder="Add existing Issue"
+                                     sortable sortBy="_sortValues_._35_" sortOrder="desc"
+                                     
+                                 >
+                                     <ng-template boxTableHeader>
+                                         <th pSortableColumn="_sortValues_._35_">
+                                             <span>#</span>
+                                             <p-sortIcon field="_sortValues_._35_"></p-sortIcon>
+                                         </th>
+                                         <th pSortableColumn="_sortValues_.Issue">
+                                             <span>Issue</span>
+                                             <p-sortIcon field="_sortValues_.Issue"></p-sortIcon>
+                                         </th>
+                                         <th pSortableColumn="_sortValues_.Submitter">
+                                             <span>Submitter</span>
+                                             <p-sortIcon field="_sortValues_.Submitter"></p-sortIcon>
+                                         </th>
+                                         <th pSortableColumn="_sortValues_.Is_32_open">
+                                             <span>Is open</span>
+                                             <p-sortIcon field="_sortValues_.Is_32_open"></p-sortIcon>
+                                         </th>
+                                         <th pSortableColumn="_sortValues_.Submitted">
+                                             <span>Submitted</span>
+                                             <p-sortIcon field="_sortValues_.Submitted"></p-sortIcon>
+                                         </th>
+                                         <th>Labels</th>
+                                     </ng-template>
+                                     <ng-template [boxTableRow]="resource.issues" let-resource>
+                                         <td>
+                                             <!-- Atomic-INTEGER.html -->
+                                             <app-atomic-integer
+                                                 [resource]="resource"
+                                                 [interfaceComponent]="this"
+                                                 [property]="resource._35_"
+                                                 propertyName="_35_"
+                                                 label="#"
+                                                 crud="cRud"
+                                                 isUni
+                                                 
+                                             ></app-atomic-integer>
+                                         </td>
+                                         <td>
+                                             <!-- Atomic-OBJECT.html -->
+                                             <app-atomic-object
+                                                 [resource]="resource"
+                                                 [interfaceComponent]="this"
+                                                 [property]="resource.Issue"
+                                                 propertyName="Issue"
+                                                 label="Issue"
+                                                 crud="cRud"
+                                                 placeholder="Add Issue"
+                                                 tgtResourceType="Issue"
+                                                 isUni
+                                                 isTot
+                                             ></app-atomic-object>
+                                         </td>
+                                         <td>
+                                             <!-- Atomic-OBJECT.html -->
+                                             <app-atomic-object
+                                                 [resource]="resource"
+                                                 [interfaceComponent]="this"
+                                                 [property]="resource.Submitter"
+                                                 propertyName="Submitter"
+                                                 label="Submitter"
+                                                 crud="cRud"
+                                                 placeholder="Add Account"
+                                                 tgtResourceType="Account"
+                                                 isUni
+                                                 
+                                             ></app-atomic-object>
+                                         </td>
+                                         <td>
+                                             <!-- View-PROPERTY.html -->
+                                             <app-atomic-boolean
+                                                 [resource]="resource"
+                                                 [interfaceComponent]="this"
+                                                 [property]="resource.Is_32_open"
+                                                 propertyName="Is_32_open"
+                                                 label="Is open"
+                                                 crud="cRud"
+                                                 isUni
+                                                 
+                                             ></app-atomic-boolean>
+                                         </td>
+                                         <td>
+                                             <!-- Atomic-DATE.html -->
+                                             <app-atomic-date
+                                                 [resource]="resource"
+                                                 [interfaceComponent]="this"
+                                                 [property]="resource.Submitted"
+                                                 propertyName="Submitted"
+                                                 label="Submitted"
+                                                 crud="cRud"
+                                                 isUni
+                                                 
+                                             ></app-atomic-date>
+                                         </td>
+                                         <td>
+                                             <!-- Atomic-OBJECT.html -->
+                                             <app-atomic-object
+                                                 [resource]="resource"
+                                                 [interfaceComponent]="this"
+                                                 [property]="resource.Labels"
+                                                 propertyName="Labels"
+                                                 label="Labels"
+                                                 crud="cRud"
+                                                 placeholder="Add LabelObject"
+                                                 tgtResourceType="LabelObject"
+                                                 
+                                                 
+                                             ></app-atomic-object>
+                                         </td>
+                                     </ng-template>
+                                 </app-box-table>
+                             </div>
+                        </div>
+                    </ng-template>
+                </app-box-raw>
+            </div>
+        </ng-template>
+        <ng-template tab label="Review" let-resource>
+            <!-- Box-FORM.html -->
+            <div >
+                <app-box-form
+                    crud="cRud" 
+                    [interfaceComponent]="this" 
+                    [resource]="resource"
+                    propertyName="Review"
+                    [data]="[resource.Review]"
+                    tgtResourceType="Artefact"
+                    placeholder="Add existing Artefact"
+                    isUni
+                    
+                >
+                    <ng-template [boxFormTemplate]="[resource.Review]" let-resource>
+                        <div class="formgrid grid">
+                            <div class="field col-12 box-form-field">
+                                <label class="box-form-label">posts</label>
+                                <div class="box-form-value">
+                                    <!-- Box-FORM.html -->
+                                    <div >
+                                        <app-box-form
+                                            crud="cRud" 
+                                            [interfaceComponent]="this" 
+                                            [resource]="resource"
+                                            propertyName="posts"
+                                            [data]="resource.posts"
+                                            tgtResourceType="DiscussionPost"
+                                            placeholder="Add existing DiscussionPost"
+                                            
+                                            
+                                        >
+                                            <ng-template [boxFormTemplate]="resource.posts" let-resource>
+                                                <div class="formgrid grid">
+                                                    <div class="field col-12 box-form-field">
+                                                        <label class="box-form-label">date</label>
+                                                        <div class="box-form-value">
+                                                            <!-- Atomic-DATE.html -->
+                                                            <app-atomic-date
+                                                                [resource]="resource"
+                                                                [interfaceComponent]="this"
+                                                                [property]="resource.date"
+                                                                propertyName="date"
+                                                                label="date"
+                                                                crud="cRud"
+                                                                isUni
+                                                                isTot
+                                                            ></app-atomic-date>
+                                                        </div>
+                                                    </div>
+                                                    <div class="field col-12 box-form-field">
+                                                        <label class="box-form-label">by</label>
+                                                        <div class="box-form-value">
+                                                            <!-- Atomic-OBJECT.html -->
+                                                            <app-atomic-object
+                                                                [resource]="resource"
+                                                                [interfaceComponent]="this"
+                                                                [property]="resource.by"
+                                                                propertyName="by"
+                                                                label="by"
+                                                                crud="cRud"
+                                                                placeholder="Add Account"
+                                                                tgtResourceType="Account"
+                                                                isUni
+                                                                isTot
+                                                            ></app-atomic-object>
+                                                        </div>
+                                                    </div>
+                                                    <div class="field col-12 box-form-field">
+                                                        <label class="box-form-label">comment</label>
+                                                        <div class="box-form-value">
+                                                            <!-- Atomic-BIGALPHANUMERIC.html -->
+                                                            <app-atomic-bigalphanumeric
+                                                                [resource]="resource"
+                                                                [interfaceComponent]="this"
+                                                                [property]="resource.comment"
+                                                                propertyName="comment"
+                                                                label="comment"
+                                                                crud="cRud"
+                                                                isUni
+                                                                
+                                                            ></app-atomic-bigalphanumeric>
+                                                        </div>
+                                                    </div>
+                                                    <div class="field col-12 box-form-field">
+                                                        <label class="box-form-label">replies</label>
+                                                        <div class="box-form-value">
+                                                            <!-- Box-FORM.html -->
+                                                            <div >
+                                                                <app-box-form
+                                                                    crud="cRud" 
+                                                                    [interfaceComponent]="this" 
+                                                                    [resource]="resource"
+                                                                    propertyName="replies"
+                                                                    [data]="resource.replies"
+                                                                    tgtResourceType="DiscussionPost"
+                                                                    placeholder="Add existing DiscussionPost"
+                                                                    
+                                                                    
+                                                                >
+                                                                    <ng-template [boxFormTemplate]="resource.replies" let-resource>
+                                                                        <div class="formgrid grid">
+                                                                            <div class="field col-12 box-form-field">
+                                                                                <label class="box-form-label">date</label>
+                                                                                <div class="box-form-value">
+                                                                                    <!-- Atomic-DATE.html -->
+                                                                                    <app-atomic-date
+                                                                                        [resource]="resource"
+                                                                                        [interfaceComponent]="this"
+                                                                                        [property]="resource.date"
+                                                                                        propertyName="date"
+                                                                                        label="date"
+                                                                                        crud="cRud"
+                                                                                        isUni
+                                                                                        isTot
+                                                                                    ></app-atomic-date>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="field col-12 box-form-field">
+                                                                                <label class="box-form-label">by</label>
+                                                                                <div class="box-form-value">
+                                                                                    <!-- Atomic-OBJECT.html -->
+                                                                                    <app-atomic-object
+                                                                                        [resource]="resource"
+                                                                                        [interfaceComponent]="this"
+                                                                                        [property]="resource.by"
+                                                                                        propertyName="by"
+                                                                                        label="by"
+                                                                                        crud="cRud"
+                                                                                        placeholder="Add Account"
+                                                                                        tgtResourceType="Account"
+                                                                                        isUni
+                                                                                        isTot
+                                                                                    ></app-atomic-object>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="field col-12 box-form-field">
+                                                                                <label class="box-form-label">comment</label>
+                                                                                <div class="box-form-value">
+                                                                                    <!-- Atomic-BIGALPHANUMERIC.html -->
+                                                                                    <app-atomic-bigalphanumeric
+                                                                                        [resource]="resource"
+                                                                                        [interfaceComponent]="this"
+                                                                                        [property]="resource.comment"
+                                                                                        propertyName="comment"
+                                                                                        label="comment"
+                                                                                        crud="cRud"
+                                                                                        isUni
+                                                                                        
+                                                                                    ></app-atomic-bigalphanumeric>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </ng-template>
+                                                                </app-box-form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </ng-template>
+                                        </app-box-form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-template>
+                </app-box-form>
+            </div>
+        </ng-template>
+    </app-box-tabs>
+</div>
+
+<ng-template #loading>
+    <app-box-tabs-loading></app-box-tabs-loading>
+</ng-template>

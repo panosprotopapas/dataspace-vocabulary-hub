@@ -1,0 +1,66 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(25px);
+}
+
+.discussion-post {
+  flex: 1;
+  @include flex-col(15px);
+
+  .main-row {
+    @include flex-row(5px);
+
+    .content-col {
+      @include flex-col(5px);
+      flex: 1;
+
+      .title-wrap {
+        line-height: 1.3;
+
+        .id {
+          color: var(--primary-color-800);
+        }
+      }
+
+      .meta {
+        @include flex-row();
+        row-gap: 5px;
+        align-items: center;
+        flex-wrap: wrap;
+        color: var(--text-secondary);
+
+        .pi {
+          font-size: 13px;
+        }
+
+        a {
+          cursor: pointer;
+        }
+
+        .spacer {
+          flex: 1;
+        }
+      }
+    }
+
+    app-ifcs-dropdown {
+      padding-top: 3px;
+    }
+  }
+
+  .replies {
+    @include flex-col(20px);
+    &.has-replies {
+      margin-left: 20px;
+    }
+    &:not(.has-replies) {
+      margin-top: -10px;
+    }
+
+    .reply {
+      padding-left: 10px;
+      border-left: 2px solid var(--gray-300);
+    }
+  }
+}

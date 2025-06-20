@@ -1,0 +1,16 @@
+{% extends 'email/layout.html.twig' %}
+
+{% block content %}
+    <table class="content-header">
+        <tr>
+            <td>New issue</td>
+            <td>{{ issueDateCreated }}</td>
+        </tr>
+    </table>
+    
+    <p><strong>{{ submitter }}</strong> has submitted a new issue: <strong>{{ issueTitle }}</strong></p>
+    
+    <p>{{ issueRequest|raw }}</p>
+    
+    {% include "email/_btn.html.twig" with { href: issueUrl, label: 'View issue' } %}
+{% endblock %}

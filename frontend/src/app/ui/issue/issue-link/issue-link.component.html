@@ -1,0 +1,6 @@
+<a [routerLink]="['/issue', issue()._id_]" [title]="issue().title">
+    #{{ issue().iid }}
+    @if (!issue().isOpen) {
+        (<ng-container i18n>closed</ng-container>)
+    }
+</a>

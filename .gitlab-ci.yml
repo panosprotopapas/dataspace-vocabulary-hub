@@ -1,0 +1,51 @@
+include:
+  - local: '.gitlab/cicd/build.yml'
+  - local: '.gitlab/cicd/check.yml'
+  - local: '.gitlab/cicd/release.yml'
+  - local: '.gitlab/cicd/test.yml'
+  - local: '.gitlab/cicd/review.yml'
+  - local: '.gitlab/cicd/deploy.yml'
+
+stages:
+- check
+- test
+- build
+- review
+- release
+- deploy
+
+# We have these workflows to prevent duplicate pipelines
+# Read: https://medium.com/devops-with-valentine/fix-gitlab-ci-duplicate-pipelines-in-merge-requests-when-using-rules-9a1486994f3a
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+variables:
+  STH_IMAGE: eu.gcr.io/sacred-sol-99413/sth:$CI_COMMIT_SHORT_SHA
+  KETENSTANDAARD_IMAGE: eu.gcr.io/sacred-sol-99413/sth-ketenstandaard:$CI_COMMIT_SHORT_SHA
+  SETU_IMAGE: eu.gcr.io/sacred-sol-99413/sth-setu:$CI_COMMIT_SHORT_SHA
+  STPE_IMAGE: eu.gcr.io/sacred-sol-99413/sth-stpe:$CI_COMMIT_SHORT_SHA
+  SCSN_IMAGE: eu.gcr.io/sacred-sol-99413/sth-scsn:$CI_COMMIT_SHORT_SHA
+  SUTC_IMAGE: eu.gcr.io/sacred-sol-99413/sth-sutc:$CI_COMMIT_SHORT_SHA
+  NEN_IMAGE: eu.gcr.io/sacred-sol-99413/sth-nen:$CI_COMMIT_SHORT_SHA
+  EVH_IMAGE: eu.gcr.io/sacred-sol-99413/sth-evh:$CI_COMMIT_SHORT_SHA
+  DPP_IMAGE: eu.gcr.io/sacred-sol-99413/sth-dpp:$CI_COMMIT_SHORT_SHA
+  BDI_IMAGE: eu.gcr.io/sacred-sol-99413/sth-bdi:$CI_COMMIT_SHORT_SHA
+  FEDERATED_IMAGE: eu.gcr.io/sacred-sol-99413/sth-federated:$CI_COMMIT_SHORT_SHA
+
+  # We use this private image for build cache
+  STH_PRIVATE_IMAGE: europe-west4-docker.pkg.dev/sacred-sol-99413/sth-private/semantic-treehouse
+  FLYWAY_PRIVATE_IMAGE: europe-west4-docker.pkg.dev/sacred-sol-99413/sth-private/flyway
+
+  # Image name of public repo (note! this image name doest not yet contain a tag)
+  GCLOUD_RUNNER_PUBLIC_IMAGE: europe-west4-docker.pkg.dev/sacred-sol-99413/sth-public/gcloud-runner
+  STH_PUBLIC_IMAGE: europe-west4-docker.pkg.dev/sacred-sol-99413/sth-public/semantic-treehouse
+  FLYWAY_PUBLIC_IMAGE: europe-west4-docker.pkg.dev/sacred-sol-99413/sth-public/sth-flyway-db-migration
+
+  # Image for database migrations
+  FLYWAY_IMAGE: eu.gcr.io/sacred-sol-99413/flyway-migration:$CI_COMMIT_SHORT_SHA
+
+  # Helm registry
+  STH_HELM_CHART_REPO: charts.semantic-treehouse.nl

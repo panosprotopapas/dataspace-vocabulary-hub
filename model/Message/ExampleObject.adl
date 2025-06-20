@@ -1,0 +1,12 @@
+CONTEXT "SemanticTreehouse"
+
+    CONCEPT ExampleObject ""
+        VIEW ExampleObject : ExampleObject (exampleObjectName)
+    
+    REPRESENT Name TYPE ALPHANUMERIC
+    
+    RELATION exampleObjectName[ExampleObject*Name] [UNI]
+    RELATION syntax[ExampleObject*SyntaxBinding] [UNI]
+    RELATION content[ExampleObject*CodeBlock] [UNI]
+
+ENDCONTEXT

@@ -1,0 +1,90 @@
+CONTEXT "SemanticTreehouse"
+
+VIEW BRID         : BusinessRule DEFAULT { "txt1" : brId} ENDVIEW
+VIEW BusinessRule : BusinessRule { "id" : brId, "text" : brNatLang } ENDVIEW
+VIEW BrNoView     : BusinessRule ENDVIEW
+
+INTERFACE "Business rules" FOR "Beheerder" : "_SESSION";V[SESSION*BusinessRule] BOX <TABLE sortable sortBy="Business_32_rule" order="asc">
+  [ "Business rule"       : brId
+  , "Rule text"           : brNatLang
+  , "Category"            : brCategory
+  , "Flag"                : brFlag
+  , "Locked"              : locked
+  , "Edit/view"           : I <BRID>
+  ]
+
+INTERFACE "Business rule" FOR "User" : I[BusinessRule] cRud BOX <FORM showNavMenu>
+  [ "Human readable ID"     : brId
+  , "Rule text"             : brNatLang
+  , "Purpose"               : brPurpose
+  , "Category"              : brCategory
+  , "Flag"                  : brFlag
+  , "Validation"            : I BOX <TABS>
+    [ "Schematron"          : srBR~ BOX <TABLE>
+      [ "Context"           : srContext
+      , "Assertions"        : saRule~ BOX <TABLE>
+        [ "Test"              : saTest
+        , "Violation message" : saMessage
+        ]
+      ]
+    ]
+  , "Used by"               : I[BusinessRule] INTERFACE BrUsedBy
+  ]
+  
+INTERFACE "BR Category" FOR "Beheerder" : I[BRCategory] BOX <FORM showNavMenu>
+  [ "Category"              : I
+  , "Business rules"        : brCategory~ cRud BOX <TABLE>
+    [ "BR identifier"       : I <BRID>
+    , "Rule text"           : brNatLang
+    , "Flag"                : brFlag
+    ]
+  ]
+
+INTERFACE "Edit BR" FOR "Beheerder" : I[BusinessRule] cRud BOX <RAW form>
+  [ "View"                    : locked[BusinessRule] cRud BOX <FORM showNavMenu>
+    [ "Human readable ID"     : brId           cRud
+    , "Rule text"             : brNatLang      cRud
+    , "Purpose"               : brPurpose      cRud
+    , "Category"              : brCategory     cRud
+    , "Flag"                  : brFlag         cRud
+    , "Locked"                : locked         cRud
+    , "Validation"            : I BOX <TABS>
+      [ "Schematron"          : srBR~          CRuD BOX <TABLE>
+        [ "Context"           : srContext      cRUd
+        , "Assertions"        : saRule~        CRuD BOX <TABLE>
+          [ "Test"              : saTest       cRUd
+          , "Violation message" : saMessage    cRUd
+          ]
+        ]
+      ]
+    , "Used by"               : I[BusinessRule] INTERFACE BrUsedBy
+    ]
+  , "Edit"                    : I-locked[BusinessRule] cRuD BOX <FORM showNavMenu>
+    [ "Human readable ID"     : brId           cRUd
+    , "Rule text"             : brNatLang      cRUd
+    , "Purpose"               : brPurpose      cRUd
+    , "Category"              : brCategory     CRUd
+    , "Flag"                  : brFlag         cRUd
+    , "Locked"                : locked         cRud -- Don't allow this relation to be edited, because the BR can be unlocked
+    , "Validation"            : I BOX <TABS>
+      [ "Schematron"          : srBR~          CRuD BOX <TABLE>
+        [ "Context"           : srContext      cRUd
+        , "Assertions"        : saRule~        CRuD BOX <TABLE>
+          [ "Test"              : saTest       cRUd
+          , "Violation message" : saMessage    cRUd
+          ]
+        ]
+      ]
+    , "Used by"               : I[BusinessRule] INTERFACE BrUsedBy
+    ]
+  ]
+
+INTERFACE "BrUsedBy" FOR SYSTEM : I[BusinessRule] cRud BOX <RAW form>
+  [ "messageModels"      : elmBR~;elmIsVisible BOX <TABLE sortable sortBy="Element" order="asc" hideOnNoRecords>
+    [ "Element"          : I <ElementPath>
+    , "Part of message"  : elmIsPartOf
+    ]
+  ]
+
+
+ENDCONTEXT

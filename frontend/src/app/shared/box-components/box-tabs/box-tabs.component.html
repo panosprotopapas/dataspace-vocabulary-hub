@@ -1,0 +1,81 @@
+@if (canCreate() && isEmpty()) {
+    <div>
+        <p-button [rounded]="true" size="small" (click)="createItem()">
+            New {{ tgtResourceType }}
+        </p-button>
+    </div>
+}
+
+@for (item of filterNullish(data); track item) {
+    <div style="float: right" class="options">
+        @if (canCreate()) {
+            <span
+                class="pi pi-fw pi-plus"
+                pTooltip="Add"
+                tooltipPosition="left"
+                style="color: green; cursor: pointer"
+                (click)="createItem()"
+            ></span>
+        }
+        @if (canUpdate()) {
+            <span
+                class="pi pi-fw pi-minus"
+                (click)="removeItem(item)"
+                pTooltip="Remove"
+                tooltipPosition="left"
+                style="color: red; padding-bottom: 9px; cursor: pointer"
+            ></span>
+        }
+        @if (canDelete()) {
+            <span
+                class="pi pi-fw pi-trash"
+                pTooltip="Delete"
+                tooltipPosition="left"
+                style="color: red; cursor: pointer"
+                (click)="deleteItem(item)"
+            ></span>
+        }
+    </div>
+
+    <p-tabView
+        [scrollable]="true"
+        [activeIndex]="activeIndex"
+        (activeIndexChange)="activeIndexChange($event)"
+    >
+        @for (tab of tabs; track tab) {
+            <p-tabPanel header="{{ tab.label }}">
+                <ng-container
+                    *ngTemplateOutlet="
+                        tab.template || defaultTemplate;
+                        context: { $implicit: item }
+                    "
+                >
+                </ng-container>
+            </p-tabPanel>
+        }
+    </p-tabView>
+}
+
+@if (canUpdate() && (dropdownMenuObjects$ | async); as dropdownMenuObjects) {
+    <p-dropdown
+        [options]="dropdownMenuObjects"
+        [formControl]="newItemControl"
+        optionLabel="_label_"
+        [filter]="true"
+        filterBy="_label_"
+        [showClear]="false"
+        [placeholder]="placeholder"
+        (onChange)="addItem()"
+        appendTo="body"
+    >
+    </p-dropdown>
+} @else {
+    @if (canUpdate()) {
+        <p-dropdown [options]="[]" [showClear]="false" [placeholder]="placeholder" appendTo="body">
+        </p-dropdown>
+    }
+}
+
+<ng-template #defaultTemplate let-item>
+    <span>No template provided</span>
+</ng-template>

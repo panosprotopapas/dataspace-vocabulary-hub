@@ -1,0 +1,281 @@
+@if (!messageModel) {
+    <div class="spinner"></div>
+}
+
+@if (messageModel) {
+    <app-spec-header [specification]="messageModel" specType="Message model">
+        <app-ifcs-dropdown more size="small" [resource]="messageModel"></app-ifcs-dropdown>
+    </app-spec-header>
+
+    <p-table
+        [value]="getVersions(messageModel)"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        class="versions"
+        [customSort]="true"
+        (sortFunction)="sortTable($event)"
+        sortField="Version._label_"
+        [sortOrder]="-1"
+    >
+        <ng-template pTemplate="header">
+            <tr>
+                <th pSortableColumn="Version._label_">
+                    <ng-container i18n>Version</ng-container>
+                    <p-sortIcon field="Version._label_"></p-sortIcon>
+                </th>
+                <th></th>
+                <th i18n>Publication date</th>
+                <th i18n>Documentation</th>
+                <th i18n>See also</th>
+                <th></th>
+            </tr>
+        </ng-template>
+
+        <ng-template
+            pTemplate="body"
+            [appTypedTableRow]="messageModel.Versions"
+            let-version
+            let-rowIndex="rowIndex"
+        >
+            <tr
+                [class.deprecated]="specHelper.isDeprecated(version.Status)"
+                [class.not-published]="!version.Published"
+            >
+                <td>
+                    <div class="version-cell">
+                        <span>
+                            {{ version.Version._label_ }}
+                        </span>
+
+                        <span class="status">
+                            {{ version.Status }}
+                        </span>
+
+                        @if (!version.Published) {
+                            <span class="status">Not published</span>
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    @if (version.Message_32_model) {
+                        <div class="actions">
+                            <a
+                                class="p-button p-button-sm p-button-rounded"
+                                [class.p-button-outlined]="rowIndex > 0"
+                                [routerLink]="[
+                                    '/message-model-tree',
+                                    version.Message_32_model._id_,
+                                ]"
+                                i18n
+                            >
+                                Tree view
+                            </a>
+                            @if (auth.isAccessible("Edit_32_message_32_model")) {
+                                <a
+                                    class="p-button p-button-sm p-button-rounded p-button-outlined"
+                                    [routerLink]="[
+                                        '/message-model/wizard/step-2',
+                                        version.Message_32_model._id_,
+                                    ]"
+                                    i18n
+                                >
+                                    Edit
+                                </a>
+                            }
+                            @if (auth.hasActiveRoleUser()) {
+                                <a
+                                    class="p-button p-button-sm p-button-rounded p-button-outlined"
+                                    href="api/v1/fit/message/{{
+                                        version.Message_32_model._id_
+                                    }}/tree?format=xlsx"
+                                    download
+                                    i18n
+                                >
+                                    Spreadsheet
+                                </a>
+                            }
+                        </div>
+                    }
+                </td>
+
+                <td>{{ version.Publication_32_date }}</td>
+
+                <td>
+                    <div class="documentation">
+                        @for (doc of version.Documentation; track doc) {
+                            <app-file-object-view [fileObject]="doc" />
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <div class="see-also">
+                        @for (also of version.See_32_also; track also) {
+                            <a appSpecOverviewLink [specVersion]="also._view_">
+                                {{ also._view_.specName }}
+                                @if (also._view_.versionId !== null) {
+                                    <span>v{{ also._view_.versionId }}</span>
+                                }
+                            </a>
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <app-ifcs-dropdown size="small" [resource]="version"></app-ifcs-dropdown>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+    <p-tabView>
+        <!-- TODO: Business rules -->
+
+        <!-- Validation -->
+        @if (messageModel.More.Validation.length) {
+            <p-tabPanel i18n-header header="Validation">
+                <p-table
+                    [value]="messageModel.More.Validation"
+                    class="validations"
+                    sortField="configuration._label_"
+                    [sortOrder]="-1"
+                >
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th pSortableColumn="configuration._label_">
+                                Configuration
+                                <p-sortIcon field="configuration._label_"></p-sortIcon>
+                            </th>
+                            <th i18n>Schema(s)</th>
+                            <th i18n>Schematron</th>
+                            <th></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template
+                        [appTypedTableRow]="messageModel.More.Validation"
+                        pTemplate="body"
+                        let-validation
+                    >
+                        <tr>
+                            <!-- Name -->
+                            <td class="configuration-cell">
+                                <span>{{ validation.configuration._label_ }}</span>
+                                @if (validation.enabled) {
+                                    <a
+                                        [routerLink]="['/validator', validation._id_]"
+                                        class="p-button p-button-sm p-button-rounded p-button-outlined"
+                                    >
+                                        <span>Validate</span>
+                                    </a>
+                                }
+                            </td>
+
+                            <!-- Schema(s) -->
+                            <td>
+                                @if (validation.schema) {
+                                    <app-file-object-view
+                                        [fileObject]="validation.schema"
+                                        icon="pi pi-download"
+                                        [label]="validation.schema._view_.fileName"
+                                    ></app-file-object-view>
+                                }
+                            </td>
+
+                            <!-- Schematron specs -->
+                            <td>
+                                <div class="schematron-specs">
+                                    <!-- from Semantic Treehouse managed business rules-->
+                                    @if (validation.validateBRs) {
+                                        <a
+                                            [href]="
+                                                [
+                                                    serviceOrigin,
+                                                    'api/v1/evalidator/syntax',
+                                                    validation._id_,
+                                                    'schematron/rules',
+                                                ].join('/')
+                                            "
+                                            target="_blank"
+                                        >
+                                            <span i18n>Validation rules</span>
+                                            <i class="pi pi-fw pi-download"></i>
+                                        </a>
+                                    }
+
+                                    <!-- from Semantic Treehouse managed codelists -->
+                                    @if (validation.validateCodelists) {
+                                        <a
+                                            [href]="
+                                                [
+                                                    serviceOrigin,
+                                                    'api/v1/evalidator/syntax',
+                                                    validation._id_,
+                                                    'schematron/codelists',
+                                                ].join('/')
+                                            "
+                                            target="_blank"
+                                        >
+                                            <span i18n>Codelist checks</span>
+                                            <i class="pi pi-fw pi-download"></i>
+                                        </a>
+                                    }
+
+                                    <!-- Additional schematron files -->
+                                    @for (
+                                        schematronObject of validation.schematronObjects;
+                                        track schematronObject
+                                    ) {
+                                        <app-file-object-view
+                                            [fileObject]="schematronObject.fileRef"
+                                            icon="pi pi-download"
+                                            [label]="schematronObject.name"
+                                        ></app-file-object-view>
+                                    }
+                                </div>
+                            </td>
+
+                            <td>
+                                <app-ifcs-dropdown
+                                    size="small"
+                                    [resource]="validation"
+                                ></app-ifcs-dropdown>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </p-tabPanel>
+        }
+
+        <!-- Related documents -->
+        @if (messageModel.More.Related_32_documents.length) {
+            <p-tabPanel i18n-header header="Related documents">
+                <app-spec-related-documents [spec]="messageModel" />
+            </p-tabPanel>
+        }
+
+        <!-- Release notes -->
+        <p-tabPanel i18n-header header="Release notes">
+            <p-accordion [activeIndex]="0">
+                @for (version of getVersions(messageModel); track version) {
+                    @if (version.Release_32_notes) {
+                        <p-accordionTab
+                            [header]="version.Version._view_.versionId"
+                            class="description user-text"
+                        >
+                            @if (version.Release_32_notes) {
+                                <div [appMarkdown]="releaseNotes(version)"></div>
+                            }
+                        </p-accordionTab>
+                    }
+                }
+            </p-accordion>
+        </p-tabPanel>
+
+        <!-- Acknowledgements -->
+        @if (specHelper.hasAcknowledgements(messageModel)) {
+            <p-tabPanel i18n-header header="Acknowledgements">
+                <app-spec-acknowledgements [spec]="messageModel"></app-spec-acknowledgements>
+            </p-tabPanel>
+        }
+    </p-tabView>
+}

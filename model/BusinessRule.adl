@@ -1,0 +1,31 @@
+CONTEXT "SemanticTreehouse"
+
+--[Business rules]---------------------------------------------------------------------------------
+CONCEPT BusinessRule ""
+IDENT BusinessRule : BusinessRule (brId)
+
+REPRESENT BRID TYPE ALPHANUMERIC
+REPRESENT Description TYPE BIGALPHANUMERIC
+
+brId              :: BusinessRule * BRID [UNI,TOT]
+  DEFAULT TGT EVALPHP "uniqid()"
+  MEANING "The human readable identifier of the business rule"
+brPurpose         :: BusinessRule * Description [UNI]       MEANING "The purpose of the business rule"
+brNatLang         :: BusinessRule * Description [UNI]       MEANING "The specification of the business rule in natural language"
+brFlag            :: BusinessRule * BRFlag [UNI]        MEANING "The severity of a violation of the business rule"
+  POPULATION BRFlag CONTAINS ["error", "warning", "notice", "info", "debug"] -- error levels subset of RFC 5424
+brCategory        :: BusinessRule * BRCategory [UNI]        MEANING "Optional grouping of rules (e.g. 'multiplicity constraints' or 'EU model rules'"
+locked            :: BusinessRule * BusinessRule [PROP]
+  
+--[Schematron rules]-------------------------------------------------------------------------------
+CONCEPT SchematronRule "Schematron representation of a business rule"
+srBR              :: SchematronRule * BusinessRule [UNI,TOT,INJ] MEANING "The business rule of which the schematron rule is an implementation"
+srContext         :: SchematronRule * XMLPath [UNI]         MEANING "The context (specified as XPath) the schematron rule applies to"
+
+CONCEPT SchematronAssert "Schematron assertion"
+REPRESENT XSLTPattern TYPE BIGALPHANUMERIC
+saRule            :: SchematronAssert * SchematronRule [UNI,TOT] MEANING "The schematron rule for which this assertion is defined"
+saTest            :: SchematronAssert * XSLTPattern [UNI]   MEANING "The schematron test to evaluate"
+saMessage         :: SchematronAssert * Description [UNI]   MEANING "The message to display when the test evaluates to false (i.e. a violation of the business rule)"
+
+ENDCONTEXT

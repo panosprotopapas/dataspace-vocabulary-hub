@@ -1,0 +1,409 @@
+CONTEXT "SemanticTreehouse"
+
+VIEW "ElementNoView"    : Element ENDVIEW
+
+VIEW "Message" : Message DEFAULT  
+  { name    : elmName
+  , txt4    : TXT " ("
+  , spec    : rootNode~;isVersionOf;specName
+  , txt5    : TXT " v"
+  , ver     : rootNode~;versionId
+  , txt6    : TXT ")"
+  } ENDVIEW
+
+VIEW "ElementDefault" : Element DEFAULT 
+  { name : elmName 
+  } ENDVIEW
+
+VIEW "ElementHeader"  : Element
+  { name      : elmName
+  , label     : elmLabel
+  , isAttribute : elmIsAttribute
+  , versionId : elmIsPartOf;rootNode~;versionId
+  , locked    : elmIsLocked
+  , visible   : elmIsVisible
+  , previous  : elmHasPred
+  , next      : elmHasPred~
+  } ENDVIEW
+
+VIEW "ElementPath" : Element
+  { path     : TXT "custom query for element path"
+  } ENDVIEW
+
+VIEW "ElementPathWithoutNs" : Element
+  { path     : TXT "custom query for element path"
+  } ENDVIEW
+
+API "Element" FOR "User" : I[Element] <ElementHeader> BOX <TABS>
+  [ "Name"            : elmName
+  , "Label"           : elmLabel
+  , "namespace"       : elmNamespace
+  , "isAttribute"     : elmIsAttribute
+  , "Semantics"       : I <ElementNoView> BOX
+    [ "Definition"    : elmDefinition
+    , "propertyUri"   : elmPropertyUri
+    , "classUri"      : elmClassUri
+    , "baseDatatypeUri" : elmBaseDatatypeUri
+    , "jsonPointer"   : elmJsonPointer
+    , "Allowed values": elmAllowedValues
+    , "Example values": elmExampleValue
+    , "Fixed value"   : elmFixedValue
+    , "Restrictions"  : elmRestriction
+    , "minInclusive"  : elmMinInclusive
+    , "maxInclusive"  : elmMaxInclusive
+    , "minExclusive"  : elmMinExclusive
+    , "maxExclusive"  : elmMaxExclusive
+    , "totalDigits"   : elmTotalDigits
+    , "fractionDigits": elmFractionDigits
+    , "minLength"     : elmMinLength
+    , "maxLength"     : elmMaxLength
+    , "exactLength"   : elmExactLength
+    , "textPattern"   : elmTextPattern
+
+    , "Codelist(s)"   : elmCodelist
+    , "Business rules": elmBR <BusinessRule>
+    , "RefTo"         : elmRefTo
+    , "gdprFlag"      : elmGDPRFlag
+    , "gdprNote"      : elmGDPRNote <NoteMD>
+    ]
+  , "metaData"        : aboutElement~;artefactMetadata BOX
+    [ "key"           : key
+    , "value"         : value
+    , "label"         : type;label
+    , "description"   : type;description
+    , "seqNr"         : type;seqNr
+    ]
+  , "Usage notes"     : elmNote <NoteMD>
+  , "xpath"           : elmXPath
+  , "examples"     : elmExampleObject BOX <FORM>
+    [ "label"         : exampleObjectName
+    , "content"       : content <XMLCode>
+    , "syntaxName"    : syntax;name
+    ]
+  , "messageMappings" : mappingFor~ BOX
+    [ "targetMessageLocal"  : targetMessageLocal BOX
+      [ "specVersion" : rootNode~ <SpecVersionDefault>
+      ]
+    ]
+  , "mapping"         : srcOfMapping~ BOX
+    [ "tgtMessage"    : partOfMessageMapping;targetMessageLocal
+    , "tgtElement"    : tgtOfMappingLocal <ElementPath>
+    , "annotation"    : hasAnnotation BOX
+      [ "description" : description ]
+    ]
+  , "artefact"        : aboutElement[Artefact*Element]~ BOX <RAW form>
+    [ "issues"        : issueAbout~ BOX <TABLE sortable sortBy="_35_" order="desc"> -- insert transclosure * for elmHasPred and propertyPred
+      [ "#"           : iid
+      , "Issue"       : I
+      , "Submitter"   : submitter
+      , "IsOpen"      : isOpen
+      , "Submitted"   : dateCreated
+      , "Labels"      : issueLabel
+      ]
+    ]
+  , "review"             : aboutElement[Artefact*Element]~ BOX
+    [ "posts"           : dpAbout[DiscussionPost*Artefact]~ cRud BOX
+      [ "date"          : dpDateCreated
+      , "by"            : dpSubmitter
+      , "comment"       : dpContent
+      , "replies"       : dpReplyOf~ BOX
+        [ "date"        : dpDateCreated
+        , "by"          : dpSubmitter
+        , "comment"     : dpContent
+        ]
+      , "closed"        : dpClosed
+      ]
+    ]
+  ]
+
+INTERFACE "Edit element" FOR Beheerder : I[Element] cRud <ElementHeader> BOX <TABS rememberActiveTab="edit-element">
+  [ "Element"                 : I[Element] BOX <FORM>
+    [ "Label"                 : elmLabel          cRUd
+    , "Element name"          : elmName           cRUd
+    , "Namespace"             : elmNamespace      cRud -- is automatically set using elmIsPartOf
+    , "Definition"            : elmDefinition     cRUd
+    , "Min multiplicity"      : elmMultMin        cRUd
+    , "Max multiplicity"      : elmMultMax        cRUd
+    , "Property link"         : elmPropertyUri    cRUd
+    , "Type (target class)"   : I                 cRUd BOX <OntologyClassPicker>
+      [ "uri"                 : elmClassUri       cRUd
+      , "ontologies"          : elmIsPartOf;rootNode~;usesDefinitionsFrom cRUd
+      ]
+    , "Base datatype"         : elmBaseDatatypeUri cRUd
+    , "Sub elements"          : elmIsSubOf~       cRuD BOX <TABLE sortable sortBy="Seq_32_nr" order="asc">
+      [ "Visible"             : elmIsVisible      cRUd
+      , "Seq nr"              : elmSeqNr          cRUd
+      , "Min"                 : elmMultMin        cRUd
+      , "Max"                 : elmMultMax        cRUd
+      , "Name"                : elmName           cRUd
+      , "Is attribute"        : elmIsAttribute    cRUd
+      ]
+    , "Allow additional properties" : elmAllowAdditionalProperties cRUd
+    ]
+  , "Constraints"             : I[Element] BOX <FORM>
+    [ "Example value"         : elmExampleValue   cRUd
+    , "Allowed values"        : elmAllowedValues  cRUd
+    , "Codelists"             : elmCodelist       cRUd
+    , "Business rules"        : elmBR             CRUd <BRID> BOX <TABLE>
+      [ "Id"                  : I                 cRud <BRID> -- BRs can be locked, so don't allow edit here
+      , "Description"         : brNatLang         cRud -- BRs can be locked, so don't allow edit here
+      , "Flag"                : brFlag            cRud -- BRs can be locked, so don't allow edit here
+      ]
+    , "Fixed value"           : elmFixedValue     cRUd
+    , "Min inclusive value"   : elmMinInclusive   cRUd
+    , "Max inclusive value"   : elmMaxInclusive   cRUd
+    , "Min exclusive value"   : elmMinExclusive   cRUd
+    , "Max exclusive value"   : elmMaxExclusive   cRUd
+    , "Max total digits"      : elmTotalDigits    cRUd
+    , "Max fraction digits"   : elmFractionDigits cRUd
+    , "Min length"            : elmMinLength      cRUd
+    , "Max length"            : elmMaxLength      cRUd
+    , "Exact length"          : elmExactLength    cRUd
+    , "Text Pattern"          : elmTextPattern    cRUd
+    , "Other restrictions (free text)" : elmRestriction cRUd
+    ]
+  , "Metadata"                : aboutElement~     cRud BOX <RAW form>
+    [ "List"                  : artefactMetadata  CRuD BOX <TABLE sortable sortBy="Field" order="asc">
+      [ "Field"               : I cRud BOX <SELECT>
+        [ "selectFrom"        : artefactMetadata~;artefactProject;project[MetadataType*Project]~ cRud <MetadataType>  -- population from which the user can make a selection.
+        , "setRelation"       : type              cRUd    -- If the relation is [UNI], a newly selected object will replace the existing population.
+        , "emptyOption"       : TXT "- Type -"            -- Text that shows when nothing is selected yet.
+        , "noOptionsTxt"      : TXT "No project metadata types defined to select from" -- Text shown when there are no options to select
+        ]
+      , "Value"               : value             cRUd
+      ]
+    ]
+  , "Usage notes"             : I[Element] BOX <FORM>
+    [ "GDPR flag"             : elmGDPRFlag       cRUd
+    , "GDPR note"             : elmGDPRNote       cRUd <NoteMD>
+    , "Usage notes"           : elmNote           cRUd <NoteMD>
+    ]
+  , "Code"                    : I[Element] BOX <FORM>
+    [ "Examples"              : elmExampleObject  CRuD BOX <FORM>
+      [ "Name"                : exampleObjectName cRUd
+      , "Syntax binding"      : I                 cRud BOX <SELECT>
+        [ "selectFrom"        : elmExampleObject~;elmIsPartOf;rootNode~;bindingFor~ cRud <SyntaxBinding> -- population from which the user can make a selection.
+        , "setRelation"       : syntax            cRUd                  -- If the relation is [UNI], a newly selected object will replace the existing population.
+        , "emptyOption"       : TXT "- Select related syntax binding -" -- Text that shows when nothing is selected yet.
+        , "noOptionsTxt"      : TXT "No syntax bindings configured for this message model version"   -- Text shown when there are no options to select
+        ]
+      , "Content"             : content cRUd <XMLCode>
+      ]
+    ]
+  , "Mappings"                : srcOfMapping~ CRuD BOX <FORM>
+    [ "Part of mapping"       : I                  cRud BOX <SELECT>
+        [ "selectFrom"        : srcOfMapping;elmIsPartOf;mappingFor~ cRud <MessageMappingDefault>  -- population from which the user can make a selection.
+        , "setRelation"       : partOfMessageMapping               cRUd -- If the relation is [UNI], a newly selected object will replace the existing population.
+        , "emptyOption"       : TXT "- Select message mapping -"        -- Text that shows when nothing is selected yet.
+        , "noOptionsTxt"      : TXT "No message mappings configured"    -- Text shown when there are no options to select
+        ]
+    , "Target element"        : I                  cRud BOX <SELECT>
+        [ -- WARNING! We have a custom query in place to improve the performance of getting the data for 'selectFrom'. Also update the custom query.
+          "selectFrom"        : partOfMessageMapping;targetMessageLocal;elmIsPartOf~ cRud <ElementPath>  -- population from which the user can make a selection.
+        , "setRelation"       : tgtOfMappingLocal                  cRUd -- If the relation is [UNI], a newly selected object will replace the existing population.
+        , "emptyOption"       : TXT "- Select element -"           -- Text that shows when nothing is selected yet.
+        , "noOptionsTxt"      : TXT "No elements to select from in target message"   -- Text shown when there are no options to select
+        ]
+    , "Mapping annotations"   : hasAnnotation CRuD BOX <FORM>
+        [ "Description"       : description cRUd ]
+    ]
+  , "Development"             : aboutElement[Artefact*Element]~ INTERFACE "Edit artefact"
+  , "Techn. details"          : I[Element] BOX <FORM>
+    [ "Note"                  : TXT "Changes here can have side affects. Edit with care!"
+    , "Artefact"              : aboutElement~     cRud <ArtefactNoView>
+    , "Json pointer"          : elmJsonPointer    cRUd
+    , "Part of message"       : elmIsPartOf       cRud
+    , "Parent element"        : elmIsSubOf        cRud
+    , "Sequence number"       : elmSeqNr          cRUd
+    , "Is visible"            : elmIsVisible      cRud
+    , "Is attribute"          : elmIsAttribute    cRud
+    , "Is reference"          : elmIsRef          cRud
+    , "Ref element to"        : elmRefTo          cRUd
+    -- , "Predecessor"           : elmHasPred        cRUd -- don't include this one for performance reasons; it will query all elements
+    , "Copy is processed"     : cpFromPredProcessed cRUd
+    , "Locked"                : elmIsLocked       cRUd
+    ]
+  ]
+
+-- Tiny API to move element (change parent)
+-- Needed because we cannot allow update it in the "Edit element" interface above,
+-- because that would delete, then add, which would delete the entire subtree
+-- due to some cleanup rules.
+API "MoveElement" FOR "Beheerder" : I[Element] BOX
+  [
+    "elmIsSubOf"              : elmIsSubOf        cRUd
+  ]
+
+INTERFACE "TreeView" FOR "User" : I[Element] <ElementNoView> BOX []
+
+-- Interface labels must match 'UpdateTree' interface
+API "TreeViewTree" FOR "User" : I[Element];elmIsPartOf;elmIsPartOf~;elmIsVisible BOX
+  [ "id"         : I[Element]
+  , "min"        : elmMultMin
+  , "max"        : elmMultMax
+  , "ns"         : elmNamespace
+  , "propertyUri": elmPropertyUri
+  , "classUri"   : elmClassUri
+  , "name"       : elmName
+  , "label"      : elmLabel
+  , "seqNr"      : elmSeqNr
+  , "attr"       : elmIsAttribute
+  , "isRef"      : elmIsRef
+  , "refTo"      : elmRefTo
+  , "gdprFlag"   : elmGDPRFlag
+  
+  -- Following 2 values overwritten by optimized sql: backend/src/bootstrap/sql/Interface-TreeViewTree.sql
+  , "numOpenIssues" : elmMultMin 
+  , "numOpenDiscussionPosts" : elmMultMin 
+  
+  , "locked"     : elmIsLocked
+  , "parent"     : elmIsSubOf
+  , "mapping"    : mappingFor~;targetMessageLocal <ElementNoView> -- concatenated elementids in optimized query
+  , "visible"    : elmIsVisible
+  , "labels"     : aboutElement~;artefactLabel
+  , "msgInfo"    : I[Message] BOX
+    [ "project"      : rootNode~;isVersionOf;specProject
+    , "modelName"    : rootNode~;isVersionOf;specName
+    , "modelId"      : rootNode~;isVersionOf
+    , "versionId"    : rootNode~;versionId
+    , "messageModelVersion" : rootNode~
+    , "locked"       : elmIsLocked
+    , "previous"     : elmHasPred
+    , "next"         : elmHasPred~
+    , "namespaces"   : nsMessage~ BOX
+      [ "prefix"     : nsAbbr
+      , "uri"        : nsURI
+      ]
+    , "messageMappings" : mappingFor~ BOX
+      [ "targetMessage" : targetMessageLocal BOX
+        [ "name"        : elmName ]
+      ]
+    , "usesDefinitionsFrom" : rootNode~;usesDefinitionsFrom BOX
+      [ "id"            : I[OntologyVersion]
+      , "versionId"     : versionId
+      , "isVersionOf"   : isVersionOf BOX
+        [ "id"            : I[Specification]
+        , "specName"    : specName
+        ]
+      ]
+    ]
+  ]
+
+-- Interface labels must match regular 'TreeViewTree' interface
+API "UpdateTree" FOR "Beheerder" : I[Element];(I-elmIsLocked) BOX
+  [ "id"                : I[Element]          cRud
+  , "name"              : elmName             cRUd
+  , "label"             : elmLabel            cRUd
+  , "ns"                : elmNamespace        cRUd
+  , "propertyUri"       : elmPropertyUri      cRUd
+  , "classUri"          : elmClassUri         cRUd
+  , "baseDatatypeUri"   : elmBaseDatatypeUri  cRUd
+  , "jsonPointer"       : elmJsonPointer      cRUd
+  , "min"               : elmMultMin          cRUd
+  , "max"               : elmMultMax          cRUd
+  , "seqNr"             : elmSeqNr            cRUd
+  , "attr"              : elmIsAttribute      cRUd
+  , "isRef"             : elmIsRef            cRUd
+  , "refTo"             : elmRefTo            cRUd
+  , "gdprFlag"          : elmGDPRFlag         cRUd
+  , "locked"            : elmIsLocked         cRUd
+  , "parent"            : elmIsSubOf          cRUd
+  , "visible"           : elmIsVisible        cRUd
+  , "children"          : elmIsSubOf~         CRUd BOX
+    [ "id"              : I[Element]          cRud
+    , "name"            : elmName             cRUd
+    , "label"           : elmLabel            cRUd
+    , "definition"      : elmDefinition       cRUd
+    , "ns"              : elmNamespace        cRUd
+    , "propertyUri"     : elmPropertyUri      cRUd
+    , "classUri"        : elmClassUri         cRUd
+    , "baseDatatypeUri" : elmBaseDatatypeUri  cRUd
+    , "jsonPointer"     : elmJsonPointer      cRUd
+    , "min"             : elmMultMin          cRUd
+    , "max"             : elmMultMax          cRUd
+    , "seqNr"           : elmSeqNr            cRUd
+    , "isAttribute"     : elmIsAttribute      cRUd
+    , "visible"         : elmIsVisible        cRUd
+    , "businessRule"    : elmBR               cRUd
+    , "restriction"     : elmRestriction      cRUd
+    , "codelist"        : elmCodelist         cRUd
+    , "allowedValue"    : elmAllowedValues    cRUd
+    , "fixedValue"      : elmFixedValue       cRUd
+    , "minInclusive"    : elmMinInclusive     cRUd
+    , "maxInclusive"    : elmMaxInclusive     cRUd
+    , "minExclusive"    : elmMinExclusive     cRUd
+    , "maxExclusive"    : elmMaxExclusive     cRUd
+    , "totalDigits"     : elmTotalDigits      cRUd
+    , "fractionDigits"  : elmFractionDigits   cRUd
+    , "minLength"       : elmMinLength        cRUd
+    , "maxLength"       : elmMaxLength        cRUd
+    , "exactLength"     : elmExactLength      cRUd
+    , "textPattern"     : elmTextPattern      cRUd
+    , "exampleValue"    : elmExampleValue     cRUd
+    , "note"            : elmNote             cRUd
+    , "gdprFlag"        : elmGDPRFlag         cRUd
+    , "gdprNote"        : elmGDPRNote         cRUd
+    ]
+  ]
+
+API "MessageSpecificationData" FOR SYSTEM : I[Element];elmIsPartOf BOX
+    [ "modelVersion": rootNode~ BOX
+        [ "name"    : isVersionOf;specName
+        , "version" : versionId
+        , "status"  : versionStatus
+        , "project" : isVersionOf;specProject BOX
+          [ "name"  : projectName
+          , "metadataTypes" : project[MetadataType*Project]~ BOX
+            [ "key"         : key
+            , "label"       : label
+            , "description" : description
+            ]
+          ]
+        , "prefLanguage" : prefLanguage
+        ]
+    , "namespace" : elmNamespace
+    , "namespaces"  : nsMessage~ BOX
+        [ "prefix"  : nsAbbr
+        , "uri"     : nsURI
+        ]
+    -- !NOTE there is an optimized query defined for the subinterface "elements" below
+    , "elements"    : elmIsPartOf~ BOX -- includes root element (Message)
+        [ "namespace"   : elmNamespace
+        , "name"        : elmName
+        , "label"       : elmLabel
+        , "parent"      : elmIsSubOf
+        , "path"        : I <ElementPath>
+        , "pathWithoutNs" : I <ElementPathWithoutNs> -- optimized using recursive query in Ifc-MessageSpecificationData-elements.sql
+        , "isVisible"   : elmIsVisible
+        , "definition"  : elmDefinition
+        , "min"         : elmMultMin
+        , "max"         : elmMultMax
+        , "seqNr"       : elmSeqNr
+        , "isAttribute" : elmIsAttribute
+        , "propertyUri" : elmPropertyUri
+        , "classUri"    : elmClassUri
+        , "baseDatatypeUri" : elmBaseDatatypeUri
+        , "jsonPointer" : elmJsonPointer
+        , "restriction" : elmRestriction
+        , "allowedValues" : elmAllowedValues
+        , "fixedValue"  : elmFixedValue
+        , "minInclusive" : elmMinInclusive
+        , "maxInclusive" : elmMaxInclusive
+        , "minExclusive" : elmMinExclusive
+        , "maxExclusive" : elmMaxExclusive
+        , "totalDigits"    : elmTotalDigits
+        , "fractionDigits" : elmFractionDigits
+        , "minLength"  : elmMinLength
+        , "maxLength"  : elmMaxLength
+        , "exactLength"    : elmExactLength
+        , "textPattern"    : elmTextPattern
+        , "exampleValue": elmExampleValue
+        , "usageNote"   : elmNote
+        , "allowAdditionalProperties" : elmAllowAdditionalProperties
+        ]
+    , "ontologies"  : rootNode~;usesDefinitionsFrom BOX
+        [ "content" : content ]
+    , "jsonSchemas" : rootNode~;usesJsonSchemaDefinitionsFrom
+    ]
+
+ENDCONTEXT

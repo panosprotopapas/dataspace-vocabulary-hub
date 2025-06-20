@@ -1,0 +1,55 @@
+CONTEXT "SemanticTreehouse"
+
+INTERFACE "List all projects" FOR "Administrator" : "_SESSION";V[SESSION*Project] CRuD BOX <TABLE sortable sortBy="Order" order="asc">
+  [ "Project"     : I               cRud
+  , "Order"       : projectSeqNr    cRUd
+  , "Name"        : projectName     cRUd
+  , "Is public"   : projectIsPublic cRUd
+  , "Group"       : projectGroup    cRud
+  , "Account"     : projectAccount  cRud
+  ]
+
+INTERFACE "List all specifications" FOR "Administrator": "_SESSION"[SESSION] cRud BOX <TABS>
+  [ "Message models"      : V[SESSION*MessageModel] BOX <TABLE sortable sortBy="Project" order="asc">
+    [ "Message model"     : I
+    , "Specification id"  : specId
+    , "Project"           : specProject
+    ]
+  , "Ontology models"     : V[SESSION*Ontology] BOX <TABLE sortable sortBy="Project" order="asc">
+    [ "Ontology model"    : I
+    , "Specification id"  : specId
+    , "Project"           : specProject
+    ]
+  , "Technical standards" : V[SESSION*TechnicalStandard] BOX <TABLE sortable sortBy="Project" order="asc">
+    [ "Standard"          : I
+    , "Specification id"  : specId
+    , "Project"           : specProject
+    ]
+  , "External specs"      : V[SESSION*ExternalSpecification] BOX <TABLE sortable sortBy="Project" order="asc">
+    [ "Specification"     : I
+    , "Specification id"  : specId
+    , "Project"           : specProject
+    ]
+  , "Taxonomies"          : V[SESSION*Taxonomy] BOX <TABLE sortable sortBy="Project" order="asc">
+    [ "Specification"     : I
+    , "Specification id"  : specId
+    , "Project"           : specProject
+    ]
+  , "Json Schema specs"   : V[SESSION*JsonSchemaSpecification] BOX <TABLE sortable sortBy="Project" order="asc">
+    [ "Specification"     : I
+    , "Specification id"  : specId
+    , "Project"           : specProject
+    ]
+  ]
+
+INTERFACE "List all uploads" FOR "Administrator": "_SESSION";V[SESSION*FileObject] BOX <TABLE sortable sortBy="Filepath" order="asc">
+  [ "Filepath"            : filePath          cRud
+  , "File object"         : I
+  ]
+
+INTERFACE "List all roles" FOR "Administrator": "_SESSION";V[SESSION*Role] CRuD BOX <TABLE sortable sortBy="Role" order="asc">
+  [ "Role" : I
+  , "Label" : label     cRUd
+  ]
+
+ENDCONTEXT

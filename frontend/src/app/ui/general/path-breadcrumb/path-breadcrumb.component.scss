@@ -1,0 +1,44 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-row(5px, 0, $center-y: true);
+  flex-wrap: wrap;
+
+  > *:not(:last-child),
+  *:first-child:last-child // only 1 item
+  {
+    color: var(--text-secondary);
+  }
+
+  .pi {
+    font-size: 11px;
+  }
+
+  .clickable {
+    color: var(--primary-color-800);
+    cursor: pointer;
+    &:hover {
+      color: var(--primary-color-900);
+    }
+  }
+
+  &:not(:hover) {
+    .copy-btn {
+      visibility: hidden;
+    }
+  }
+
+  .copy-btn {
+    cursor: pointer;
+
+    i.pi {
+      font-size: 18px;
+    }
+
+    &:hover {
+      i.pi {
+        color: black;
+      }
+    }
+  }
+}

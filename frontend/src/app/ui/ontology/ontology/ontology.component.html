@@ -1,0 +1,191 @@
+@if (!ontology) {
+    <div class="spinner"></div>
+}
+
+@if (ontology) {
+    <app-spec-header [specification]="ontology" specType="Ontology">
+        <app-ifcs-dropdown more size="small" [resource]="ontology"></app-ifcs-dropdown>
+    </app-spec-header>
+
+    <p-table
+        [value]="getVersions(ontology)"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        class="versions"
+    >
+        <ng-template pTemplate="header">
+            <tr>
+                <th i18n>Version</th>
+                <th i18n></th>
+                <th i18n>Publication date</th>
+                <th i18n>Documentation</th>
+                <th i18n>See also</th>
+                <th></th>
+            </tr>
+        </ng-template>
+
+        <ng-template
+            pTemplate="body"
+            [appTypedTableRow]="ontology.Versions"
+            let-version
+            let-rowIndex="rowIndex"
+        >
+            <tr
+                [class.deprecated]="specHelper.isDeprecated(version.Status)"
+                [class.not-published]="!version.Published"
+            >
+                <td>
+                    <div class="version-cell">
+                        <span>
+                            {{ version._label_ }}
+                        </span>
+
+                        <span class="status">
+                            {{ version.Status }}
+                        </span>
+                    </div>
+                </td>
+
+                <td>
+                    <div class="actions">
+                        <a
+                            [href]="
+                                'api/v1/specification/ontology/' +
+                                ontology._id_ +
+                                '/version/' +
+                                version._id_ +
+                                '/webvowl'
+                            "
+                            i18n-label
+                            label="Graph view"
+                            target="_blank"
+                            pButton
+                            class="p-button-rounded"
+                        >
+                        </a>
+
+                        <a
+                            [routerLink]="['/ontology/treeview', version._id_]"
+                            i18n-label
+                            label="Tree view"
+                            pButton
+                            class="p-button-rounded"
+                        >
+                        </a>
+
+                        <a
+                            [href]="
+                                'api/v1/specification/ontology/' +
+                                ontology._id_ +
+                                '/version/' +
+                                version._id_ +
+                                '?format=ttl'
+                            "
+                            i18n-label
+                            label="Export ttl"
+                            target="_blank"
+                            pButton
+                            class="p-button-rounded p-button-outlined"
+                        >
+                        </a>
+                    </div>
+                </td>
+
+                <td>{{ version.Publication_32_date }}</td>
+
+                <td>
+                    <div class="documentation">
+                        @for (doc of version.Documentation; track doc) {
+                            <app-file-object-view [fileObject]="doc" />
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <div class="see-also">
+                        @for (also of version.See_32_also; track also) {
+                            <a appSpecOverviewLink [specVersion]="also._view_">
+                                {{ also._view_.specName }}
+                                @if (also._view_.versionId !== null) {
+                                    <span>v{{ also._view_.versionId }}</span>
+                                }
+                            </a>
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <app-ifcs-dropdown size="small" [resource]="version"></app-ifcs-dropdown>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+    <p-tabView>
+        <!-- Related docs -->
+        @if (ontology.More.Related_32_documents.length) {
+            <p-tabPanel i18n-header header="Related documents">
+                <app-spec-related-documents [spec]="ontology" />
+            </p-tabPanel>
+        }
+
+        <!-- Release notes -->
+        <p-tabPanel i18n-header header="Release notes">
+            <p-accordion [activeIndex]="0">
+                @for (version of getVersions(ontology); track version) {
+                    @if (version.Release_32_notes) {
+                        <p-accordionTab
+                            [header]="version.Version_32_id"
+                            class="description user-text"
+                        >
+                            @if (version.Release_32_notes) {
+                                <div [appMarkdown]="version.Release_32_notes"></div>
+                            }
+                        </p-accordionTab>
+                    }
+                }
+            </p-accordion>
+        </p-tabPanel>
+
+        <!-- Used by -->
+        @if (ontology.More.Used_32_by.length) {
+            <p-tabPanel i18n-header header="Used by">
+                <table>
+                    <thead>
+                        <th i18n>Project</th>
+                        <th i18n>Message model</th>
+                    </thead>
+
+                    <tbody>
+                        @for (usedBy of ontology.More.Used_32_by; track usedBy) {
+                            <tr>
+                                <td>
+                                    <a [routerLink]="['/project', usedBy.Project._id_]">
+                                        {{ usedBy.Project._label_ }}
+                                    </a>
+                                </td>
+
+                                <td>
+                                    <a
+                                        [routerLink]="[
+                                            '/message-model',
+                                            usedBy.Message_32_model._id_,
+                                        ]"
+                                    >
+                                        {{ usedBy.Message_32_model._label_ }}
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </p-tabPanel>
+        }
+
+        <!-- Acknowledgements -->
+        @if (specHelper.hasAcknowledgements(ontology)) {
+            <p-tabPanel i18n-header header="Acknowledgements">
+                <app-spec-acknowledgements [spec]="ontology"></app-spec-acknowledgements>
+            </p-tabPanel>
+        }
+    </p-tabView>
+}

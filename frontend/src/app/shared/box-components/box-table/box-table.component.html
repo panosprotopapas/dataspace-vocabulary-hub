@@ -1,0 +1,84 @@
+<!-- 
+We need an array function here to shallow clone the array every time, otherwise prime-table
+fails to detect changes to the array, like new rows. Currently it is filterNullish(data),
+but can also be done with data.slice()
+ -->
+<p-table [value]="filterNullish(data)" #primengTable>
+    <ng-template pTemplate="header">
+        <tr>
+            <ng-container
+                *ngTemplateOutlet="headers || defaultHeaderTemplate; context: { $implicit: data }"
+            ></ng-container>
+            <th>
+                @if (canCreate()) {
+                    <span
+                        class="pi pi-fw pi-plus"
+                        pTooltip="Add"
+                        tooltipPosition="left"
+                        style="color: green; cursor: pointer"
+                        (click)="createItem()"
+                    ></span>
+                }
+            </th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-data>
+        <tr style="vertical-align: top">
+            <ng-container
+                *ngTemplateOutlet="rows || defaultRowTemplate; context: { $implicit: data }"
+            ></ng-container>
+            <td>
+                @if (canUpdate()) {
+                    <span
+                        class="pi pi-fw pi-minus"
+                        (click)="removeItem(data)"
+                        pTooltip="Remove"
+                        tooltipPosition="left"
+                        style="color: red; padding-bottom: 9px; cursor: pointer"
+                    ></span>
+                }
+                @if (canDelete()) {
+                    <span
+                        class="pi pi-fw pi-trash"
+                        pTooltip="Delete"
+                        tooltipPosition="left"
+                        style="color: red; cursor: pointer"
+                        (click)="deleteItem(data)"
+                    ></span>
+                }
+            </td>
+        </tr>
+    </ng-template>
+</p-table>
+
+@if (canUpdate() && (dropdownMenuObjects$ | async); as dropdownMenuObjects) {
+    <p-dropdown
+        [options]="dropdownMenuObjects"
+        [formControl]="newItemControl"
+        optionLabel="_label_"
+        [filter]="true"
+        filterBy="_label_"
+        [showClear]="false"
+        [placeholder]="placeholder"
+        (onChange)="addItem()"
+        appendTo="body"
+    >
+    </p-dropdown>
+} @else {
+    @if (canUpdate()) {
+        <p-dropdown [options]="[]" [showClear]="false" [placeholder]="placeholder" appendTo="body">
+        </p-dropdown>
+    }
+}
+
+<ng-template #defaultHeaderTemplate let-data>
+    @for (header of data[0] | keyvalue; track header) {
+        <th>{{ header.key }}</th>
+    }
+</ng-template>
+
+<ng-template #defaultRowTemplate let-row>
+    @for (row of row | keyvalue; track row) {
+        <td>{{ row.value }}</td>
+    }
+</ng-template>

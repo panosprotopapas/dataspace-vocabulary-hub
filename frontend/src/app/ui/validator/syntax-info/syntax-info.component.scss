@@ -1,0 +1,13 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(15px);
+}
+
+.form-group {
+  @include flex-col;
+}
+
+.schematrons {
+  @include flex-col;
+}

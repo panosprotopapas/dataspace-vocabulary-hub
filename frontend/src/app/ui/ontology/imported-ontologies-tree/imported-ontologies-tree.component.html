@@ -1,0 +1,33 @@
+<div class="header">
+    <div class="label">Linked ontologies (beta)</div>
+
+    <div class="buttons">
+        <app-pane-draggable-handle />
+
+        <button
+            type="button"
+            pButton
+            class="close-btn p-button-rounded p-button-text p-button-icon-only p-button-sm"
+            icon="pi pi-times-circle"
+            (click)="closeClicked.emit()"
+        ></button>
+    </div>
+</div>
+
+<div class="body">
+    @for (classDTO of classDTOs(); track classDTO.uri) {
+        <app-class-tree-item
+            [classDTO]="classDTO"
+            [options]="options"
+            [showList]="true"
+            mode="explore"
+            (selectPropertyEmitter)="selectProperty($event)"
+        ></app-class-tree-item>
+    } @empty {
+        <p class="explanation" i18n>
+            Select an element from the primary tree to explore the class in the linked ontology
+        </p>
+    }
+</div>
+
+<app-h-drag-btn (dragChange)="onDragChange($event)"></app-h-drag-btn>

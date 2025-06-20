@@ -1,0 +1,34 @@
+CONTEXT "SemanticTreehouse"
+
+CONCEPT Project ""
+  VIEW "ProjectName"  : Project DEFAULT {label : projectName} ENDVIEW
+
+CONCEPT ProjectName ""
+  REPRESENT ProjectName TYPE ALPHANUMERIC
+  CLASSIFY ProjectName ISA Name
+
+RELATION projectName[Project*ProjectName] [UNI,TOT]
+RELATION projectSeqNr[Project*SeqNr] [UNI]
+  REPRESENT SeqNr TYPE INTEGER
+
+RELATION projectIsPublic[Project*Project] [PROP]
+
+-- Default population
+POPULATION projectName[Project*ProjectName] CONTAINS [ ("default", "Default project") ]
+
+-- Project ownership
+RELATION projectAccount[Project*Account] [UNI] MEANING "The project is owned by an account"
+RELATION projectGroup[Project*Group] [UNI] MEANING "The project is owned by a group"
+
+-- Project membership
+CONCEPT ProjectMembership "An account can be member of a certain project"
+
+RELATION project[ProjectMembership*Project] [UNI,TOT]
+RELATION account[ProjectMembership*Account] [UNI,TOT]
+RELATION role[ProjectMembership*Role] [UNI,TOT]
+  DEFAULT TGT VALUE "User"
+RELATION tsAdded[ProjectMembership*DateTime] [UNI,TOT]
+  DEFAULT TGT EVALPHP "date(DATE_ISO8601)"
+RELATION expirationDate[ProjectMembership*Date] [UNI]
+
+ENDCONTEXT

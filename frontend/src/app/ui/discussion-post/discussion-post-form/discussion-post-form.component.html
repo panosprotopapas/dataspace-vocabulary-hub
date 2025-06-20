@@ -1,0 +1,20 @@
+@if (title) {
+    <h4 i18n>New review comment</h4>
+}
+
+<app-ckeditor class="ckeditor" [(value)]="body"></app-ckeditor>
+
+@if (!loading) {
+    <button
+        type="button"
+        pButton
+        i18n-label
+        label="Submit"
+        class="p-button-rounded"
+        (click)="submitIssue()"
+    ></button>
+}
+
+@if (loading) {
+    <div class="spinner"></div>
+}

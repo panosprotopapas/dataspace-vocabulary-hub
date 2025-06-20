@@ -1,0 +1,87 @@
+@if (!authService.loggedIn()) {
+    <a [routerLink]="['/login']" class="login">
+        <i class="pi pi-fw pi-sign-in"></i>
+        <ng-container i18n>Log in</ng-container>
+    </a>
+}
+
+<!-- Account -->
+@if (authService.loggedIn()) {
+    <div class="account" (click)="dropdown.toggle($event)">
+        <i class="pi pi-fw pi-user"></i>
+
+        <span>
+            {{ authService.account().email }}
+        </span>
+
+        <app-dropdown class="dropdown" #dropdown>
+            <a [routerLink]="['/my-account']">
+                <i class="pi pi-fw pi-user"></i>
+                <ng-container i18n>My account</ng-container>
+            </a>
+
+            <a [routerLink]="['/my-settings']">
+                <i class="pi pi-fw pi-cog"></i>
+                <ng-container i18n>Notification settings</ng-container>
+            </a>
+
+            <a [routerLink]="['/logout']" (click)="logout()">
+                <i class="pi pi-fw pi-sign-out"></i>
+                <ng-container i18n>Log out</ng-container>
+            </a>
+
+            <hr />
+
+            @for (role of authService.roles(); track role) {
+                <div class="role" (click)="toggleRole(role); $event.stopPropagation()">
+                    @if (!loadingRoleIds.includes(role.id)) {
+                        <input type="checkbox" [checked]="role.active" />
+                    }
+
+                    @if (loadingRoleIds.includes(role.id)) {
+                        <div class="spinner"></div>
+                    }
+
+                    <div class="label">{{ role.label }}</div>
+                </div>
+            }
+        </app-dropdown>
+    </div>
+}
+
+<!-- 
+<div class="notifications" #notificationElem>
+    <button type="button" (click)="notificationsDropdown.toggle($event, notificationElem)">
+        <i class="pi pi-fw pi-bell"></i>
+
+        <div class="badge">99</div>
+    </button>
+
+    <p-overlayPanel #notificationsDropdown>
+        <ng-template pTemplate>
+            <div class="notifications-dropdown">
+                <div
+                    *ngFor="let notification of notifications"
+                    class="notification"
+                    [class.highlight]="notification.highlight"
+                    [class.read]="notification.read"
+                >
+                    <div class="top-row">
+                        <div class="type">{{ notification.type }}</div>
+
+                        <div class="date">{{ notification.date }}</div>
+                    </div>
+
+                    <div class="title" [appMarkdown]="notification.title"></div>
+
+                    <div
+                        class="body"
+                        *ngIf="notification.body"
+                        [appMarkdown]="notification.body"
+                    ></div>
+                </div>
+            </div>
+        </ng-template>
+    </p-overlayPanel>
+</div>
+-->

@@ -1,0 +1,137 @@
+@import "../../../../styles/abstracts";
+
+.projects {
+  @include flex-col($gap: 40px);
+  background: white;
+
+  .header-bar {
+    @include desktop {
+      @include flex-row($center-y: true);
+
+      .spacer {
+        flex: 1;
+      }
+    }
+    @include mobile {
+      @include flex-col;
+    }
+
+    .display-mode-btns {
+      .p-button:first-child {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+      .p-button:last-child {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+    }
+  }
+
+  .pill {
+    background: var(--grey-500);
+    color: white;
+    padding: 2px 7px 3px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    cursor: default;
+
+    .pi {
+      font-size: 14px;
+      position: relative;
+      top: 1px;
+    }
+  }
+
+  .collapse-project-btn {
+    cursor: pointer;
+    &:not(:hover) {
+      opacity: 0.8;
+    }
+  }
+
+  .projects-list {
+    @include flex-col($gap: 30px);
+
+    .project {
+      @include flex-col($gap: 15px);
+
+      .title-col {
+        @include flex-col($gap: 5px);
+
+        .meta {
+          @include flex-row($center-y: true);
+          .group-name {
+            color: var(--text-secondary);
+          }
+        }
+      }
+
+      .specifications {
+        @include flex-row($gap: 20px, $wrap: true);
+      }
+
+      &.collapsed {
+        .meta,
+        .specifications {
+          display: none !important;
+        }
+      }
+    }
+  }
+
+  .projects-tables {
+    @include flex-col($gap: 40px);
+
+    .project {
+      @include flex-col($gap: 15px);
+
+      .title-col {
+        @include flex-row();
+
+        h3 {
+          font-size: 18px;
+          font-weight: bold;
+        }
+
+        .meta {
+          @include flex-row($center-y: true);
+          .group-name {
+            color: var(--text-secondary);
+          }
+        }
+      }
+
+      ::ng-deep .specs {
+        td,
+        th {
+          padding-left: 5px;
+          padding-right: 5px;
+        }
+      }
+
+      &.collapsed {
+        .specifications {
+          display: none !important;
+        }
+      }
+    }
+  }
+}
+
+.create-spec-panel {
+  @include flex-col(20px);
+  max-width: 350px;
+
+  a {
+    @include flex-col($gap: 5px);
+    cursor: pointer;
+    font-weight: 500;
+
+    .description {
+      font-weight: normal;
+      color: var(--gray-500);
+    }
+  }
+}

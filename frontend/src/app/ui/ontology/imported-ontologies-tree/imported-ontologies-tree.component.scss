@@ -1,0 +1,44 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col();
+  height: 100%;
+  width: 300px;
+  border: 1px solid var(--grey-400);
+  border-radius: 5px;
+  position: relative;
+}
+
+.header {
+  @include flex-row($center-y: true);
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--grey-400);
+  min-height: 60px;
+  position: relative;
+
+  .label {
+    font-weight: bold;
+  }
+
+  .buttons {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    @include flex-row(0);
+
+    button {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+    }
+  }
+}
+
+.explanation {
+  color: var(--grey-600);
+  padding: 0 10px;
+}
+
+.body {
+  overflow-y: auto;
+}

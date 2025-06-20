@@ -1,0 +1,13 @@
+@if (this.fileObjectId) {
+    <app-edit-upload [resourceId]="this.fileObjectId" />
+}
+
+<p-fileUpload
+    #fileUpload
+    mode="basic"
+    chooseLabel="Upload new version"
+    i18n-chooseLabel
+    styleClass="p-button-rounded"
+    [multiple]="false"
+    (onSelect)="selectedNewVersion($event)"
+></p-fileUpload>

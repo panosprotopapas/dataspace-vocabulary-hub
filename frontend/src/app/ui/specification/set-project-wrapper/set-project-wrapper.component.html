@@ -1,0 +1,23 @@
+@switch (specType()) {
+    @case (SpecificationType.JsonSchema) {
+        <app-edit-json-schema-specification
+            #generatedComponent
+            (resourceLoaded)="onResourceLoaded()"
+        />
+    }
+    @case (SpecificationType.Ontology) {
+        <app-edit-ontology-model #generatedComponent (resourceLoaded)="onResourceLoaded()" />
+    }
+    @case (SpecificationType.Taxonomy) {
+        <app-edit-taxonomy #generatedComponent (resourceLoaded)="onResourceLoaded()" />
+    }
+    @case (SpecificationType.TechnicalStandard) {
+        <app-edit-technical-standard #generatedComponent (resourceLoaded)="onResourceLoaded()" />
+    }
+    @case (SpecificationType.ExternalSpecification) {
+        <app-edit-external-specification
+            #generatedComponent
+            (resourceLoaded)="onResourceLoaded()"
+        />
+    }
+}

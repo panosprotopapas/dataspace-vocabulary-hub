@@ -1,0 +1,226 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "semantic-treehouse.fullname" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "semantic-treehouse.labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      {{- include "semantic-treehouse.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "semantic-treehouse.selectorLabels" . | nindent 8 }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      volumes:
+        - name: php-config-volume
+          configMap:
+            name: {{ include "semantic-treehouse.php-config-volume" . }}
+        - name: sth-config-volume
+          configMap:
+            name: {{ include "semantic-treehouse.sth-config-volume" . }}
+      {{- if .Values.persistence.enabled }}
+        - name: data-volume
+          persistentVolumeClaim:
+      {{- if .Values.persistence.existingClaim }}
+            claimName: {{ tpl .Values.persistence.existingClaim . }}
+      {{- else }}
+            claimName: {{ include "semantic-treehouse.data-dir-pvclaim" . }}
+      {{- end }}
+      {{- end }}
+      {{- if .Values.sth.gcsEnabled }}
+        - name: google-cloud-key
+          secret:
+            secretName: {{ .Values.sth.gcsExistingSecretName | quote }}
+      {{- end }}
+      {{- if .Values.flyway.enabled }}
+      initContainers:
+      - name: flyway
+        image: "{{ .Values.flyway.image.repository }}:{{ .Values.flyway.image.tag | default .Values.image.tag | default .Chart.AppVersion }}"
+        imagePullPolicy: {{ .Values.flyway.image.pullPolicy }}
+        args:
+          - migrate
+        env:
+        - name: FLYWAY_URL
+          value: "jdbc:mariadb://{{ .Values.database.existingService }}:{{ .Values.database.port }}"
+        - name: FLYWAY_USER
+          valueFrom:
+            secretKeyRef:
+              name: {{ include "database.migrationUser.secretName" . }}
+              key: username
+        - name: FLYWAY_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: {{ include "database.migrationUser.secretName" . }}
+              key: password
+        - name: FLYWAY_SCHEMAS
+          value: {{ .Values.database.schemaName }}
+      {{- end }}
+      containers:
+        - name: semantic-treehouse
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: AMPERSAND_DEBUG_MODE
+              value: {{ .Values.sth.debugMode | quote }}
+            - name: AMPERSAND_PRODUCTION_MODE
+              value: {{ .Values.sth.productionMode | quote }}
+            - name: AMPERSAND_DBHOST
+              value: {{ printf "%s:%v" .Values.database.existingService ( .Values.database.port | int ) }}
+            - name: AMPERSAND_DBUSER
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "database.sthUser.secretName" . }}
+                  key: username
+            - name: AMPERSAND_DBPASS
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "database.sthUser.secretName" . }}
+                  key: password
+            - name: AMPERSAND_DBNAME
+              value: {{ .Values.database.schemaName | quote }}
+            - name: AMPERSAND_SERVER_URL
+              value: {{ .Values.sth.serverUrl | quote }}
+            - name: STH_ENV_NAME
+              value: {{ .Values.sth.envName | quote }}
+              {{- with .Values.xmlValidator }}
+            - name: STH_VALIDATOR_ENDPOINT
+              value: {{ .enabled | ternary .url "" | quote }}
+              {{- end }}
+              {{- with .Values.jsonValidator }}
+            - name: STH_JSON_VALIDATOR_ENDPOINT
+              value: {{ .enabled | ternary .url "" | quote }}
+              {{- end }}
+              {{- with .Values.jsonSchemaProprocessor }}
+            - name: STH_JSCHEMA_PREPROCESSOR_ENDPOINT
+              value: {{ .enabled | ternary .url "" | quote }}
+              {{- end }}
+              {{- with .Values.webVowl }}
+            - name: STH_WEBVOWL_ENDPOINT
+              value: {{ .enabled | ternary .url "" | quote }}
+              {{- end }}
+            - name: AMPERSAND_LOG_CONFIG
+              value: "logging.yaml"
+            - name: STH_SECRET_HASHKEY
+              value: {{ randAlphaNum 64 | nospace }}
+            - name: STH_NOTIFICATIONS_ENABLED
+              value: {{ .Values.notificationService.enabled | quote }}
+          {{- if .Values.sth.gcsEnabled }}
+            - name: GOOGLE_APPLICATION_CREDENTIALS
+              value: /var/secrets/google/key.json
+          {{- end }}
+          volumeMounts:
+          {{- if .Values.persistence.enabled }}
+            - name: data-volume
+              mountPath: /var/www/data/
+          {{- end }}
+            - name: php-config-volume
+              mountPath: /usr/local/etc/php/php.ini
+              subPath: php.ini
+            - name: sth-config-volume
+              mountPath: /var/www/config/customizations.yaml
+              subPath: customizations.yaml
+          {{- if .Values.sth.gcsEnabled }}
+            - name: google-cloud-key
+              mountPath: /var/secrets/google
+          {{- end }}
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+        - name: worker
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            - "bin/console"
+            - "messenger:consume"
+            - "async"
+            {{- if .Values.sth.debugMode }}
+            - -vvv
+            {{- end }}
+          env:
+            - name: AMPERSAND_DBHOST
+              value: {{ printf "%s:%v" .Values.database.existingService ( .Values.database.port | int ) }}
+            - name: AMPERSAND_DBUSER
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "database.sthUser.secretName" . }}
+                  key: username
+            - name: AMPERSAND_DBPASS
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "database.sthUser.secretName" . }}
+                  key: password
+            - name: AMPERSAND_DBNAME
+              value: {{ .Values.database.schemaName | quote }}
+            - name: AMPERSAND_SERVER_URL
+              value: {{ .Values.sth.serverUrl | quote }}
+            - name: STH_ENV_NAME
+              value: {{ .Values.sth.envName | quote }}
+            - name: STH_NOTIFICATIONS_ENABLED
+              value: {{ .Values.notificationService.enabled | quote }}
+            {{- if .Values.notificationService.enabled }}
+            {{- if .Values.notificationService.mailCredentialsExistingSecretName }}
+            - name: STH_MAIL_USER
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: {{ .Values.notificationService.mailCredentialsExistingSecretName | quote }}
+            - name: STH_MAIL_PASS
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: {{ .Values.notificationService.mailCredentialsExistingSecretName | quote }}
+            {{- end }}
+            - name: MAILER_DSN
+              # In case envs STH_MAIL_USER and STH_MAIL_PASS are not set, the syntax ${var:-} specifies an empty default value
+              value: smtp://${STH_MAIL_USER:-}:${STH_MAIL_PASS:-}@{{ .Values.notificationService.mailHost }}:{{ .Values.notificationService.mailPort }}{{ ternary "" "?auto_tls=false" .Values.notificationService.mailAutoTls }}
+            {{- end }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          envFrom:
+          - secretRef:
+              name: sth-app-envs
+          resources:
+            requests:
+              cpu: 0m
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

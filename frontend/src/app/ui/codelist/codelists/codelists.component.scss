@@ -1,0 +1,22 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(20px);
+}
+
+.caption {
+  @include flex-row();
+  margin-bottom: 20px;
+
+  h1 {
+    flex: 1;
+  }
+}
+
+.action-col {
+  @include flex-row();
+}
+
+.export-panel {
+  @include flex-col();
+}

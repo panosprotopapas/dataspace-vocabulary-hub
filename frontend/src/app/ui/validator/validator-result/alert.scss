@@ -1,0 +1,84 @@
+@use "../../../../styles/abstracts" as *;
+
+.alert {
+  padding: 10px;
+  border-radius: 3px;
+  @include flex-col(20px);
+
+  &.alert-success {
+    background: #e8f5e9;
+    color: #1b5e20;
+  }
+  &.alert-notice {
+    background: #e8eff5;
+    color: #1b3e5e;
+  }
+  &.alert-info {
+    background: #e8eff5;
+    color: #1b3e5e;
+  }
+  &.alert-warning {
+    background: #f9f9da;
+    color: #5d5e1b;
+  }
+  &.alert-error {
+    background: #ffebee;
+    color: #57101b;
+  }
+  &.alert-debug {
+    background: #e3e3e3;
+  }
+
+  .head {
+    @include flex-row;
+    line-height: 1.5;
+
+    .pi {
+      font-size: 20px;
+      width: 20px;
+    }
+
+    .message {
+      flex: 1;
+    }
+    .line,
+    .count {
+      opacity: 0.5;
+    }
+  }
+
+  .body {
+    padding-left: 30px;
+    @include flex-col(20px);
+
+    .lines {
+      @include flex-col(0);
+      overflow-x: auto;
+
+      .line {
+        @include flex-row;
+        .number {
+          width: 4ex;
+          opacity: 0.5;
+        }
+
+        pre {
+          flex: 1;
+          margin: 0;
+          padding: 0;
+        }
+
+        &:not(.highlight) {
+          opacity: 0.5;
+        }
+      }
+    }
+
+    .br-table {
+      th {
+        font-weight: normal;
+        opacity: 0.5;
+      }
+    }
+  }
+}

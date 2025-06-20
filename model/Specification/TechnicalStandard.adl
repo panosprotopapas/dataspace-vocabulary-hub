@@ -1,0 +1,19 @@
+CONTEXT "SemanticTreehouse"
+
+--[ONTOLOGY MODELS]---------------------------------------------------------------------------------
+  CONCEPT TechnicalStandard "A technical standard is an established norm or requirement for a repeatable technical task. It is usually a formal document that establishes uniform engineering or technical criteria, methods, processes, and practices"
+    CLASSIFY TechnicalStandard ISA Specification
+
+--[ONTOLOGY MODEL VERSIONS]-------------------------------------------------------------------------
+  CONCEPT TechStandardVersion ""
+    CLASSIFY TechStandardVersion ISA SpecVersion
+
+  -- Use RELATION isVersionOf[SpecVersion*Specification] for link between OntologyVersion and Ontology
+
+--[IMPORTS]----------------------------------------------------------------------------------------
+  
+
+--[CONTENT]----------------------------------------------------------------------------------------
+  -- use RELATION specVersionDocumentation[SpecVersion*FileObject]
+
+ENDCONTEXT

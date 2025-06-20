@@ -1,0 +1,9 @@
+@if (messageId(); as _messageId) {
+    <app-canvas
+        [isEditor]="false"
+        [messageId]="_messageId"
+        [baseUrl]="'/message-model-tree/' + _messageId"
+        (messageModelLoaded)="messageModelLoaded($event)"
+        (messageVersionChanged)="messageId.set($event)"
+    ></app-canvas>
+}

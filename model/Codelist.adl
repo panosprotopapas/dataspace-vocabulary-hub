@@ -1,0 +1,102 @@
+CONTEXT "SemanticTreehouse"
+
+--[CODELIST]---------------------------------------------------------------------------------------
+  CONCEPT Codelist ""
+
+  CONCEPT CLName ""
+  REPRESENT CLName TYPE ALPHANUMERIC
+  CLASSIFY CLName ISA Name 
+  
+  clName              :: Codelist * CLName [UNI,TOT]
+  clNote              :: Codelist * Note [UNI]
+  clExternalUrl       :: Codelist * URL [UNI]
+  clGovOrg            :: Codelist * Organization [UNI]
+  clLastUpdate        :: Codelist * Date [UNI]
+  clIsExternal        :: Codelist * Codelist [PROP]
+  clIsSubset          :: Codelist * Codelist [PROP]
+  clIsUnionOf         :: Codelist * Codelist [IRF]
+
+  --TODO: Addition constraints on clIsUnionOf
+
+  RULE "Union codelist integrity": (I /\ clIsUnionOf;clIsUnionOf~) |- -(I /\ cleCodelist~;cleCodelist)
+  MESSAGE "Codelist that is a union of other codelists can not have own codelist entries. Remove entries of this codelist or remove the union aspect"
+  VIOLATION (TXT "Codelist: '", SRC clName, TXT "'")
+
+  RULE "Codelist subset integrity" : clIsSubset |- clIsExternal
+  MESSAGE "A codelist flagged as 'subset' must be an external codelist"
+  VIOLATION (SRC clName, TXT " is not an external codelist")
+
+  RULE "External codelist integrity" : clIsExternal |- clExternalUrl;clExternalUrl~
+  MESSAGE "A codelist flagged as 'external' must have a link specified to an external location"
+  VIOLATION (SRC clName, TXT " has no link specified to an external location")
+
+--[CODELIST ENTRY]---------------------------------------------------------------------------------
+  CONCEPT CodelistEntry ""
+
+  CONCEPT Code ""
+  REPRESENT Code TYPE ALPHANUMERIC
+  REPRESENT Description TYPE BIGALPHANUMERIC
+  
+  cleCodelist         :: CodelistEntry * Codelist [UNI,TOT]
+  cleCode             :: CodelistEntry * Code [UNI]
+  cleDescription      :: CodelistEntry * Description [UNI]
+  cleDateAdded        :: CodelistEntry * Date [UNI]
+  cleDateRemoved      :: CodelistEntry * Date [UNI]
+
+  cleReportedBy       :: CodelistEntry * Organization [UNI]     MEANING "The organization who reported the use of this codelist entry"
+  cleStatus           :: CodelistEntry * CLEStatus [UNI]
+  cleNote             :: CodelistEntry * Note
+
+--[MIGRATION TO TAXONOMY]--------------------------------------------------------------------------
+  migrateToTaxonomy   :: Codelist * Codelist [PROP]
+  tmpCodelistTaxonomy :: Codelist * Taxonomy [UNI]
+  tmpCLEConcept       :: CodelistEntry * SkosConcept [UNI]
+
+  ROLE ExecEngine MAINTAINS "Migrate codelist to taxonomy"
+  RULE "Migrate codelist to taxonomy": migrateToTaxonomy |- tmpCodelistTaxonomy;tmpCodelistTaxonomy~
+  VIOLATION ( TXT "{EX}InsAtom;Taxonomy"
+            , TXT "{EX}InsPair;tmpCodelistTaxonomy;Codelist;", SRC I, TXT ";Taxonomy;_NEW"
+            -- Add to project 'migrated-codelists'
+            , TXT "{EX}InsPair;specProject;Taxonomy;_NEW;Project;migrated-codelists"
+            , TXT "{EX}InsPair;projectName;Project;migrated-codelists;ProjectName;Migrated codelists"
+            -- Add specification information
+            , TXT "{EX}InsPair;specId;Taxonomy;_NEW;Identifier;", SRC I
+            , TXT "{EX}InsPair;specName;Taxonomy;_NEW;Name;", SRC clName
+            , TXT "{EX}InsPair;specDescription;Taxonomy;_NEW;Description;", SRC clNote
+            , TXT "{EX}InsPair;specCreatedByOrg;Taxonomy;_NEW;Organization;", SRC clGovOrg
+            -- Taxonomy info
+            , TXT "{EX}InsPair;taxonomyURI;Taxonomy;_NEW;URI;", SRC I, TXT "#"
+            , TXT "{EX}InsPair;taxonomyExternalUrl;Taxonomy;_NEW;URL;", SRC clExternalUrl
+            , TXT "{EX}InsPairCond;taxonomyIsExternal;Taxonomy;_NEW;Taxonomy;_NEW;", SRC clIsExternal
+            , TXT "{EX}InsPairCond;taxonomyIsSubset;Taxonomy;_NEW;Taxonomy;_NEW;", SRC clIsSubset
+            )
+  
+  ROLE ExecEngine MAINTAINS "Migrate codelist union of"
+  RULE "Migrate codelist union of": tmpCodelistTaxonomy~;clIsUnionOf;tmpCodelistTaxonomy |- taxonomyIsUnionOf
+  VIOLATION ( TXT "{EX}InsPair;taxonomyIsUnionOf;Taxonomy;", SRC I, TXT ";Taxonomy;", TGT I
+            )
+
+  ROLE ExecEngine MAINTAINS "Create taxonomy version for migrated codelist"
+  RULE "Create taxonomy version for migrated codelist":
+    I[Taxonomy] /\ tmpCodelistTaxonomy~;tmpCodelistTaxonomy
+      |- isVersionOf~;isVersionOf
+  VIOLATION ( TXT "{EX}InsAtom;TaxonomyVersion"
+            , TXT "{EX}InsPair;isVersionOf;TaxonomyVersion;_NEW;Taxonomy;", SRC I
+            , TXT "{EX}InsPair;isPublished;TaxonomyVersion;_NEW;TaxonomyVersion;_NEW"
+            , TXT "{EX}InsPair;publicationDate;TaxonomyVersion;_NEW;Date;", SRC tmpCodelistTaxonomy~;clLastUpdate
+            )
+
+  ROLE ExecEngine MAINTAINS "Migrate CLEs to taxonomy conceps"
+  RULE "Migrate CLEs to taxonomy conceps":
+    cleCodelist;tmpCodelistTaxonomy |- tmpCLEConcept;skosInScheme
+  VIOLATION ( TXT "{EX}InsAtom;SkosConcept"
+            , TXT "{EX}InsPair;skosInScheme;SkosConcept;_NEW;Taxonomy;", TGT I
+            , TXT "{EX}InsPair;conceptLocalName;SkosConcept;_NEW;Name;", SRC cleCode
+            , TXT "{EX}InsPair;skosDefinition;SkosConcept;_NEW;Definition;", SRC cleDescription
+            , TXT "{EX}InsPair;dateAdded;SkosConcept;_NEW;Date;", SRC cleDateAdded
+            , TXT "{EX}InsPair;dateRemoved;SkosConcept;_NEW;Date;", SRC cleDateRemoved
+            , TXT "{EX}_;InsPair_;conceptNote_;SkosConcept_;_NEW_;Note_;", SRC cleNote
+            , TXT "{EX}InsPair;tmpCLEConcept;CodelistEntry;", SRC I, TXT ";SkosConcept;_NEW"
+            )
+
+ENDCONTEXT

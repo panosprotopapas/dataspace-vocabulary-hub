@@ -1,0 +1,8 @@
+useTabs: false
+endOfLine: "auto"
+overrides:
+  - files:
+      - "*.html"
+    options:
+      tabWidth: 4
+      printWidth: 100

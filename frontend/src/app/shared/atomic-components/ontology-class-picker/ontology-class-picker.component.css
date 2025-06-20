@@ -1,0 +1,8 @@
+:host ::ng-deep p-autocomplete {
+  width: 100%;
+  display: block;
+}
+:host ::ng-deep p-autocomplete .p-autocomplete,
+:host ::ng-deep p-autocomplete .p-autocomplete input[type="text"] {
+  width: 100%;
+}

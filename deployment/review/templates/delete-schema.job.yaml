@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: '$JOB_PREFIX-delete-schema'
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 300
+  template:
+    metadata:
+      name: '$JOB_PREFIX-delete-schema'
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: delete-schema-mariadb-job
+          image: mariadb:10.6
+          command: 
+            - mariadb
+          args:
+            - --host=mariadb-staging.staging.svc.cluster.local
+            - --user=$STH_REVIEW_MARIADB_USER
+            - --password=$STH_REVIEW_MARIADB_PASSWORD
+            - -e
+            # The SQL-script below MUST be omnipotent!
+            - |
+              DROP DATABASE IF EXISTS `$DATABASE_SCHEMA_NAME`;

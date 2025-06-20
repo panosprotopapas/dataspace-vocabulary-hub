@@ -1,0 +1,15 @@
+@use "../../../../styles/abstracts" as *;
+
+a {
+  @include flex-row(5px);
+
+  > .pi {
+    margin-left: 0.5em;
+    font-size: 0.8em;
+  }
+
+  span {
+    @include ellipsis;
+    word-break: break-word;
+  }
+}

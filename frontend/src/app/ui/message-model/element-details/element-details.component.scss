@@ -1,0 +1,121 @@
+@use "../../../../styles/abstracts" as *;
+@use "sass:math";
+
+$labelWidth: 140px;
+$rowGap: 10px;
+
+:host {
+  @include flex-col(30px);
+  padding: 20px 30px;
+  position: relative; // for close-btn
+
+  .top-row {
+    @include flex-row(5px, $center-y: true);
+    justify-content: space-between;
+
+    margin-bottom: -10px;
+
+    .uri {
+      color: var(--text-secondary);
+      @include ellipsis;
+    }
+
+    .more-btn {
+      margin-right: -20px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+  }
+
+  .titles {
+    @include flex-col(5px);
+
+    .name {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .subtitle {
+      color: var(--text-secondary);
+    }
+  }
+
+  .row {
+    @include desktop {
+      @include flex-row($rowGap);
+    }
+    @include mobile {
+      @include flex-col;
+    }
+
+    > .label {
+      width: $labelWidth;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+
+      .pi {
+        margin-left: 2px;
+        position: relative;
+        top: 1px;
+        font-size: 12px;
+      }
+    }
+
+    > .value {
+      @include flex-col();
+      flex: 1;
+    }
+  }
+
+  .grey-uri {
+    color: var(--grey-500);
+  }
+
+  .code-example {
+    // Use all space available for code examples, as they are usually quite wide
+    --code-example-pre-margin: 0 0 0 #{-$labelWidth - $rowGap};
+  }
+
+  .usage-note {
+    line-height: 1.5;
+  }
+
+  .syntax-bindings {
+    @include flex-col(15px);
+  }
+
+  .business-rule {
+    @include flex-row;
+
+    .left {
+      @include flex-col(5px);
+      flex: 1;
+    }
+
+    .text {
+      color: var(--grey-80);
+    }
+  }
+
+  .mappings {
+    @include flex-col(30px);
+
+    .mapping {
+      @include flex-col(5px);
+
+      .annotations {
+        @include flex-col(5px);
+        line-height: 1.3;
+      }
+    }
+  }
+}
+
+:host .discussion-posts {
+  > .value {
+    gap: 30px;
+  }
+}

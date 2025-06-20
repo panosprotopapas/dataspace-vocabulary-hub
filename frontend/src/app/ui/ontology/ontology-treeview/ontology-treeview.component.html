@@ -1,0 +1,8 @@
+@if (ontologyVersionId) {
+    <app-canvas
+        [isEditor]="false"
+        [ontologyVersionId]="ontologyVersionId"
+        [baseUrl]="'/ontology/treeview/' + ontologyVersionId"
+        (ontologyLoaded)="onOntologyLoaded($event)"
+    ></app-canvas>
+}

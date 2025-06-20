@@ -1,0 +1,44 @@
+@if (ontologyVersion(); as ontologyVersion) {
+    <div class="header">
+        <div class="label">{{ ontologyVersion._label_ }}</div>
+
+        <div class="buttons">
+            <app-pane-draggable-handle />
+
+            <button
+                type="button"
+                pButton
+                class="close-btn p-button-rounded p-button-text p-button-icon-only p-button-sm"
+                icon="pi pi-times-circle"
+                (click)="closeClicked.emit()"
+            ></button>
+        </div>
+    </div>
+
+    <div class="body">
+        <div class="start-class-wrap">
+            <label>Starting class</label>
+            <p-dropdown
+                [options]="owlClasses()"
+                [(ngModel)]="startClass"
+                optionLabel="label"
+                [filter]="true"
+                appendTo="body"
+                class="start-class-dropdown"
+                appendTo="body"
+            />
+        </div>
+
+        @if (classDTO(); as classDTO) {
+            <app-class-tree-item
+                [classDTO]="classDTO"
+                [options]="options"
+                [showList]="true"
+                (selectPropertyEmitter)="selectProperty($event)"
+                mode="explore"
+            />
+        }
+    </div>
+
+    <app-h-drag-btn (dragChange)="onDragChange($event)"></app-h-drag-btn>
+}

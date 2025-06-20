@@ -1,0 +1,484 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        list-all-specifications/list-all-specifications.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>List all specifications</h3>
+<!-- Box-TABS.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-tabs
+      isRootBox
+      crud="cRud"
+      [interfaceComponent]="this"
+      [resource]="resource"
+      propertyName="List_32_all_32_specifications"
+      [data]="[resource.data]"
+      tgtResourceType="SESSION" 
+      placeholder="Add SESSION"
+      isUni
+      isTot
+      
+    >
+        <ng-template tab label="Message models" let-resource>
+            <!-- Box-TABLE.html -->
+            <div >
+                <app-box-table
+                    crud="cRud"
+                    [interfaceComponent]="this"
+                    [resource]="resource"
+                    propertyName="Message_32_models"
+                    [data]="resource.Message_32_models"
+                    tgtResourceType="MessageModel"
+                    placeholder="Add existing MessageModel"
+                    sortable sortBy="_sortValues_.Project" sortOrder="asc"
+                    
+                >
+                    <ng-template boxTableHeader>
+                        <th pSortableColumn="_sortValues_.Message_32_model">
+                            <span>Message model</span>
+                            <p-sortIcon field="_sortValues_.Message_32_model"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="_sortValues_.Specification_32_id">
+                            <span>Specification id</span>
+                            <p-sortIcon field="_sortValues_.Specification_32_id"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="_sortValues_.Project">
+                            <span>Project</span>
+                            <p-sortIcon field="_sortValues_.Project"></p-sortIcon>
+                        </th>
+                    </ng-template>
+                    <ng-template [boxTableRow]="resource.Message_32_models" let-resource>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Message_32_model"
+                                propertyName="Message_32_model"
+                                label="Message model"
+                                crud="cRud"
+                                placeholder="Add MessageModel"
+                                tgtResourceType="MessageModel"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-ALPHANUMERIC.html -->
+                            <app-atomic-alphanumeric
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Specification_32_id"
+                                propertyName="Specification_32_id"
+                                label="Specification id"
+                                crud="cRud"
+                                isUni
+                                isTot
+                            ></app-atomic-alphanumeric>
+                        </td>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Project"
+                                propertyName="Project"
+                                label="Project"
+                                crud="cRud"
+                                placeholder="Add Project"
+                                tgtResourceType="Project"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                    </ng-template>
+                </app-box-table>
+            </div>
+        </ng-template>
+        <ng-template tab label="Ontology models" let-resource>
+            <!-- Box-TABLE.html -->
+            <div >
+                <app-box-table
+                    crud="cRud"
+                    [interfaceComponent]="this"
+                    [resource]="resource"
+                    propertyName="Ontology_32_models"
+                    [data]="resource.Ontology_32_models"
+                    tgtResourceType="Ontology"
+                    placeholder="Add existing Ontology"
+                    sortable sortBy="_sortValues_.Project" sortOrder="asc"
+                    
+                >
+                    <ng-template boxTableHeader>
+                        <th pSortableColumn="_sortValues_.Ontology_32_model">
+                            <span>Ontology model</span>
+                            <p-sortIcon field="_sortValues_.Ontology_32_model"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="_sortValues_.Specification_32_id">
+                            <span>Specification id</span>
+                            <p-sortIcon field="_sortValues_.Specification_32_id"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="_sortValues_.Project">
+                            <span>Project</span>
+                            <p-sortIcon field="_sortValues_.Project"></p-sortIcon>
+                        </th>
+                    </ng-template>
+                    <ng-template [boxTableRow]="resource.Ontology_32_models" let-resource>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Ontology_32_model"
+                                propertyName="Ontology_32_model"
+                                label="Ontology model"
+                                crud="cRud"
+                                placeholder="Add Ontology"
+                                tgtResourceType="Ontology"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-ALPHANUMERIC.html -->
+                            <app-atomic-alphanumeric
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Specification_32_id"
+                                propertyName="Specification_32_id"
+                                label="Specification id"
+                                crud="cRud"
+                                isUni
+                                isTot
+                            ></app-atomic-alphanumeric>
+                        </td>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Project"
+                                propertyName="Project"
+                                label="Project"
+                                crud="cRud"
+                                placeholder="Add Project"
+                                tgtResourceType="Project"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                    </ng-template>
+                </app-box-table>
+            </div>
+        </ng-template>
+        <ng-template tab label="Technical standards" let-resource>
+            <!-- Box-TABLE.html -->
+            <div >
+                <app-box-table
+                    crud="cRud"
+                    [interfaceComponent]="this"
+                    [resource]="resource"
+                    propertyName="Technical_32_standards"
+                    [data]="resource.Technical_32_standards"
+                    tgtResourceType="TechnicalStandard"
+                    placeholder="Add existing TechnicalStandard"
+                    sortable sortBy="_sortValues_.Project" sortOrder="asc"
+                    
+                >
+                    <ng-template boxTableHeader>
+                        <th pSortableColumn="_sortValues_.Standard">
+                            <span>Standard</span>
+                            <p-sortIcon field="_sortValues_.Standard"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="_sortValues_.Specification_32_id">
+                            <span>Specification id</span>
+                            <p-sortIcon field="_sortValues_.Specification_32_id"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="_sortValues_.Project">
+                            <span>Project</span>
+                            <p-sortIcon field="_sortValues_.Project"></p-sortIcon>
+                        </th>
+                    </ng-template>
+                    <ng-template [boxTableRow]="resource.Technical_32_standards" let-resource>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Standard"
+                                propertyName="Standard"
+                                label="Standard"
+                                crud="cRud"
+                                placeholder="Add TechnicalStandard"
+                                tgtResourceType="TechnicalStandard"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-ALPHANUMERIC.html -->
+                            <app-atomic-alphanumeric
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Specification_32_id"
+                                propertyName="Specification_32_id"
+                                label="Specification id"
+                                crud="cRud"
+                                isUni
+                                isTot
+                            ></app-atomic-alphanumeric>
+                        </td>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Project"
+                                propertyName="Project"
+                                label="Project"
+                                crud="cRud"
+                                placeholder="Add Project"
+                                tgtResourceType="Project"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                    </ng-template>
+                </app-box-table>
+            </div>
+        </ng-template>
+        <ng-template tab label="External specs" let-resource>
+            <!-- Box-TABLE.html -->
+            <div >
+                <app-box-table
+                    crud="cRud"
+                    [interfaceComponent]="this"
+                    [resource]="resource"
+                    propertyName="External_32_specs"
+                    [data]="resource.External_32_specs"
+                    tgtResourceType="ExternalSpecification"
+                    placeholder="Add existing ExternalSpecification"
+                    sortable sortBy="_sortValues_.Project" sortOrder="asc"
+                    
+                >
+                    <ng-template boxTableHeader>
+                        <th pSortableColumn="_sortValues_.Specification">
+                            <span>Specification</span>
+                            <p-sortIcon field="_sortValues_.Specification"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="_sortValues_.Specification_32_id">
+                            <span>Specification id</span>
+                            <p-sortIcon field="_sortValues_.Specification_32_id"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="_sortValues_.Project">
+                            <span>Project</span>
+                            <p-sortIcon field="_sortValues_.Project"></p-sortIcon>
+                        </th>
+                    </ng-template>
+                    <ng-template [boxTableRow]="resource.External_32_specs" let-resource>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Specification"
+                                propertyName="Specification"
+                                label="Specification"
+                                crud="cRud"
+                                placeholder="Add ExternalSpecification"
+                                tgtResourceType="ExternalSpecification"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-ALPHANUMERIC.html -->
+                            <app-atomic-alphanumeric
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Specification_32_id"
+                                propertyName="Specification_32_id"
+                                label="Specification id"
+                                crud="cRud"
+                                isUni
+                                isTot
+                            ></app-atomic-alphanumeric>
+                        </td>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Project"
+                                propertyName="Project"
+                                label="Project"
+                                crud="cRud"
+                                placeholder="Add Project"
+                                tgtResourceType="Project"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                    </ng-template>
+                </app-box-table>
+            </div>
+        </ng-template>
+        <ng-template tab label="Taxonomies" let-resource>
+            <!-- Box-TABLE.html -->
+            <div >
+                <app-box-table
+                    crud="cRud"
+                    [interfaceComponent]="this"
+                    [resource]="resource"
+                    propertyName="Taxonomies"
+                    [data]="resource.Taxonomies"
+                    tgtResourceType="Taxonomy"
+                    placeholder="Add existing Taxonomy"
+                    sortable sortBy="_sortValues_.Project" sortOrder="asc"
+                    
+                >
+                    <ng-template boxTableHeader>
+                        <th pSortableColumn="_sortValues_.Specification">
+                            <span>Specification</span>
+                            <p-sortIcon field="_sortValues_.Specification"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="_sortValues_.Specification_32_id">
+                            <span>Specification id</span>
+                            <p-sortIcon field="_sortValues_.Specification_32_id"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="_sortValues_.Project">
+                            <span>Project</span>
+                            <p-sortIcon field="_sortValues_.Project"></p-sortIcon>
+                        </th>
+                    </ng-template>
+                    <ng-template [boxTableRow]="resource.Taxonomies" let-resource>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Specification"
+                                propertyName="Specification"
+                                label="Specification"
+                                crud="cRud"
+                                placeholder="Add Taxonomy"
+                                tgtResourceType="Taxonomy"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-ALPHANUMERIC.html -->
+                            <app-atomic-alphanumeric
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Specification_32_id"
+                                propertyName="Specification_32_id"
+                                label="Specification id"
+                                crud="cRud"
+                                isUni
+                                isTot
+                            ></app-atomic-alphanumeric>
+                        </td>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Project"
+                                propertyName="Project"
+                                label="Project"
+                                crud="cRud"
+                                placeholder="Add Project"
+                                tgtResourceType="Project"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                    </ng-template>
+                </app-box-table>
+            </div>
+        </ng-template>
+        <ng-template tab label="Json Schema specs" let-resource>
+            <!-- Box-TABLE.html -->
+            <div >
+                <app-box-table
+                    crud="cRud"
+                    [interfaceComponent]="this"
+                    [resource]="resource"
+                    propertyName="Json_32_Schema_32_specs"
+                    [data]="resource.Json_32_Schema_32_specs"
+                    tgtResourceType="JsonSchemaSpecification"
+                    placeholder="Add existing JsonSchemaSpecification"
+                    sortable sortBy="_sortValues_.Project" sortOrder="asc"
+                    
+                >
+                    <ng-template boxTableHeader>
+                        <th pSortableColumn="_sortValues_.Specification">
+                            <span>Specification</span>
+                            <p-sortIcon field="_sortValues_.Specification"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="_sortValues_.Specification_32_id">
+                            <span>Specification id</span>
+                            <p-sortIcon field="_sortValues_.Specification_32_id"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="_sortValues_.Project">
+                            <span>Project</span>
+                            <p-sortIcon field="_sortValues_.Project"></p-sortIcon>
+                        </th>
+                    </ng-template>
+                    <ng-template [boxTableRow]="resource.Json_32_Schema_32_specs" let-resource>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Specification"
+                                propertyName="Specification"
+                                label="Specification"
+                                crud="cRud"
+                                placeholder="Add JsonSchemaSpecification"
+                                tgtResourceType="JsonSchemaSpecification"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                        <td>
+                            <!-- Atomic-ALPHANUMERIC.html -->
+                            <app-atomic-alphanumeric
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Specification_32_id"
+                                propertyName="Specification_32_id"
+                                label="Specification id"
+                                crud="cRud"
+                                isUni
+                                isTot
+                            ></app-atomic-alphanumeric>
+                        </td>
+                        <td>
+                            <!-- Atomic-OBJECT.html -->
+                            <app-atomic-object
+                                [resource]="resource"
+                                [interfaceComponent]="this"
+                                [property]="resource.Project"
+                                propertyName="Project"
+                                label="Project"
+                                crud="cRud"
+                                placeholder="Add Project"
+                                tgtResourceType="Project"
+                                isUni
+                                isTot
+                            ></app-atomic-object>
+                        </td>
+                    </ng-template>
+                </app-box-table>
+            </div>
+        </ng-template>
+    </app-box-tabs>
+</div>
+
+<ng-template #loading>
+    <app-box-tabs-loading></app-box-tabs-loading>
+</ng-template>

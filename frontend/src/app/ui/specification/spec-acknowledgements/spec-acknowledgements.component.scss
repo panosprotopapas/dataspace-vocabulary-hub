@@ -1,0 +1,21 @@
+@use "../../../../styles/abstracts" as *;
+
+.acknowledgements {
+  @include flex-col(20px);
+
+  .list {
+    @include flex-col();
+  }
+
+  ul {
+    @include flex-col();
+  }
+
+  li {
+    @include flex-row;
+
+    .name {
+      min-width: 200px;
+    }
+  }
+}

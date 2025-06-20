@@ -1,0 +1,86 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        codelists/codelists.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>Codelists</h3>
+<!-- Box-TABLE.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-table
+        isRootBox
+        crud="cRud"
+        [interfaceComponent]="this"
+        [resource]="resource"
+        propertyName="Codelists"
+        [data]="resource.data"
+        tgtResourceType="Codelist"
+        placeholder="Add existing Codelist"
+        
+    >
+        <ng-template boxTableHeader>
+            <th>Codelist</th>
+            <th>Last updated</th>
+            <th>External</th>
+            <th>Subset</th>
+        </ng-template>
+        <ng-template [boxTableRow]="resource.data" let-resource>
+            <td>
+                <!-- View-LINKTO.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Codelist"
+                    propertyName="Codelist"
+                    label="Codelist"
+                    crud="cRud"
+                    isUni
+                    isTot
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-DATE.html -->
+                <app-atomic-date
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Last_32_updated"
+                    propertyName="Last_32_updated"
+                    label="Last updated"
+                    crud="cRud"
+                    isUni
+                    
+                ></app-atomic-date>
+            </td>
+            <td>
+                <!-- View-PROPERTY.html -->
+                <app-atomic-boolean
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.External"
+                    propertyName="External"
+                    label="External"
+                    crud="cRud"
+                    isUni
+                    
+                ></app-atomic-boolean>
+            </td>
+            <td>
+                <!-- View-PROPERTY.html -->
+                <app-atomic-boolean
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Subset"
+                    propertyName="Subset"
+                    label="Subset"
+                    crud="cRud"
+                    isUni
+                    
+                ></app-atomic-boolean>
+            </td>
+        </ng-template>
+    </app-box-table>
+</div>
+
+<ng-template #loading>
+    <app-box-table-loading [nrOfRows]="10"></app-box-table-loading>
+</ng-template>

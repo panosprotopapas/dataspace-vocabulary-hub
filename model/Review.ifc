@@ -1,0 +1,46 @@
+CONTEXT "SemanticTreehouse"
+
+VIEW "DiscussionPost" : DiscussionPost DEFAULT { label : dpId } ENDVIEW
+
+--[Reviewer INTERFACES]---------------------------------------------------------------------------  
+INTERFACE "View review comments" FOR "Reviewer" : I[Project];artefactProject~;dpAbout~ BOX <TABLE sortable sortBy="Date" order="desc">
+  [ "Id"          : dpId
+  , "About"       : dpAbout
+  , "Comment"     : dpContent
+  , "By"          : dpSubmitter
+  , "Date"        : dpDateCreated
+--, "Labels"      : dpLabel
+  , "Replies"     : dpReplyOf~ BOX <TABLE noHeader>
+    [ "Comment"     : dpContent
+    , "By"          : dpSubmitter
+    , "Date"        : dpDateCreated
+    ]
+  , "Processed"   : dpClosed
+  , "Edit"        : I
+  ]
+  
+INTERFACE "Edit review comment" FOR "Beheerder" : I[DiscussionPost] cRuD BOX <FORM showNavMenu>
+  [ "# "          : dpId                              cRud
+  , "About"       : dpAbout                           cRud
+  , "Comment"     : dpContent                         cRUd
+  , "By"          : dpSubmitter                       cRud
+  , "Date"        : dpDateCreated                     cRud
+  , "Labels"      : dpLabel                           CRUd
+  , "Closed"      : dpClosed                          cRUd
+  , "Replies"     : dpReplyOf~                        CRuD BOX <TABLE sortable sortBy="Date" order="asc">
+    [ "Comment"   : dpContent                         cRUd
+    , "By"        : dpSubmitter                       cRud
+    , "Date"      : dpDateCreated                     cRud
+    ]
+  ]
+  
+-- Allow posting reply
+API "Review comment" FOR "Reviewer" : I[DiscussionPost] BOX <FORM>
+  [ "Id"              : dpId
+  , "Comment"         : dpContent
+  , "newReply"        : dpReplyOf~ Crud BOX
+    [ "comment"       : dpContent cRUd
+    ]
+  ]
+
+ENDCONTEXT

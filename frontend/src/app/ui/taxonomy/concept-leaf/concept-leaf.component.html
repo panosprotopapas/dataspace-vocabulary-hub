@@ -1,0 +1,39 @@
+<div
+    class="tree-item-row"
+    [class.is-root]="concept.isRoot()"
+    [class.is-child-match]="concept.childMatches(options.searchQuery)"
+    [class.is-search-match]="concept.matches(options.searchQuery)"
+    [class.is-hidden]="
+        options.searchQuery &&
+        !concept.matches(options.searchQuery) &&
+        !concept.childMatches(options.searchQuery)
+    "
+    [class.selected]="isSelected"
+>
+    <i class="pi pi-fw" [ngClass]="concept.getCollapseIcon(options)" (click)="toggle($event)"></i>
+
+    <div class="label-wrap" (click)="onSelect($event)">
+        <div
+            #label
+            class="label"
+            [pTooltip]="concept.data.label"
+            tooltipPosition="bottom"
+            [tooltipDisabled]="tooltipDisabled"
+            (mouseenter)="mouseEnterLabel()"
+        >
+            {{ concept.data.label }}
+        </div>
+    </div>
+</div>
+
+@if (concept.showAsOpen(options)) {
+    <div class="tree-item-children">
+        @for (child of concept.children; track child) {
+            <app-concept-leaf
+                [concept]="child"
+                [options]="options"
+                (selectConcept)="onChildSelect($event)"
+            ></app-concept-leaf>
+        }
+    </div>
+}

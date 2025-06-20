@@ -1,0 +1,110 @@
+@if (!standard) {
+    <div class="spinner"></div>
+}
+
+@if (standard) {
+    <app-spec-header [specification]="standard" specType="Technical standard">
+        <app-ifcs-dropdown more size="small" [resource]="standard"></app-ifcs-dropdown>
+    </app-spec-header>
+
+    <p-table
+        [value]="getVersions(standard)"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        class="versions"
+    >
+        <ng-template pTemplate="header">
+            <tr>
+                <th i18n>Version</th>
+                <th i18n>Publication date</th>
+                <th i18n>Documentation</th>
+                <th i18n>See also</th>
+                <th></th>
+            </tr>
+        </ng-template>
+
+        <ng-template
+            pTemplate="body"
+            [appTypedTableRow]="standard.Versions"
+            let-version
+            let-rowIndex="rowIndex"
+        >
+            <tr
+                [class.deprecated]="specHelper.isDeprecated(version.Status)"
+                [class.not-published]="!version.Published"
+            >
+                <td>
+                    <div class="version-cell">
+                        <span>
+                            {{ version._label_ }}
+                        </span>
+
+                        <span class="status">
+                            {{ version.Status }}
+                        </span>
+                    </div>
+                </td>
+
+                <td>{{ version.Publication_32_date }}</td>
+
+                <td>
+                    <div class="documentation">
+                        @for (doc of version.Documentation; track doc) {
+                            <app-file-object-view [fileObject]="doc" />
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <div class="see-also">
+                        @for (also of version.See_32_also; track also) {
+                            <a appSpecOverviewLink [specVersion]="also._view_">
+                                {{ also._view_.specName }}
+                                @if (also._view_.versionId !== null) {
+                                    <span>v{{ also._view_.versionId }}</span>
+                                }
+                            </a>
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <app-ifcs-dropdown size="small" [resource]="version"></app-ifcs-dropdown>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+    <p-tabView>
+        <!-- Related docs -->
+        @if (standard.More.Related_32_documents.length) {
+            <p-tabPanel i18n-header header="Related documents">
+                <app-spec-related-documents [spec]="standard" />
+            </p-tabPanel>
+        }
+
+        <!-- Release notes -->
+        <p-tabPanel i18n-header header="Release notes">
+            <p-accordion [activeIndex]="0">
+                @for (version of getVersions(standard); track version) {
+                    @if (version.Release_32_notes) {
+                        <p-accordionTab
+                            [header]="version.Version_32_id"
+                            class="description user-text"
+                        >
+                            @if (version.Release_32_notes) {
+                                <div [appMarkdown]="version.Release_32_notes"></div>
+                            }
+                        </p-accordionTab>
+                    }
+                }
+            </p-accordion>
+        </p-tabPanel>
+
+        <!-- Acknowledgements -->
+        @if (specHelper.hasAcknowledgements(standard)) {
+            <p-tabPanel i18n-header header="Acknowledgements">
+                <app-spec-acknowledgements [spec]="standard"></app-spec-acknowledgements>
+            </p-tabPanel>
+        }
+    </p-tabView>
+}

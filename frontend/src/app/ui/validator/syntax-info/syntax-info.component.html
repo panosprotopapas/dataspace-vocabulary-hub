@@ -1,0 +1,102 @@
+<!--Schema validation -->
+@if (syntax().validateSchema) {
+    <div class="form-group">
+        <label for="schemaFile" i18n> Schema validation</label>
+
+        <div id="schemaFile">
+            <!-- Show file object view in case a rootXsd is specified (for XML syntax binding) -->
+            <app-file-object-view [fileObject]="syntax().schema"></app-file-object-view>
+
+            <!-- Show link to API to download generated schema -->
+            @if (syntax().includeGeneratedSchema) {
+                <a
+                    [href]="
+                        'api/v1/fit/message/' +
+                        version().rootNode?._id_ +
+                        '/' +
+                        syntax().syntaxType._id_.toLowerCase() +
+                        '/schema'
+                    "
+                    download
+                    target="_blank"
+                >
+                    <span i18n>Schema specification </span>
+                    <i class="pi pi-fw pi-download" style="font-size: 0.8em"></i>
+                </a>
+            }
+
+            @if (!syntax().schema && !syntax().includeGeneratedSchema) {
+                <div>
+                    <i i18n>No schema file</i>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<!-- Additional validation rules -->
+<div class="form-group">
+    <label for="schematronSelect" i18n> Additional validation rules</label>
+    <div id="schematronSelect" class="schematrons">
+        <!-- Schematron specification from Semantic Treehouse managed business rules-->
+        @if (syntax().validateBRs) {
+            <div>
+                <a [href]="getValidationRulesUrl(syntax())" target="_blank" download i18n>
+                    Validation rules
+                </a>
+            </div>
+        }
+
+        <!-- Schematron specification from Semantic Treehouse managed codelists -->
+        @if (syntax().validateCodelists) {
+            <div>
+                <a [href]="getCodelistRulesUrl(syntax())" target="_blank" download i18n>
+                    Codelist checks
+                </a>
+            </div>
+        }
+
+        <!-- Additional schematron files -->
+        @for (schematronObject of syntax().schematron; track schematronObject) {
+            <div>
+                <label>
+                    <input
+                        type="checkbox"
+                        [(ngModel)]="schematronObject.selectedByDefault"
+                        uib-tooltip="Include these validation rules?"
+                        tooltip-trigger="mouseenter"
+                        tooltip-placement="right"
+                    />
+                    {{ schematronObject.name }}
+                </label>
+
+                @if (schematronObject.fileRef) {
+                    <app-file-object-view
+                        [fileObject]="schematronObject.fileRef"
+                        i18n-label
+                        label=""
+                    ></app-file-object-view>
+                }
+
+                @if (!schematronObject.fileRef) {
+                    <a
+                        [href]="
+                            'api/v1/evalidator/schematron-object/' +
+                            schematronObject._id_ +
+                            '/content'
+                        "
+                        target="_blank"
+                    >
+                        <i class="pi pi-fw pi-download" style="font-size: 0.8em"></i>
+                    </a>
+                }
+            </div>
+        }
+
+        @if (!(syntax().validateBRs || syntax().schematron?.length)) {
+            <div>
+                <i i18n>No additional validation rules</i>
+            </div>
+        }
+    </div>
+</div>

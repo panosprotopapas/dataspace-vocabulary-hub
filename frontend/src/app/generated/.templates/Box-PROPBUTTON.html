@@ -1,0 +1,14 @@
+<!-- Box-PROPBUTTON.html -->
+<div $if(isRoot)$*ngIf="resource?.data" $endif$>
+    <app-box-prop-button
+        crud="$crud$"
+        $if(action)$action="$action$"
+        $endif$[interfaceComponent]="this"
+        propertyName="$name$"
+        [data]="$if(exprIsUni)$[resource.$name$]$else$resource.$name$$endif$"
+        tgtResourceType="$target$"
+        $if(exprIsUni)$isUni$endif$
+        $if(exprIsTot)$isTot$endif$
+    >
+    </app-box-prop-button>
+</div>

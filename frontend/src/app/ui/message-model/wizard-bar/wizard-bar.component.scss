@@ -1,0 +1,56 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-row($center-y: true, $center-x: true);
+}
+
+.bar {
+  @include desktop {
+    @include flex-row(10px);
+    border-radius: 500px;
+    padding: 0 10px;
+  }
+  @include mobile {
+    @include flex-col;
+    border-radius: 20px;
+    padding: 10px;
+  }
+  align-self: center;
+  border: 1px solid var(--grey-300);
+
+  .step {
+    @include desktop {
+      padding: 10px;
+    }
+    @include flex-row($center-y: true);
+    color: var(--text-primary);
+
+    &:not(.is-clickable):not(.active) {
+      opacity: 0.5;
+    }
+
+    .number {
+      font-weight: bold;
+      color: var(--primary-color-600);
+      border: 1px solid var(--primary-color-500);
+      border-radius: 100px;
+      width: 20px;
+      height: 20px;
+      @include center-children;
+    }
+
+    &.active {
+      .title {
+        font-weight: bold;
+      }
+    }
+  }
+
+  .separator {
+    width: 10px;
+    align-self: stretch;
+    @include mobile {
+      display: none;
+    }
+  }
+}

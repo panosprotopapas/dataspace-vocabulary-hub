@@ -1,0 +1,108 @@
+@use "../../../../styles/abstracts" as *;
+
+a {
+  color: white;
+}
+
+.login {
+  @include flex-row(5px);
+}
+
+.account {
+  @include flex-row(5px);
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  max-width: 100%;
+
+  span {
+    @include ellipsis;
+  }
+
+  .dropdown {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 10px);
+    width: 100%;
+    color: var(--primary-color-800);
+
+    &::after {
+      content: "";
+      @include triangleDown(white, 8px);
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    a {
+      @include flex-row($gap: 5px, $center-y: true);
+      color: var(--primary-color-800);
+
+      &:hover {
+        color: var(--primary-color-900);
+      }
+    }
+
+    .role {
+      @include flex-row;
+
+      &:hover {
+        color: var(--primary-color-900);
+      }
+
+      .spinner {
+        width: 14px;
+        height: 14px;
+      }
+    }
+  }
+}
+
+.notifications {
+  button {
+    position: relative;
+    font-size: 18px;
+    cursor: pointer;
+
+    .badge {
+      background: var(--sth-accent);
+      padding: 2px 4px;
+      font-size: 11px;
+      border-radius: 20px;
+      position: absolute;
+      top: -8px;
+      right: -8px;
+    }
+  }
+}
+
+.notifications-dropdown {
+  max-width: 400px;
+  max-height: 80vh;
+  overflow-y: scroll;
+  color: var(--text-primary);
+
+  @include flex-col(30px);
+
+  .notification {
+    @include flex-col(5px);
+    font-size: 14px;
+
+    .top-row {
+      @include flex-row;
+      justify-content: space-between;
+      color: var(--text-secondary);
+    }
+
+    &.read {
+      opacity: 0.5;
+    }
+
+    &.highlight {
+      .top-row .type {
+        color: var(--sth-accent);
+      }
+    }
+  }
+}

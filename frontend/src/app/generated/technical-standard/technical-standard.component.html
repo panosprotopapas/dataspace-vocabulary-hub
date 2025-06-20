@@ -1,0 +1,373 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        technical-standard/technical-standard.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>Technical standard</h3>
+<!-- Box-FORM.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-form
+        isRootBox
+        crud="cRud" 
+        [interfaceComponent]="this" 
+        [resource]="resource"
+        propertyName="Technical_32_standard"
+        [data]="[resource.data]"
+        tgtResourceType="TechnicalStandard"
+        placeholder="Add existing TechnicalStandard"
+        isUni
+        isTot
+    >
+        <ng-template [boxFormTemplate]="[resource.data]" let-resource>
+            <div class="formgrid grid">
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Specification</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-ALPHANUMERIC.html -->
+                        <app-atomic-alphanumeric
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Specification"
+                            propertyName="Specification"
+                            label="Specification"
+                            crud="cRud"
+                            isUni
+                            isTot
+                        ></app-atomic-alphanumeric>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Short description</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-BIGALPHANUMERIC.html -->
+                        <app-atomic-bigalphanumeric
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Short_32_description"
+                            propertyName="Short_32_description"
+                            label="Short description"
+                            crud="cRud"
+                            isUni
+                            
+                        ></app-atomic-bigalphanumeric>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Description</label>
+                    <div class="box-form-value">
+                        <!-- View-Markdown.html -->
+                        <app-atomic-markdown
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Description"
+                            propertyName="Description"
+                            label="Description"
+                            crud="cRud"
+                            isUni
+                            
+                        ></app-atomic-markdown>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Versions</label>
+                    <div class="box-form-value">
+                        <!-- Box-TABLE.html -->
+                        <div >
+                            <app-box-table
+                                crud="cRud"
+                                [interfaceComponent]="this"
+                                [resource]="resource"
+                                propertyName="Versions"
+                                [data]="resource.Versions"
+                                tgtResourceType="TechStandardVersion"
+                                placeholder="Add existing TechStandardVersion"
+                                
+                            >
+                                <ng-template boxTableHeader>
+                                    <th>Version id</th>
+                                    <th>Status</th>
+                                    <th>Published</th>
+                                    <th>Documentation</th>
+                                    <th>Publication date</th>
+                                    <th>Release notes</th>
+                                    <th>See also</th>
+                                </ng-template>
+                                <ng-template [boxTableRow]="resource.Versions" let-resource>
+                                    <td>
+                                        <!-- Atomic-ALPHANUMERIC.html -->
+                                        <app-atomic-alphanumeric
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Version_32_id"
+                                            propertyName="Version_32_id"
+                                            label="Version id"
+                                            crud="cRud"
+                                            isUni
+                                            
+                                        ></app-atomic-alphanumeric>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-ALPHANUMERIC.html -->
+                                        <app-atomic-alphanumeric
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Status"
+                                            propertyName="Status"
+                                            label="Status"
+                                            crud="cRud"
+                                            isUni
+                                            
+                                        ></app-atomic-alphanumeric>
+                                    </td>
+                                    <td>
+                                        <!-- View-PROPERTY.html -->
+                                        <app-atomic-boolean
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Published"
+                                            propertyName="Published"
+                                            label="Published"
+                                            crud="cRud"
+                                            isUni
+                                            
+                                        ></app-atomic-boolean>
+                                    </td>
+                                    <td>
+                                        <!-- View-FILEOBJECT.html -->
+                                        <app-atomic-fileobject
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Documentation"
+                                            propertyName="Documentation"
+                                            label="Documentation"
+                                            crud="cRud"
+                                            placeholder="Add FileObject"
+                                            tgtResourceType="FileObject"
+                                            
+                                            
+                                        ></app-atomic-fileobject>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-DATE.html -->
+                                        <app-atomic-date
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Publication_32_date"
+                                            propertyName="Publication_32_date"
+                                            label="Publication date"
+                                            crud="cRud"
+                                            isUni
+                                            
+                                        ></app-atomic-date>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-BIGALPHANUMERIC.html -->
+                                        <app-atomic-bigalphanumeric
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Release_32_notes"
+                                            propertyName="Release_32_notes"
+                                            label="Release notes"
+                                            crud="cRud"
+                                            isUni
+                                            
+                                        ></app-atomic-bigalphanumeric>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-OBJECT.html -->
+                                        <app-atomic-object
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.See_32_also"
+                                            propertyName="See_32_also"
+                                            label="See also"
+                                            crud="cRud"
+                                            placeholder="Add SpecVersion"
+                                            tgtResourceType="SpecVersion"
+                                            
+                                            
+                                        ></app-atomic-object>
+                                    </td>
+                                </ng-template>
+                            </app-box-table>
+                        </div>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">More</label>
+                    <div class="box-form-value">
+                        <!-- Box-TABS.html -->
+                        <div >
+                            <app-box-tabs
+                              crud="cRud"
+                              [interfaceComponent]="this"
+                              [resource]="resource"
+                              propertyName="More"
+                              [data]="[resource.More]"
+                              tgtResourceType="TechnicalStandard" 
+                              placeholder="Add TechnicalStandard"
+                              isUni
+                              isTot
+                              
+                            >
+                                <ng-template tab label="Related documents" let-resource>
+                                    <!-- View-FILEOBJECT.html -->
+                                    <app-atomic-fileobject
+                                        [resource]="resource"
+                                        [interfaceComponent]="this"
+                                        [property]="resource.Related_32_documents"
+                                        propertyName="Related_32_documents"
+                                        label="Related documents"
+                                        crud="cRud"
+                                        placeholder="Add FileObject"
+                                        tgtResourceType="FileObject"
+                                        
+                                        
+                                    ></app-atomic-fileobject>
+                                </ng-template>
+                                <ng-template tab label="Acknowledgements" let-resource>
+                                    <!-- Box-FORM.html -->
+                                    <div >
+                                        <app-box-form
+                                            crud="cRud" 
+                                            [interfaceComponent]="this" 
+                                            [resource]="resource"
+                                            propertyName="Acknowledgements"
+                                            [data]="[resource.Acknowledgements]"
+                                            tgtResourceType="Specification"
+                                            placeholder="Add existing Specification"
+                                            isUni
+                                            isTot
+                                        >
+                                            <ng-template [boxFormTemplate]="[resource.Acknowledgements]" let-resource>
+                                                <div class="formgrid grid">
+                                                    <div class="field col-12 box-form-field">
+                                                        <label class="box-form-label">Created by</label>
+                                                        <div class="box-form-value">
+                                                            <!-- Atomic-OBJECT.html -->
+                                                            <app-atomic-object
+                                                                [resource]="resource"
+                                                                [interfaceComponent]="this"
+                                                                [property]="resource.Created_32_by"
+                                                                propertyName="Created_32_by"
+                                                                label="Created by"
+                                                                crud="cRud"
+                                                                placeholder="Add Organization"
+                                                                tgtResourceType="Organization"
+                                                                
+                                                                
+                                                            ></app-atomic-object>
+                                                        </div>
+                                                    </div>
+                                                    <div class="field col-12 box-form-field">
+                                                        <label class="box-form-label">Authors</label>
+                                                        <div class="box-form-value">
+                                                            <!-- Atomic-OBJECT.html -->
+                                                            <app-atomic-object
+                                                                [resource]="resource"
+                                                                [interfaceComponent]="this"
+                                                                [property]="resource.Authors"
+                                                                propertyName="Authors"
+                                                                label="Authors"
+                                                                crud="cRud"
+                                                                placeholder="Add Person"
+                                                                tgtResourceType="Person"
+                                                                
+                                                                
+                                                            ></app-atomic-object>
+                                                        </div>
+                                                    </div>
+                                                    <div class="field col-12 box-form-field">
+                                                        <label class="box-form-label">Contributors</label>
+                                                        <div class="box-form-value">
+                                                            <!-- Atomic-OBJECT.html -->
+                                                            <app-atomic-object
+                                                                [resource]="resource"
+                                                                [interfaceComponent]="this"
+                                                                [property]="resource.Contributors"
+                                                                propertyName="Contributors"
+                                                                label="Contributors"
+                                                                crud="cRud"
+                                                                placeholder="Add Person"
+                                                                tgtResourceType="Person"
+                                                                
+                                                                
+                                                            ></app-atomic-object>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </ng-template>
+                                        </app-box-form>
+                                    </div>
+                                </ng-template>
+                            </app-box-tabs>
+                        </div>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Artefact</label>
+                    <div class="box-form-value">
+                        <!-- Box-FORM.html -->
+                        <div >
+                            <app-box-form
+                                crud="cRud" 
+                                [interfaceComponent]="this" 
+                                [resource]="resource"
+                                propertyName="Artefact"
+                                [data]="[resource.Artefact]"
+                                tgtResourceType="Artefact"
+                                placeholder="Add existing Artefact"
+                                isUni
+                                
+                            >
+                                <ng-template [boxFormTemplate]="[resource.Artefact]" let-resource>
+                                    <div class="formgrid grid">
+                                        <div class="field col-12 box-form-field">
+                                            <label class="box-form-label">createdAt</label>
+                                            <div class="box-form-value">
+                                                <!-- Atomic-DATETIME.html -->
+                                                <app-atomic-datetime
+                                                    [resource]="resource"
+                                                    [interfaceComponent]="this"
+                                                    [property]="resource.createdAt"
+                                                    propertyName="createdAt"
+                                                    label="createdAt"
+                                                    crud="cRud"
+                                                    isUni
+                                                    
+                                                ></app-atomic-datetime>
+                                            </div>
+                                        </div>
+                                        <div class="field col-12 box-form-field">
+                                            <label class="box-form-label">createdBy</label>
+                                            <div class="box-form-value">
+                                                <!-- Atomic-OBJECT.html -->
+                                                <app-atomic-object
+                                                    [resource]="resource"
+                                                    [interfaceComponent]="this"
+                                                    [property]="resource.createdBy"
+                                                    propertyName="createdBy"
+                                                    label="createdBy"
+                                                    crud="cRud"
+                                                    placeholder="Add Account"
+                                                    tgtResourceType="Account"
+                                                    isUni
+                                                    
+                                                ></app-atomic-object>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </app-box-form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </app-box-form>
+</div>
+
+<ng-template #loading>
+    <app-box-form-loading></app-box-form-loading>
+</ng-template>

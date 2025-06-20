@@ -1,0 +1,371 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        role/role.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>Role</h3>
+<!-- Box-FORM.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-form
+        isRootBox
+        crud="cRud" 
+        [interfaceComponent]="this" 
+        [resource]="resource"
+        propertyName="Role"
+        [data]="[resource.data]"
+        tgtResourceType="Role"
+        placeholder="Add existing Role"
+        isUni
+        isTot
+    >
+        <ng-template [boxFormTemplate]="[resource.data]" let-resource>
+            <div class="formgrid grid">
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Role</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Role"
+                            propertyName="Role"
+                            label="Role"
+                            crud="cRud"
+                            placeholder="Add Role"
+                            tgtResourceType="Role"
+                            isUni
+                            isTot
+                        ></app-atomic-object>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">In use by</label>
+                    <div class="box-form-value">
+                        <!-- Box-TABS.html -->
+                        <div >
+                            <app-box-tabs
+                              crud="cRud"
+                              [interfaceComponent]="this"
+                              [resource]="resource"
+                              propertyName="In_32_use_32_by"
+                              [data]="[resource.In_32_use_32_by]"
+                              tgtResourceType="Role" 
+                              placeholder="Add Role"
+                              isUni
+                              isTot
+                              
+                            >
+                                <ng-template tab label="Accounts" let-resource>
+                                    <!-- Box-TABLE.html -->
+                                    <div >
+                                        <app-box-table
+                                            crud="cRud"
+                                            [interfaceComponent]="this"
+                                            [resource]="resource"
+                                            propertyName="Accounts"
+                                            [data]="resource.Accounts"
+                                            tgtResourceType="Account"
+                                            placeholder="Add existing Account"
+                                            sortable sortBy="_sortValues_.Last_32_login" sortOrder="desc"
+                                            
+                                        >
+                                            <ng-template boxTableHeader>
+                                                <th pSortableColumn="_sortValues_.Account">
+                                                    <span>Account</span>
+                                                    <p-sortIcon field="_sortValues_.Account"></p-sortIcon>
+                                                </th>
+                                                <th>Represents</th>
+                                                <th pSortableColumn="_sortValues_.Org_32_account">
+                                                    <span>Org account</span>
+                                                    <p-sortIcon field="_sortValues_.Org_32_account"></p-sortIcon>
+                                                </th>
+                                                <th pSortableColumn="_sortValues_.Last_32_login">
+                                                    <span>Last login</span>
+                                                    <p-sortIcon field="_sortValues_.Last_32_login"></p-sortIcon>
+                                                </th>
+                                            </ng-template>
+                                            <ng-template [boxTableRow]="resource.Accounts" let-resource>
+                                                <td>
+                                                    <!-- Atomic-OBJECT.html -->
+                                                    <app-atomic-object
+                                                        [resource]="resource"
+                                                        [interfaceComponent]="this"
+                                                        [property]="resource.Account"
+                                                        propertyName="Account"
+                                                        label="Account"
+                                                        crud="cRud"
+                                                        placeholder="Add Account"
+                                                        tgtResourceType="Account"
+                                                        isUni
+                                                        isTot
+                                                    ></app-atomic-object>
+                                                </td>
+                                                <td>
+                                                    <!-- Atomic-OBJECT.html -->
+                                                    <app-atomic-object
+                                                        [resource]="resource"
+                                                        [interfaceComponent]="this"
+                                                        [property]="resource.Represents"
+                                                        propertyName="Represents"
+                                                        label="Represents"
+                                                        crud="cRud"
+                                                        placeholder="Add Representative"
+                                                        tgtResourceType="Representative"
+                                                        
+                                                        
+                                                    ></app-atomic-object>
+                                                </td>
+                                                <td>
+                                                    <!-- Atomic-OBJECT.html -->
+                                                    <app-atomic-object
+                                                        [resource]="resource"
+                                                        [interfaceComponent]="this"
+                                                        [property]="resource.Org_32_account"
+                                                        propertyName="Org_32_account"
+                                                        label="Org account"
+                                                        crud="cRud"
+                                                        placeholder="Add Organization"
+                                                        tgtResourceType="Organization"
+                                                        isUni
+                                                        
+                                                    ></app-atomic-object>
+                                                </td>
+                                                <td>
+                                                    <!-- Atomic-DATETIME.html -->
+                                                    <app-atomic-datetime
+                                                        [resource]="resource"
+                                                        [interfaceComponent]="this"
+                                                        [property]="resource.Last_32_login"
+                                                        propertyName="Last_32_login"
+                                                        label="Last login"
+                                                        crud="cRud"
+                                                        isUni
+                                                        
+                                                    ></app-atomic-datetime>
+                                                </td>
+                                            </ng-template>
+                                        </app-box-table>
+                                    </div>
+                                </ng-template>
+                                <ng-template tab label="Organizations" let-resource>
+                                    <!-- Box-TABLE.html -->
+                                    <div >
+                                        <app-box-table
+                                            crud="cRud"
+                                            [interfaceComponent]="this"
+                                            [resource]="resource"
+                                            propertyName="Organizations"
+                                            [data]="resource.Organizations"
+                                            tgtResourceType="Organization"
+                                            placeholder="Add existing Organization"
+                                            sortable sortBy="_sortValues_.Organization" sortOrder="asc"
+                                            
+                                        >
+                                            <ng-template boxTableHeader>
+                                                <th pSortableColumn="_sortValues_.Organization">
+                                                    <span>Organization</span>
+                                                    <p-sortIcon field="_sortValues_.Organization"></p-sortIcon>
+                                                </th>
+                                            </ng-template>
+                                            <ng-template [boxTableRow]="resource.Organizations" let-resource>
+                                                <td>
+                                                    <!-- Atomic-OBJECT.html -->
+                                                    <app-atomic-object
+                                                        [resource]="resource"
+                                                        [interfaceComponent]="this"
+                                                        [property]="resource.Organization"
+                                                        propertyName="Organization"
+                                                        label="Organization"
+                                                        crud="cRud"
+                                                        placeholder="Add Organization"
+                                                        tgtResourceType="Organization"
+                                                        isUni
+                                                        isTot
+                                                    ></app-atomic-object>
+                                                </td>
+                                            </ng-template>
+                                        </app-box-table>
+                                    </div>
+                                </ng-template>
+                                <ng-template tab label="Subscription types" let-resource>
+                                    <!-- Box-TABLE.html -->
+                                    <div >
+                                        <app-box-table
+                                            crud="cRud"
+                                            [interfaceComponent]="this"
+                                            [resource]="resource"
+                                            propertyName="Subscription_32_types"
+                                            [data]="resource.Subscription_32_types"
+                                            tgtResourceType="SubscriptionType"
+                                            placeholder="Add existing SubscriptionType"
+                                            sortable sortBy="_sortValues_.Subscription_32_type" sortOrder="asc"
+                                            
+                                        >
+                                            <ng-template boxTableHeader>
+                                                <th pSortableColumn="_sortValues_.Subscription_32_type">
+                                                    <span>Subscription type</span>
+                                                    <p-sortIcon field="_sortValues_.Subscription_32_type"></p-sortIcon>
+                                                </th>
+                                                <th pSortableColumn="_sortValues_.Community">
+                                                    <span>Community</span>
+                                                    <p-sortIcon field="_sortValues_.Community"></p-sortIcon>
+                                                </th>
+                                                <th pSortableColumn="_sortValues_.Role">
+                                                    <span>Role</span>
+                                                    <p-sortIcon field="_sortValues_.Role"></p-sortIcon>
+                                                </th>
+                                            </ng-template>
+                                            <ng-template [boxTableRow]="resource.Subscription_32_types" let-resource>
+                                                <td>
+                                                    <!-- Atomic-OBJECT.html -->
+                                                    <app-atomic-object
+                                                        [resource]="resource"
+                                                        [interfaceComponent]="this"
+                                                        [property]="resource.Subscription_32_type"
+                                                        propertyName="Subscription_32_type"
+                                                        label="Subscription type"
+                                                        crud="cRud"
+                                                        placeholder="Add SubscriptionType"
+                                                        tgtResourceType="SubscriptionType"
+                                                        isUni
+                                                        isTot
+                                                    ></app-atomic-object>
+                                                </td>
+                                                <td>
+                                                    <!-- Atomic-OBJECT.html -->
+                                                    <app-atomic-object
+                                                        [resource]="resource"
+                                                        [interfaceComponent]="this"
+                                                        [property]="resource.Community"
+                                                        propertyName="Community"
+                                                        label="Community"
+                                                        crud="cRud"
+                                                        placeholder="Add Community"
+                                                        tgtResourceType="Community"
+                                                        isUni
+                                                        isTot
+                                                    ></app-atomic-object>
+                                                </td>
+                                                <td>
+                                                    <!-- Atomic-OBJECT.html -->
+                                                    <app-atomic-object
+                                                        [resource]="resource"
+                                                        [interfaceComponent]="this"
+                                                        [property]="resource.Role"
+                                                        propertyName="Role"
+                                                        label="Role"
+                                                        crud="cRud"
+                                                        placeholder="Add Role"
+                                                        tgtResourceType="Role"
+                                                        isUni
+                                                        
+                                                    ></app-atomic-object>
+                                                </td>
+                                            </ng-template>
+                                        </app-box-table>
+                                    </div>
+                                </ng-template>
+                                <ng-template tab label="Interfaces" let-resource>
+                                    <!-- Box-TABLE.html -->
+                                    <div >
+                                        <app-box-table
+                                            crud="cRud"
+                                            [interfaceComponent]="this"
+                                            [resource]="resource"
+                                            propertyName="Interfaces"
+                                            [data]="resource.Interfaces"
+                                            tgtResourceType="PF__Interface"
+                                            placeholder="Add existing PF__Interface"
+                                            sortable sortBy="_sortValues_.Interface" sortOrder="asc"
+                                            
+                                        >
+                                            <ng-template boxTableHeader>
+                                                <th pSortableColumn="_sortValues_.Interface">
+                                                    <span>Interface</span>
+                                                    <p-sortIcon field="_sortValues_.Interface"></p-sortIcon>
+                                                </th>
+                                                <th pSortableColumn="_sortValues_.Label">
+                                                    <span>Label</span>
+                                                    <p-sortIcon field="_sortValues_.Label"></p-sortIcon>
+                                                </th>
+                                                <th pSortableColumn="_sortValues_.Public_63_">
+                                                    <span>Public?</span>
+                                                    <p-sortIcon field="_sortValues_.Public_63_"></p-sortIcon>
+                                                </th>
+                                                <th pSortableColumn="_sortValues_.API_63_">
+                                                    <span>API?</span>
+                                                    <p-sortIcon field="_sortValues_.API_63_"></p-sortIcon>
+                                                </th>
+                                            </ng-template>
+                                            <ng-template [boxTableRow]="resource.Interfaces" let-resource>
+                                                <td>
+                                                    <!-- Atomic-OBJECT.html -->
+                                                    <app-atomic-object
+                                                        [resource]="resource"
+                                                        [interfaceComponent]="this"
+                                                        [property]="resource.Interface"
+                                                        propertyName="Interface"
+                                                        label="Interface"
+                                                        crud="cRud"
+                                                        placeholder="Add PF__Interface"
+                                                        tgtResourceType="PF__Interface"
+                                                        isUni
+                                                        isTot
+                                                    ></app-atomic-object>
+                                                </td>
+                                                <td>
+                                                    <!-- Atomic-ALPHANUMERIC.html -->
+                                                    <app-atomic-alphanumeric
+                                                        [resource]="resource"
+                                                        [interfaceComponent]="this"
+                                                        [property]="resource.Label"
+                                                        propertyName="Label"
+                                                        label="Label"
+                                                        crud="cRud"
+                                                        isUni
+                                                        isTot
+                                                    ></app-atomic-alphanumeric>
+                                                </td>
+                                                <td>
+                                                    <!-- View-PROPERTY.html -->
+                                                    <app-atomic-boolean
+                                                        [resource]="resource"
+                                                        [interfaceComponent]="this"
+                                                        [property]="resource.Public_63_"
+                                                        propertyName="Public_63_"
+                                                        label="Public?"
+                                                        crud="cRud"
+                                                        isUni
+                                                        
+                                                    ></app-atomic-boolean>
+                                                </td>
+                                                <td>
+                                                    <!-- View-PROPERTY.html -->
+                                                    <app-atomic-boolean
+                                                        [resource]="resource"
+                                                        [interfaceComponent]="this"
+                                                        [property]="resource.API_63_"
+                                                        propertyName="API_63_"
+                                                        label="API?"
+                                                        crud="cRud"
+                                                        isUni
+                                                        
+                                                    ></app-atomic-boolean>
+                                                </td>
+                                            </ng-template>
+                                        </app-box-table>
+                                    </div>
+                                </ng-template>
+                            </app-box-tabs>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </app-box-form>
+</div>
+
+<ng-template #loading>
+    <app-box-form-loading></app-box-form-loading>
+</ng-template>

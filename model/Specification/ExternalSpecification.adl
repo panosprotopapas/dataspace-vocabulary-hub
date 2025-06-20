@@ -1,0 +1,16 @@
+CONTEXT "SemanticTreehouse"
+
+--[EXTERNAL SPECIFICATION]-------------------------------------------------------------------------
+  CONCEPT ExternalSpecification "A external specification is a link (URL) to a specification that is maintained/published elsewhere"
+    CLASSIFY ExternalSpecification ISA Specification
+
+--[EXTERNAL SPECIFICATION VERSIONS]----------------------------------------------------------------
+  CONCEPT ExternalSpecificationVersion ""
+    CLASSIFY ExternalSpecificationVersion ISA SpecVersion
+
+  -- Use RELATION isVersionOf[SpecVersion*Specification] for link between MessageModelVersion and MessageModel
+
+--[CONTENT]----------------------------------------------------------------------------------------
+  RELATION externalSpecLinks[ExternalSpecificationVersion*LinkObject]
+
+ENDCONTEXT

@@ -1,0 +1,37 @@
+<h3 i18n>Login</h3>
+
+@if (isDevMode) {
+    <div class="dev-login">
+        <p class="secondary" i18n>Dev mode login</p>
+
+        <div class="row">
+            <label for="" i18n>Account id</label>
+
+            <input type="text" pInputText [(ngModel)]="devAccountId" />
+
+            <button
+                type="button"
+                pButton
+                class="p-button-rounded"
+                i18n-label
+                label="Dev log in"
+                (click)="devLogin()"
+            ></button>
+        </div>
+    </div>
+}
+
+@if (providers) {
+    <div class="oauth-login">
+        <p class="secondary" i18n>Please login using:</p>
+
+        <div class="providers">
+            @for (provider of providers; track provider) {
+                <a [href]="provider.loginUrl">
+                    <img [src]="serviceOrigin + '/' + provider.logo" [alt]="provider.name" />
+                    {{ provider.name }}
+                </a>
+            }
+        </div>
+    </div>
+}

@@ -1,0 +1,46 @@
+@if (specHelper.hasAcknowledgements(spec)) {
+    <div class="acknowledgements">
+        <div class="list">
+            @if (spec.More.Acknowledgements.Created_32_by.length) {
+                <h4 i18n>Created by</h4>
+            }
+            <ul>
+                @for (person of spec.More.Acknowledgements.Created_32_by; track person) {
+                    <li>
+                        <div class="name">{{ person._label_ }}</div>
+                        <app-ifcs-dropdown size="small" [resource]="person"></app-ifcs-dropdown>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <div class="list">
+            @if (spec.More.Acknowledgements.Authors.length) {
+                <h4 i18n>Authors</h4>
+            }
+            <ul>
+                @for (person of spec.More.Acknowledgements.Authors; track person) {
+                    <li>
+                        <div class="name">{{ person._label_ }}</div>
+                        <app-ifcs-dropdown size="small" [resource]="person"></app-ifcs-dropdown>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <div class="list">
+            @if (spec.More.Acknowledgements.Contributors.length) {
+                <h4 i18n>Contributors</h4>
+            }
+            <ul>
+                @for (person of spec.More.Acknowledgements.Contributors; track person) {
+                    <li>
+                        <div class="name">{{ person._label_ }}</div>
+
+                        <app-ifcs-dropdown size="small" [resource]="person"></app-ifcs-dropdown>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+}

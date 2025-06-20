@@ -1,0 +1,133 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        list-all-interfaces/list-all-interfaces.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>List all interfaces</h3>
+<!-- Box-TABLE.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-table
+        isRootBox
+        crud="cRud"
+        [interfaceComponent]="this"
+        [resource]="resource"
+        propertyName="List_32_all_32_interfaces"
+        [data]="resource.data"
+        tgtResourceType="PF__Interface"
+        placeholder="Add existing PF__Interface"
+        sortable sortBy="_sortValues_.Label" sortOrder="asc"
+        
+    >
+        <ng-template boxTableHeader>
+            <th pSortableColumn="_sortValues_.Interface">
+                <span>Interface</span>
+                <p-sortIcon field="_sortValues_.Interface"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Label">
+                <span>Label</span>
+                <p-sortIcon field="_sortValues_.Label"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Is_32_public">
+                <span>Is public</span>
+                <p-sortIcon field="_sortValues_.Is_32_public"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.Is_32_API">
+                <span>Is API</span>
+                <p-sortIcon field="_sortValues_.Is_32_API"></p-sortIcon>
+            </th>
+            <th>Nav items</th>
+            <th>For roles</th>
+        </ng-template>
+        <ng-template [boxTableRow]="resource.data" let-resource>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Interface"
+                    propertyName="Interface"
+                    label="Interface"
+                    crud="cRud"
+                    placeholder="Add PF__Interface"
+                    tgtResourceType="PF__Interface"
+                    isUni
+                    isTot
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-ALPHANUMERIC.html -->
+                <app-atomic-alphanumeric
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Label"
+                    propertyName="Label"
+                    label="Label"
+                    crud="cRud"
+                    isUni
+                    isTot
+                ></app-atomic-alphanumeric>
+            </td>
+            <td>
+                <!-- View-PROPERTY.html -->
+                <app-atomic-boolean
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Is_32_public"
+                    propertyName="Is_32_public"
+                    label="Is public"
+                    crud="cRud"
+                    isUni
+                    
+                ></app-atomic-boolean>
+            </td>
+            <td>
+                <!-- View-PROPERTY.html -->
+                <app-atomic-boolean
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Is_32_API"
+                    propertyName="Is_32_API"
+                    label="Is API"
+                    crud="cRud"
+                    isUni
+                    
+                ></app-atomic-boolean>
+            </td>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Nav_32_items"
+                    propertyName="Nav_32_items"
+                    label="Nav items"
+                    crud="cRud"
+                    placeholder="Add PF__NavMenuItem"
+                    tgtResourceType="PF__NavMenuItem"
+                    
+                    
+                ></app-atomic-object>
+            </td>
+            <td>
+                <!-- Atomic-OBJECT.html -->
+                <app-atomic-object
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.For_32_roles"
+                    propertyName="For_32_roles"
+                    label="For roles"
+                    crud="cRud"
+                    placeholder="Add Role"
+                    tgtResourceType="Role"
+                    
+                    
+                ></app-atomic-object>
+            </td>
+        </ng-template>
+    </app-box-table>
+</div>
+
+<ng-template #loading>
+    <app-box-table-loading [nrOfRows]="10"></app-box-table-loading>
+</ng-template>

@@ -1,0 +1,107 @@
+CONTEXT "SemanticTreehouse"
+
+--[VIEWS]------------------------------------------------------------------------------------------
+-- No view.
+
+--[User INTERFACES]--------------------------------------------------------------------------------
+INTERFACE "Json Schema Specification" FOR User : I[JsonSchemaSpecification] BOX <FORM showNavMenu>
+  [ "Specification"   : specName
+  , "Identifier"      : specId
+  , "Short description" : specShortDescription
+  , "Description"     : specDescription <DescriptionMD>
+  , "Versions"        : isVersionOf[SpecVersion*Specification]~;I[JsonSchemaSpecVersion] BOX <TABLE>
+    [ "Version"       : I
+    , "Version id"    : versionId
+    , "Status"        : versionStatus
+    , "Published"     : isPublished
+    , "Documentation" : specVersionDocumentation
+    , "Publication date" : publicationDate
+    , "Release notes" : releaseNotes
+    , "See also"      : relatedSpecVersion <SpecVersionLink>
+    ]
+  , "More"                  : I BOX <TABS>
+    [ "Related documents"   : specDocumentation
+    , "Used by"             : isVersionOf~;usesJsonSchemaDefinitionsFrom~;isVersionOf;I[MessageModel] BOX <TABLE>
+      [ "Message model"     : I[MessageModel]
+      , "Project"           : specProject
+      ]
+    , "Acknowledgements"    : I BOX <FORM hideSubOnNoRecords>
+      [ "Created by"        : specCreatedByOrg
+      , "Authors"           : isVersionOf~;specVersionAuthor
+      , "Contributors"      : isVersionOf~;specVersionContributor
+      ]
+    ]
+  , "Artefact"      : aboutSpecification~ BOX <FORM>
+    [ "createdAt"   : createdAt
+    , "createdBy"   : createdBy
+    ]
+  ]
+
+INTERFACE "Json Schema Specification version" FOR User : I[JsonSchemaSpecVersion] BOX <FORM showNavMenu>
+  [ "Version of"               : isVersionOf <SpecificationLink>
+  , "Version id"               : versionId
+  , "Status"                   : versionStatus
+  , "Documentation"            : specVersionDocumentation
+  , "Publication date"         : publicationDate
+  , "Release notes"            : releaseNotes <NoteMD>
+  , "Local content"            : localContent
+  , "Schema URL"               : externalUrl
+  , "Used by"                  : usesJsonSchemaDefinitionsFrom~  BOX <TABLE sortable sortBy="Message_32_model" order="asc">
+    [ "Message model"          : isVersionOf;I[MessageModel]
+    , "Version"                : I[MessageModelVersion]
+    , "Project"                : isVersionOf;specProject
+    ]
+  , "Acknowledgements"         : I BOX <FORM>
+    [ "Authors"                : specVersionAuthor
+    , "Contributors"           : specVersionContributor
+    ]
+  ]
+
+--[Beheerder INTERFACES]---------------------------------------------------------------------------
+INTERFACE "Edit Json Schema Specification" FOR Beheerder : I[JsonSchemaSpecification] CRuD BOX <FORM showNavMenu>
+  [ "Specification" : specId                              cRUd
+  , "Title"         : specName                            cRUd
+  , "Project"       : specProject                         cRUd
+  , "Highlighted"   : isHighlighted                       cRUd
+  , "Icon"          : specIconFile                        cRUd
+  , "IconFile"      : specIconFileObject                  CRUd
+  , "Short description" : specShortDescription            cRUd
+  , "Description"   : specDescription                     cRUd <DescriptionMD>
+  , "Versions"      : isVersionOf~;I[JsonSchemaSpecVersion] CRuD BOX <TABLE sortable sortBy="Version_32_id" order="desc">
+    [ "Version"       : I
+    , "Version id"    : versionId                         cRUd
+    , "Status"        : versionStatus                     cRUd
+    , "Locked"        : isLocked                          cRud
+    , "Published"     : isPublished                       cRUd
+    , "Highlighted"   : isHighlighted                     cRUd
+    ]
+  , "More"                  : I BOX <TABS>
+    [ "Related documents"   : specDocumentation           CRUd
+    , "Acknowledgements"    : I BOX <FORM>
+      [ "Created by"        : specCreatedByOrg            cRUd
+      , "Note"              : TXT "Authors and contributors are stated by version"
+      , "Authors"           : isVersionOf~;specVersionAuthor
+      , "Contributors"      : isVersionOf~;specVersionContributor
+      ]
+    ]
+  ]
+
+INTERFACE "Edit Json Schema Specification version" FOR Beheerder : I[JsonSchemaSpecVersion] cRuD BOX <TABS showNavMenu>
+  [ "Version mngt"             : I INTERFACE "EditSpecVersionInfo"
+  , "Schema content"           : I BOX <FORM>
+    [ "Schema URL"             : externalUrl              cRUd
+    , "Local content"          : localContent             cRUd
+    ]
+  , "Release notes"            : releaseNotes             cRUd <NoteMD>
+  , "Used by"                  : usesJsonSchemaDefinitionsFrom~ cRud BOX <TABLE sortable sortBy="Message_32_model" order="asc">
+    [ "Message model"          : isVersionOf;I[MessageModel]      cRud
+    , "Version"                : I[MessageModelVersion]           cRud
+    , "Project"                : isVersionOf;specProject          cRud
+    ]
+  , "Acknowledgements"         : I BOX <FORM>
+    [ "Authors"                : specVersionAuthor        cRUd
+    , "Contributors"           : specVersionContributor   cRUd
+    ]
+  ]
+
+ENDCONTEXT

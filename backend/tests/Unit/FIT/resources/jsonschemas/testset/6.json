@@ -1,0 +1,55 @@
+{
+    "$id": "https://www.semantic-treehouse.nl/fit/jsonschema/testset/6.json",
+    "$schema": "https://json-schema.org/draft-07/schema",
+    "title": "Product OneOfs: OneOf single, and nested once.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string",
+            "format": "uri"
+        },
+        "oldIds": {
+            "oneOf": [
+                {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "uri"
+                    }
+                },
+                {
+                    "type": "string",
+                    "format": "uri"
+                }
+            ]
+        },
+        "nestedIds": {
+            "oneOf": [
+                {
+                    "oneOf": [
+                        {
+                            "type": "string",
+                            "format": "uri"
+                        },
+                        {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    ]
+                },
+                {
+                    "oneOf": [
+                        {
+                            "type": "string",
+                            "format": "time"
+                        },
+                        {
+                            "type": "string",
+                            "format": "date-time"
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

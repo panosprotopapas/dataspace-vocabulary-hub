@@ -1,0 +1,78 @@
+@use "../../styles/abstracts" as *;
+
+/**
+ * You can theme the application for specific instances by putting css variables 
+ * in the the blank `./theme.scss` file.
+ * See this file for the variables that can be used, and feel free to implement more where needed.
+ */
+
+/* Colors */
+:root {
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #eeeeee;
+  --gray-300: #e0e0e0;
+  --gray-400: #bdbdbd;
+  --gray-500: #9e9e9e;
+  --gray-600: #757575;
+  --gray-700: #616161;
+  --gray-800: #424242;
+  --gray-900: #212121;
+
+  // british spelling grey
+  --grey-50: var(--gray-50);
+  --grey-100: var(--gray-100);
+  --grey-200: var(--gray-200);
+  --grey-300: var(--gray-300);
+  --grey-400: var(--gray-400);
+  --grey-500: var(--gray-500);
+  --grey-600: var(--gray-600);
+  --grey-700: var(--gray-700);
+  --grey-800: var(--gray-800);
+  --grey-900: var(--gray-900);
+
+  // SETU coloring
+  // Generated with #1a70b8 from https://uicolors.app/create
+  --setu-50: #ecfdff;
+  --setu-100: #d0f7fd;
+  --setu-200: #a6edfb;
+  --setu-300: #69def7;
+  --setu-400: #24c5ec;
+  --setu-500: #09b6e3; // SETU color provided
+  --setu-600: #0a86b0;
+  --setu-700: #0f6b8f;
+  --setu-800: #165774;
+  --setu-900: #174962;
+  --setu: #0060aa;
+  --setu-accent: #f99300; // SETU accent color
+
+  // STH coloring
+  --primary-color: var(--setu);
+  --primary-color-50: var(--setu-50);
+  --primary-color-100: var(--setu-100);
+  --primary-color-200: var(--setu-200);
+  --primary-color-300: var(--setu-300);
+  --primary-color-400: var(--setu-400);
+  --primary-color-500: var(--setu-500);
+  --primary-color-600: var(--setu-600);
+  --primary-color-700: var(--setu-700);
+  --primary-color-800: var(--setu-800);
+  --primary-color-900: var(--setu-900);
+
+  --text-primary: var(--grey-800);
+  --text-secondary: var(--grey-500);
+
+  --sth-accent: var(--setu-accent);
+}
+
+/* Specific situations */
+:root {
+  --menu-background: var(--setu);
+}
+
+.sidebar .logo-row img {
+  @include desktop {
+    // Overwrite header height
+    height: initial !important;
+  }
+}

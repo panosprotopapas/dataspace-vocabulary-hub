@@ -1,0 +1,22 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(20px);
+}
+
+.section {
+  @include flex-col(10px);
+
+  > h5 {
+    font-size: 1rem;
+    font-weight: normal;
+  }
+
+  > .explanation {
+    opacity: 0.5;
+  }
+}
+
+.code-example {
+  --code-example-label-font-weight: normal;
+}

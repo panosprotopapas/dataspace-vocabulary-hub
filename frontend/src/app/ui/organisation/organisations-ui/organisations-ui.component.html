@@ -1,0 +1,12 @@
+<header>
+    @if (auth.isAccessible("New_47_edit_32_organization")) {
+        <p-button
+            label="New organization"
+            i18n-label
+            icon="pi pi-plus"
+            (click)="createOrganization()"
+        />
+    }
+</header>
+
+<app-organizations />

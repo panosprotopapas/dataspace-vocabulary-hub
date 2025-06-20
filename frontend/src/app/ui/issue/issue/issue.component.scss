@@ -1,0 +1,62 @@
+@use "../../../../styles/abstracts" as *;
+
+.main {
+  @include desktop {
+    @include flex-row(30px);
+    padding-bottom: 30px;
+  }
+  @include mobile {
+    @include flex-col(30px);
+  }
+
+  .thread {
+    @include flex-col(24px, $center-x: true);
+    align-items: stretch;
+    max-width: 640px;
+    width: 100%;
+
+    .create-wrap {
+      @include flex-col(10px);
+      border: 1px solid var(--grey-300);
+      border-radius: 5px;
+      padding: 15px;
+
+      button {
+        align-self: flex-start;
+      }
+    }
+  }
+
+  .sideRight {
+    width: 160px;
+    @include flex-col(16px);
+
+    .label {
+      color: var(--text-secondary);
+      font-size: 12px;
+      line-height: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+.discussionStatus {
+  @include flex-col(5px);
+
+  .statusLabel {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .status {
+    @include flex-row(8px, $center-y: true);
+  }
+}
+
+.pills {
+  @include flex-col(5px);
+}

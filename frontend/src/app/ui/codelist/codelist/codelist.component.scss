@@ -1,0 +1,88 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(20px);
+}
+
+.header {
+  @include flex-row(0, $center-y: true);
+
+  .spacer {
+    flex: 1;
+  }
+}
+
+.meta-row {
+  @include flex-row(20px, $center-y: true, $wrap: true);
+
+  .type {
+    color: var(--text-secondary);
+  }
+
+  .pill {
+    background: var(--grey-500);
+    color: white;
+    padding: 3px 7px;
+    border-radius: 20px;
+
+    .pi {
+      font-size: 14px;
+      position: relative;
+      top: 1px;
+    }
+  }
+
+  a.pill {
+    &:hover {
+      background: var(--grey-600);
+    }
+  }
+}
+
+.maintained-by {
+  .label {
+    color: var(--text-secondary);
+  }
+}
+
+.note {
+  margin-bottom: 20px;
+}
+
+.main-row {
+  @include desktop {
+    @include flex-row(40px);
+  }
+  @include mobile {
+    @include flex-col(20px);
+  }
+
+  > * {
+    flex: 1;
+  }
+}
+
+.right-col {
+  @include flex-col(50px);
+
+  .review {
+    @include flex-col();
+  }
+
+  .used-by {
+    @include flex-col();
+
+    .header-row {
+      @include flex-row($center-y: true);
+      justify-content: space-between;
+
+      .search {
+        max-width: 150px;
+      }
+    }
+  }
+}
+
+.export-panel {
+  @include flex-col();
+}

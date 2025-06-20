@@ -1,0 +1,174 @@
+<!-- Validation result -->
+<h4 i18n>Validation result</h4>
+
+<!-- Step 1. Syntax validation -->
+<div class="section">
+    <h5 i18n>1. Syntax validation</h5>
+    @if (validationResult().syntax_valid) {
+        <div class="alert alert-success">
+            <div class="head">
+                <i class="pi pi-check"></i>
+                <span i18n>Valid syntax</span>
+            </div>
+        </div>
+    }
+
+    <!-- Syntax and schema validation errors -->
+    <!-- Fatal and error-->
+    @for (issue of validationResult().syntax_errors.error; track $index) {
+        <app-schema-issue
+            [validationResult]="validationResult()"
+            [issue]="issue"
+            severity="error"
+        ></app-schema-issue>
+    }
+
+    <!-- Warning -->
+    @for (issue of validationResult().syntax_errors.warning; track $index) {
+        <app-schema-issue
+            [validationResult]="validationResult()"
+            [issue]="issue"
+            severity="warning"
+        ></app-schema-issue>
+    }
+</div>
+
+<!-- Only show the rest of the validation result when the syntax (step 1) is valid -->
+@if (validationResult().syntax_valid) {
+    <!-- Step 2. Schema validation -->
+    <div class="section">
+        <h5 i18n>2. Schema validation</h5>
+
+        <!-- Success -->
+        @if (validationResult().schema_valid) {
+            <div class="alert alert-success">
+                <div class="head">
+                    <i class="pi pi-check"></i>
+                    <span i18n>Complies with schema(s)</span>
+                </div>
+            </div>
+        }
+
+        <!-- No schema -->
+        @if (validationResult().schema_valid === null) {
+            <div class="alert alert-info">
+                <div class="head">
+                    <span class="pi pi-info-circle"></span>
+                    <span i18n>No schema provided to check with</span>
+                </div>
+            </div>
+        }
+
+        <!-- Syntax and schema validation errors -->
+        <!-- Fatal and error-->
+        @for (issue of validationResult().schema_errors.error; track $index) {
+            <app-schema-issue
+                [validationResult]="validationResult()"
+                [issue]="issue"
+                severity="error"
+            ></app-schema-issue>
+        }
+
+        <!-- Warning -->
+        @for (issue of validationResult().schema_errors.warning; track $index) {
+            <app-schema-issue
+                [validationResult]="validationResult()"
+                [issue]="issue"
+                severity="warning"
+            ></app-schema-issue>
+        }
+    </div>
+
+    <!-- Step 3. Additional validation rules validation -->
+    <div class="section">
+        <h5 i18n>3. Additional validation rules</h5>
+
+        <!-- Success -->
+        @if (validationResult().business_rules_valid) {
+            <div class="alert alert-success">
+                <div class="head">
+                    <i class="pi pi-check"></i>
+                    <span i18n>All rules validated successfully</span>
+                </div>
+            </div>
+        }
+        <!-- Info when no validation rules checked-->
+        @if (validationResult().business_rules_valid === null) {
+            <div class="alert alert-info">
+                <div class="head">
+                    <i class="pi pi-check"></i>
+                    <span i18n>There are no additional validation rules checked</span>
+                </div>
+            </div>
+        }
+
+        <!-- Errors -->
+        @for (rule of validationResult().business_rules_report.error; track $index) {
+            <app-rule-issue
+                [validationResult]="validationResult()"
+                [rule]="rule"
+                severity="error"
+            ></app-rule-issue>
+        }
+
+        <!-- Warnings -->
+        @for (rule of validationResult().business_rules_report.warning; track $index) {
+            <app-rule-issue
+                [validationResult]="validationResult()"
+                [rule]="rule"
+                severity="warning"
+            ></app-rule-issue>
+        }
+
+        <!-- Notices -->
+        @for (rule of validationResult().business_rules_report.notice; track $index) {
+            <app-rule-issue
+                [validationResult]="validationResult()"
+                [rule]="rule"
+                severity="notice"
+            ></app-rule-issue>
+        }
+
+        <!-- Infos -->
+        @for (rule of validationResult().business_rules_report.info; track $index) {
+            <app-rule-issue
+                [validationResult]="validationResult()"
+                [rule]="rule"
+                severity="info"
+            ></app-rule-issue>
+        }
+
+        <!-- Debug -->
+        @for (rule of validationResult().business_rules_report.debug; track $index) {
+            <app-rule-issue
+                [validationResult]="validationResult()"
+                [rule]="rule"
+                severity="debug"
+            ></app-rule-issue>
+        }
+    </div>
+}
+<!-- end step3 -->
+
+<!-- Detailed validation reports -->
+@if (validationResult().business_rules_valid !== null) {
+    <div class="section">
+        <h5 i18n>4. Detailed validation reports</h5>
+
+        <div class="explanation">
+            <ng-container i18n>The following validation reports are formatted in</ng-container>
+            <a href="https://en.wikipedia.org/wiki/Schematron" target="_blank" i18n>
+                Schematron Validation Report Language (SVRL)
+            </a>
+            <ng-container i18n>format.</ng-container>
+        </div>
+
+        @for (svrl of validationResult().svrl_reports; track svrl; let i = $index) {
+            <app-code-example
+                class="code-example"
+                [label]="'SVRL report ' + (i + 1)"
+                [code]="svrl"
+            ></app-code-example>
+        }
+    </div>
+}

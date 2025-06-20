@@ -1,0 +1,194 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        edit-subscription-type/edit-subscription-type.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>Edit subscription type</h3>
+<!-- Box-FORM.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-form
+        isRootBox
+        crud="cRuD" 
+        [interfaceComponent]="this" 
+        [resource]="resource"
+        propertyName="Edit_32_subscription_32_type"
+        [data]="[resource.data]"
+        tgtResourceType="SubscriptionType"
+        placeholder="Add existing SubscriptionType"
+        isUni
+        isTot
+    >
+        <ng-template [boxFormTemplate]="[resource.data]" let-resource>
+            <div class="formgrid grid">
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Community</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Community"
+                            propertyName="Community"
+                            label="Community"
+                            crud="cRud"
+                            placeholder="Add Community"
+                            tgtResourceType="Community"
+                            isUni
+                            isTot
+                        ></app-atomic-object>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Identifier</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-ALPHANUMERIC.html -->
+                        <app-atomic-alphanumeric
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Identifier"
+                            propertyName="Identifier"
+                            label="Identifier"
+                            crud="cRUd"
+                            isUni
+                            isTot
+                        ></app-atomic-alphanumeric>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Label</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-ALPHANUMERIC.html -->
+                        <app-atomic-alphanumeric
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Label"
+                            propertyName="Label"
+                            label="Label"
+                            crud="cRUd"
+                            isUni
+                            isTot
+                        ></app-atomic-alphanumeric>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Role</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Role"
+                            propertyName="Role"
+                            label="Role"
+                            crud="cRUd"
+                            placeholder="Add Role"
+                            tgtResourceType="Role"
+                            isUni
+                            
+                        ></app-atomic-object>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Groups</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Groups"
+                            propertyName="Groups"
+                            label="Groups"
+                            crud="cRUd"
+                            placeholder="Add Group"
+                            tgtResourceType="Group"
+                            
+                            
+                        ></app-atomic-object>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Subscriptions</label>
+                    <div class="box-form-value">
+                        <!-- Box-TABLE.html -->
+                        <div >
+                            <app-box-table
+                                crud="cRuD"
+                                [interfaceComponent]="this"
+                                [resource]="resource"
+                                propertyName="Subscriptions"
+                                [data]="resource.Subscriptions"
+                                tgtResourceType="Subscription"
+                                placeholder="Add existing Subscription"
+                                sortable sortBy="_sortValues_.Account" sortOrder="desc"
+                                
+                            >
+                                <ng-template boxTableHeader>
+                                    <th pSortableColumn="_sortValues_.Account">
+                                        <span>Account</span>
+                                        <p-sortIcon field="_sortValues_.Account"></p-sortIcon>
+                                    </th>
+                                    <th pSortableColumn="_sortValues_.Start_32_datetime">
+                                        <span>Start datetime</span>
+                                        <p-sortIcon field="_sortValues_.Start_32_datetime"></p-sortIcon>
+                                    </th>
+                                    <th pSortableColumn="_sortValues_.End_32_datetime">
+                                        <span>End datetime</span>
+                                        <p-sortIcon field="_sortValues_.End_32_datetime"></p-sortIcon>
+                                    </th>
+                                </ng-template>
+                                <ng-template [boxTableRow]="resource.Subscriptions" let-resource>
+                                    <td>
+                                        <!-- Atomic-OBJECT.html -->
+                                        <app-atomic-object
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Account"
+                                            propertyName="Account"
+                                            label="Account"
+                                            crud="cRud"
+                                            placeholder="Add Account"
+                                            tgtResourceType="Account"
+                                            isUni
+                                            isTot
+                                        ></app-atomic-object>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-DATETIME.html -->
+                                        <app-atomic-datetime
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Start_32_datetime"
+                                            propertyName="Start_32_datetime"
+                                            label="Start datetime"
+                                            crud="cRud"
+                                            isUni
+                                            isTot
+                                        ></app-atomic-datetime>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-DATETIME.html -->
+                                        <app-atomic-datetime
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.End_32_datetime"
+                                            propertyName="End_32_datetime"
+                                            label="End datetime"
+                                            crud="cRud"
+                                            isUni
+                                            
+                                        ></app-atomic-datetime>
+                                    </td>
+                                </ng-template>
+                            </app-box-table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </app-box-form>
+</div>
+
+<ng-template #loading>
+    <app-box-form-loading></app-box-form-loading>
+</ng-template>

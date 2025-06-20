@@ -1,0 +1,6 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col();
+  align-items: flex-start;
+}

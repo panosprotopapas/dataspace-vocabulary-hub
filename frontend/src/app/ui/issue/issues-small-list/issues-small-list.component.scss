@@ -1,0 +1,50 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col;
+}
+
+.issue {
+  @include flex-row(10px, $center-y: true);
+  cursor: pointer;
+  color: inherit;
+
+  &:hover {
+    border-radius: 5px;
+    background: var(--grey-100);
+  }
+
+  .statusImg {
+    width: 18px;
+    transition: transform 0.2s;
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+
+  .body {
+    flex: 1;
+    @include flex-col(4px);
+
+    .title-wrap {
+      line-height: 1.3;
+
+      .id {
+        color: var(--primary-color-800);
+      }
+    }
+  }
+
+  .meta {
+    @include flex-row();
+    column-gap: 20p;
+    row-gap: 5px;
+    align-items: baseline;
+    flex-wrap: wrap;
+    color: var(--text-secondary);
+
+    .pi {
+      font-size: 13px;
+    }
+  }
+}

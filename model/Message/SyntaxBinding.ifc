@@ -1,0 +1,40 @@
+CONTEXT "SemanticTreehouse"
+
+INTERFACE "Edit syntax binding" FOR Beheerder : I[SyntaxBinding] cRuD BOX <TABS>
+  [ "Options"                     : I BOX <FORM>
+    [ "Binding for"               : bindingFor                          cRud
+    , "Syntax"                    : syntaxType                          cRUd
+    , "Name"                      : name[SyntaxBinding*Name]            cRUd
+    , "Validator enabled"         : validatorEnabled                    cRUd
+    , "Validate schema"           : validateSchema                      cRUd
+    , "Validate business rules"   : validateBRs                         cRUd
+    , "Validate codelist values (experimental)" : validateCodelists     cRUd
+    ]
+  , "Validation"                  : I BOX <RAW>
+    [ "XML"                       : I /\ syntaxType;"XML";syntaxType~ BOX <FORM>
+      [ "Include generated schema": includeGeneratedSchema              cRUd
+      , "XML schema"              : rootSchema                          CRUd
+      , "Schematron"              : syntaxSchematronObject              CRuD BOX <TABLE>
+        [ "Name"                  : name                                cRUd
+        , "Default on"            : selectedByDefault                   cRUd
+        , "File"                  : fileRef                             CRUd
+        , "Content"               : content                             cRUd <XMLCode>
+        ]
+      ]
+    , "JSON"                        : I /\ syntaxType;"JSON";syntaxType~ BOX <FORM>
+      [ "Include generated schema"  : includeGeneratedSchema              cRUd
+      , "JSON schemas"              : schemaFromJsonSchemaSpecVersion     cRUd
+      ]
+    ]
+  , "Examples"                    : syntaxExampleObject                 CRuD BOX <FORM>
+    [ "Name"                      : exampleObjectName                   cRUd
+    , "Content"                   : content                             cRUd <XMLCode>
+    ]
+  , "Examples from root element"  : syntax~ /\ bindingFor;rootNode;elmExampleObject cRud BOX <FORM> -- not editiable here !!
+    [ "Root element"              : elmExampleObject~                   cRud <ElementPath>
+    , "Example name"              : exampleObjectName                   cRud
+    , "Content"                   : content                             cRud <XMLCode>
+    ]
+  ]
+
+ENDCONTEXT

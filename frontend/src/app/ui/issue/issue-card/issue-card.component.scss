@@ -1,0 +1,137 @@
+@use "../../../../styles/abstracts" as *;
+
+$avatarSize: 40px;
+
+.comment {
+  @include flex-row;
+  padding: 20px 15px;
+  border: 1px solid var(--grey-300);
+  border-radius: 5px;
+
+  .avatar {
+    width: $avatarSize;
+    height: $avatarSize;
+    background: #b3e5fc;
+    border-radius: 50%;
+    @include center-children;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-primary);
+    flex-shrink: 0;
+
+    @include desktop {
+      &.mobile-only {
+        display: none;
+      }
+    }
+  }
+
+  .left {
+    @include flex-row(16px, true);
+    @include mobile {
+      display: none;
+    }
+  }
+
+  .middle {
+    @include flex-col(20px);
+    flex: 1;
+
+    .meta-wrap {
+      @include desktop {
+        margin-bottom: -10px;
+      }
+
+      @include mobile {
+        @include flex-row($center-y: true);
+      }
+
+      .meta {
+        @include desktop {
+        }
+        @include flex-row($gap: 10px, $center-y: true, $wrap: true);
+        @include mobile {
+          flex-wrap: wrap;
+          row-gap: 0px;
+        }
+        color: var(--text-secondary);
+        min-height: $avatarSize;
+
+        .value:not(:last-of-type) {
+          &::after {
+            content: "•";
+            padding-left: 10px;
+          }
+        }
+
+        .spacer {
+          flex: 1;
+        }
+
+        .type {
+          padding: 5px 10px;
+          border-radius: 50px;
+          background: var(--grey-200);
+          position: relative;
+          top: -1px;
+          color: var(--grey-900);
+
+          // &.status-rejected {
+          //   background: #ffdcdc;
+          //   color: #5e1b1b;
+          // }
+          // &.status-next-release {
+          //   background: #e3ffeb;
+          //   color: #1b5e20;
+          // }
+          &.type-solution {
+            background: #fff9c4;
+            color: #453e01;
+          }
+
+          @include flex-row(5px, $center-y: true);
+        }
+      }
+    }
+
+    .header {
+      @include flex-col();
+      .scope {
+        color: var(--grey-500);
+        cursor: pointer;
+
+        &:hover {
+          color: #00796b;
+        }
+      }
+    }
+
+    .part {
+      @include flex-col(5px);
+
+      > h5 {
+        font-size: 1rem;
+        font-weight: normal;
+        color: var(--text-secondary);
+      }
+
+      .body {
+        line-height: 1.5;
+      }
+
+      .two-columns {
+        @include desktop {
+          columns: 2;
+        }
+      }
+    }
+
+    .attachments {
+      @include flex-col(10px);
+    }
+
+    .actions {
+      @include flex-row(16px, true);
+    }
+  }
+}

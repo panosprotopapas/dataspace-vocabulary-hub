@@ -1,0 +1,6 @@
+src/app/generated/**/*
+src/app/backend_extra/**/*
+src/app/ui/general/ckeditor/ckeditor.js
+src/locale/*.xlf
+src/styles/global/prime-theme.scss
+/README.md

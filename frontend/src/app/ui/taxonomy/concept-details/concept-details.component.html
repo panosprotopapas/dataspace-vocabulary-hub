@@ -1,0 +1,216 @@
+@if (loading) {
+    <div class="spinner"></div>
+}
+
+@if (concept) {
+    <div class="top-row">
+        <div class="titles">
+            <h3 class="name">
+                {{ concept.Semantics.Preferred_32_label ?? concept.Semantics.Local_32_name }}
+            </h3>
+
+            <div class="subtitle">
+                <span class="uri" [title]="concept.Semantics.URI._label_">
+                    {{ concept.Semantics.URI._label_ }}
+                </span>
+                <i
+                    class="pi pi-info-circle"
+                    i18n-title
+                    title="URI that uniquely identies this taxonomy concept"
+                ></i>
+            </div>
+        </div>
+
+        @if (!concept.Semantics.Hide_32_tree_32_export) {
+            <button
+                type="button"
+                pButton
+                class="more-btn p-button-rounded p-button-icon-only p-button-sm"
+                icon="pi pi-download"
+                (click)="export.toggle($event)"
+            ></button>
+
+            <!-- Dropdown -->
+            <p-overlayPanel #export>
+                <ng-template pTemplate>
+                    <div class="dropdown">
+                        <a
+                            href="api/v1/taxonomy/{{ concept.Semantics.Scheme._id_ }}/version/{{
+                                taxonomyVersionId
+                            }}/export/csv?entryConcept={{ concept._id_ }}&levels=5"
+                            target="_blank"
+                        >
+                            <i class="pi pi-fw pi-download"></i>
+                            <span i18n>Export subset to CSV</span>
+                        </a>
+                    </div>
+                </ng-template>
+            </p-overlayPanel>
+        }
+
+        <button
+            type="button"
+            pButton
+            class="close-btn p-button-rounded p-button-text p-button-icon-only p-button-sm"
+            icon="pi pi-times-circle"
+            (click)="closeClicked.emit()"
+        ></button>
+    </div>
+
+    @if (concept.Semantics.Alternative_32_label.length) {
+        <div class="row">
+            <div class="label">
+                <span i18n>Alternative label</span>
+                <i
+                    class="pi pi-info-circle"
+                    i18n-title
+                    title="An alternative label for the concept. E.g. acronyms, abbreviations and spelling variants"
+                ></i>
+            </div>
+            <div class="value many">
+                @for (altLabel of concept.Semantics.Alternative_32_label; track altLabel) {
+                    <span>
+                        {{ altLabel }}
+                    </span>
+                }
+            </div>
+        </div>
+    }
+
+    @if (concept.Semantics.Definition) {
+        <div class="row">
+            <div class="label" i18n>Definition</div>
+            <div class="value">{{ concept.Semantics.Definition }}</div>
+        </div>
+    }
+
+    @for (field of concept.Semantics.Meta_32_data | orderBy: "seqNr" : "asc"; track field) {
+        <div class="row">
+            <div class="label">
+                <span>{{ field.label }}</span>
+                @if (field.description) {
+                    <i class="pi pi-info-circle" title="{{ field.description }}"></i>
+                }
+            </div>
+            <div class="value">{{ field.value }}</div>
+        </div>
+    }
+
+    @if (concept.Semantics.Usage_32_notes.length) {
+        <div class="row">
+            <div class="label" i18n>Usage notes</div>
+            <div class="value">
+                @for (note of concept.Semantics.Usage_32_notes; track note) {
+                    <div class="usage-note">
+                        <div class="user-text" [appMarkdown]="note"></div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (concept.Semantics.Broader.length) {
+        <div class="row">
+            <div class="label" i18n>Broader</div>
+            <div class="value many">
+                @for (parent of broader(); track parent) {
+                    <a class="broader-link" (click)="parentClicked(parent)">
+                        {{ parent._label_ }}
+                    </a>
+                }
+
+                @if (concept.Semantics.Broader.length > cutoff && !expandBroader) {
+                    <div>...</div>
+                }
+                @if (concept.Semantics.Broader.length > cutoff) {
+                    <a
+                        (click)="expandBroader = !expandBroader"
+                        class="p-button p-button-sm p-button-outlined p-button-rounded"
+                    >
+                        {{ expandBroader ? "Hide" : "Show" }}
+                        {{ concept.Semantics.Broader.length - cutoffShow }} more
+                    </a>
+                }
+            </div>
+        </div>
+    }
+
+    @if (concept.Semantics.Narrower.length) {
+        <div class="row">
+            <div class="label" i18n>Narrower</div>
+            <div class="value many">
+                @for (child of narrower(); track child) {
+                    <a class="narrower-link" (click)="childClicked(child)">
+                        {{ child._label_ }}
+                    </a>
+                }
+
+                @if (concept.Semantics.Narrower.length > cutoff && !expandNarrower) {
+                    <div>...</div>
+                }
+                @if (concept.Semantics.Narrower.length > cutoff) {
+                    <a
+                        (click)="expandNarrower = !expandNarrower"
+                        class="p-button p-button-sm p-button-outlined p-button-rounded"
+                    >
+                        {{ expandNarrower ? "Hide" : "Show" }}
+                        {{ concept.Semantics.Narrower.length - cutoffShow }} more
+                    </a>
+                }
+            </div>
+        </div>
+    }
+
+    @if (concept.Used_32_in.Taxonomy_32_versions.length) {
+        <div class="row">
+            <div class="label" i18n>Used in</div>
+            <div class="value">
+                @for (version of concept.Used_32_in.Taxonomy_32_versions; track version) {
+                    <div class="version">
+                        <a
+                            (click)="taxonomyVersionClicked.emit(version._id_)"
+                            style="cursor: pointer"
+                        >
+                            {{ version._view_.name }} v{{ version._view_.versionId }}
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <div class="row">
+        <div class="label" i18n>Issues</div>
+        <div class="value">
+            @if (concept.artefact.issues.length === 0) {
+                <div class="no-issues" i18n>No issues</div>
+            }
+
+            <app-issues-small-list
+                #smallIssueList
+                [issues]="concept.artefact.issues"
+            ></app-issues-small-list>
+
+            <div>
+                @if (!newIssue) {
+                    <button
+                        (click)="newIssue = true"
+                        type="button"
+                        pButton
+                        class="p-button-rounded p-button-outlined p-button-sm"
+                        icon="pi pi-plus"
+                        i18n-label
+                        label="Create new"
+                    ></button>
+                }
+
+                @if (newIssue) {
+                    <app-issue-form
+                        (createIssue)="onCreateIssue($event)"
+                        [loading]="loading"
+                    ></app-issue-form>
+                }
+            </div>
+        </div>
+    </div>
+}

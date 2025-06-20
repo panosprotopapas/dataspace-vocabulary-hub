@@ -1,0 +1,32 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema",
+    "$id": "https://example.com/product-1.schema.json",
+    "title": "Product",
+    "description": "Single level now also with arrays",
+    "type": "object",
+    "properties": {
+        "productId": {
+            "description": "The unique identifier for a product",
+            "type": "integer"
+        },
+        "productTags": {
+            "description": "Search tags that characterize the product.",
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "minItems": 2
+        },
+        "manufacturers": {
+            "description": "Company names that manufacture this product.",
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "required": [
+        "productId",
+        "manufacturers"
+    ]
+}

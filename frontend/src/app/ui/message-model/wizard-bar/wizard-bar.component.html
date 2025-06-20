@@ -1,0 +1,27 @@
+<div class="bar">
+    @for (step of steps; track step; let last = $last) {
+        <a
+            class="step"
+            [class.active]="activeStep === step.number"
+            [class.is-clickable]="step.routerLink()"
+            [routerLink]="step.routerLink()"
+        >
+            <span class="number">{{ step.number }}</span>
+            <span class="title">{{ step.title }}</span>
+        </a>
+
+        @if (!last) {
+            <svg
+                class="separator"
+                viewBox="0 0 10 40"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                preserveAspectRatio="none"
+            >
+                <path d="M1 0L10 20L1 40" stroke="#E0E0E0" />
+            </svg>
+        }
+    }
+</div>
+
+<ng-content select="[right]"></ng-content>

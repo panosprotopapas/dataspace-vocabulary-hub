@@ -1,0 +1,136 @@
+@use "../../../../styles/abstracts" as *;
+@use "sass:math";
+
+$labelWidth: 100px;
+$rowGap: 10px;
+
+:host {
+  @include flex-col(30px);
+  @include desktop {
+    max-width: 600px;
+  }
+  @include mobile {
+    max-width: 100vw;
+  }
+  min-width: 300px;
+  padding: 20px 30px;
+  position: relative; // for close-btn
+
+  .top-row {
+    @include flex-row(10px, $center-y: true);
+    justify-content: space-between;
+    padding-right: 10px;
+    margin-bottom: -10px;
+
+    .more-btn {
+      margin-right: -20px;
+      flex-shrink: 0;
+    }
+
+    .uri {
+      color: var(--text-secondary);
+      @include ellipsis;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+  }
+
+  .titles {
+    @include flex-col(10px);
+    flex: 1;
+
+    .name {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .subtitle {
+      @include flex-row;
+      color: var(--text-secondary);
+    }
+  }
+
+  .row {
+    @include desktop {
+      @include flex-row($rowGap);
+    }
+    @include mobile {
+      @include flex-col;
+    }
+
+    > .label {
+      width: $labelWidth;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+    }
+
+    > .value {
+      @include flex-col();
+      flex: 1;
+
+      &.many {
+        gap: 5px;
+
+        .p-button {
+          align-self: flex-start;
+        }
+      }
+    }
+
+    .version {
+      @include flex-row($center-y: true);
+    }
+
+    .pi {
+      margin-left: 0.5em;
+    }
+  }
+
+  .usage-note {
+    line-height: 1.5;
+  }
+
+  .broader-link,
+  .narrower-link {
+    cursor: pointer;
+  }
+
+  .code-example {
+    // Use all space available for code examples, as they are usually quite wide
+    --code-example-pre-margin: 0 0 0 #{-$labelWidth - $rowGap};
+  }
+
+  .usage-note {
+    line-height: 1.5;
+  }
+
+  .syntax-bindings {
+    @include flex-col(15px);
+  }
+}
+
+.dropdown {
+  @include flex-col;
+
+  button,
+  label,
+  a {
+    @include flex-row(5px);
+    color: var(--primary-color-800);
+
+    img,
+    input[type="checkbox"],
+    .pi {
+      width: 14px;
+      height: 14px;
+    }
+
+    .pi {
+      color: var(--primary-color-500);
+      font-size: 14px;
+    }
+  }
+}

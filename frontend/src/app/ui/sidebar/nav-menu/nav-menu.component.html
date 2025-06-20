@@ -1,0 +1,49 @@
+@for (group of menuItems; track group) {
+    @if (group.length > 0) {
+        <ul class="menu">
+            @for (item of group; track item) {
+                <li>
+                    @if (item.routerLink) {
+                        <a
+                            [routerLink]="item.routerLink"
+                            routerLinkActive="active"
+                            [class]="item.cssClass"
+                        >
+                            @if (item.icon) {
+                                <i [ngClass]="item.icon"></i>
+                            }
+
+                            {{ item.label }}
+                        </a>
+                    } @else {
+                        <a [href]="item.url" [target]="item.target ?? '_blank'">
+                            @if (item.icon) {
+                                <i [ngClass]="item.icon"></i>
+                            }
+                            {{ item.label }}
+                        </a>
+                    }
+
+                    @if (item.children?.length) {
+                        <ul>
+                            @for (child of item.children; track child) {
+                                <li>
+                                    <a [routerLink]="child.routerLink" routerLinkActive="active">
+                                        @if (child.icon) {
+                                            <i [ngClass]="child.icon"></i>
+                                        }
+
+                                        {{ child.label }}
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </li>
+            }
+        </ul>
+        @if (!$last) {
+            <hr />
+        }
+    }
+}

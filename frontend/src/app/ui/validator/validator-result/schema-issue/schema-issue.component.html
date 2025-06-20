@@ -1,0 +1,33 @@
+<div [class]="'alert alert-' + severity()">
+    <div class="head">
+        <i [class]="icon"></i>
+
+        <span class="message">
+            {{ issue().message }}
+        </span>
+
+        @if (issue().line) {
+            <span class="line" i18n> (line {{ issue().line }}:{{ issue().column }})</span>
+        }
+    </div>
+
+    @if (issue().line; as lineNr) {
+        <div class="body">
+            <div class="lines">
+                @for (
+                    line of validatorService.getXmlLines(
+                        validationResult().validationRequest,
+                        lineNr,
+                        2
+                    );
+                    track $index
+                ) {
+                    <div class="line" [class.highlight]="line.number === issue().line">
+                        <div class="number">{{ line.number }}</div>
+                        <pre>{{ line.line }}</pre>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

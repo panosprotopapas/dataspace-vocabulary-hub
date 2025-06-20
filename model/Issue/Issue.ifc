@@ -1,0 +1,122 @@
+CONTEXT "SemanticTreehouse"
+
+VIEW "Issue"          : Issue DEFAULT { txt1 : TXT "#", id : iid, txt2 : TXT " - ", title : title } ENDVIEW
+VIEW "IssueNoView"    : Issue {} ENDVIEW
+VIEW "RequestMD"      : Request HTML TEMPLATE "View-Markdown.html" ENDVIEW
+VIEW "SolutionMD"     : Solution HTML TEMPLATE "View-Markdown.html" ENDVIEW
+VIEW "PostMD"         : Post HTML TEMPLATE "View-Markdown.html" ENDVIEW
+
+--[User INTERFACES]--------------------------------------------------------------------------------
+
+API "Issues" FOR "User" : "_SESSION"[SESSION] BOX <TABS>
+  [ "all"              : "_SESSION";V[SESSION*Issue] <IssueNoView> BOX <TABLE>
+    [ "ID"             : I
+    , "IID"            : iid
+    , "Title"          : title
+    , "Project"        : project
+    , "ProjectLabel"   : project;projectName
+    , "Submitter"      : submitter
+    , "SubmitterLabel" : submitter;accDisplayName
+    , "AssignedTo"     : assignedTo
+    , "AssignedToLabel": assignedTo;accDisplayName
+    , "Is open"        : isOpen
+    , "Labels"              : issueLabel BOX
+      [ "Label"             : label
+      , "Description"       : description
+      , "Color"             : color
+      ]
+    , "Submitted"      : dateCreated
+    , "Last comment"   : dateCreated -- Custom query
+    , "NumberOfComments" : iid -- Custom query
+    ]
+  , "myOrg"            : sessionAccount;repAccount~;repOrg;repOrg~;repAccount;submitter~ <IssueNoView> BOX <TABLE>
+    [ "ID"             : I
+    , "IID"            : iid
+    , "Title"          : title
+    , "Project"        : project
+    , "ProjectLabel"   : project;projectName
+    , "Submitter"      : submitter
+    , "SubmitterLabel" : submitter;accDisplayName
+    , "AssignedTo"     : assignedTo
+    , "AssignedToLabel": assignedTo;accDisplayName
+    , "Is open"        : isOpen
+     , "Labels"              : issueLabel BOX
+      [ "Label"             : label
+      , "Description"       : description
+      , "Color"             : color
+      ]
+    , "Submitted"      : dateCreated
+    , "Last comment"   : dateCreated -- Custom query
+    , "NumberOfComments" : iid -- Custom query
+    ]
+  , "Create new"       : "_SESSION";V[SESSION*Issue] Crud <IssueNoView> BOX
+    [ "title"          : title cRUd
+    , "request"        : request cRUd
+    ]
+  ]
+
+API "Issue" FOR "User" : I[Issue] BOX <FORM showNavMenu>
+  [ "Submitter"           : submitter
+  , "Date submitted"      : dateCreated
+  , "Open"                : isOpen
+  , "Labels"              : issueLabel BOX
+    [ "Label"             : label
+    , "Description"       : description
+    , "Color"             : color
+    ]
+  , "SupportedBy"         : issueSupportedBy
+  , "Assigned to"         : assignedTo
+  , "Project"             : project
+  , "Request"             : request <RequestMD>
+  , "References"          : issueAbout BOX
+    [ "aboutCodelist"     : aboutCodelist[Artefact*Codelist]
+    , "aboutElement"      : aboutElement[Artefact*Element]
+    , "aboutSpecification": aboutSpecification[Artefact*Specification]
+    , "aboutSpecVersion"  : aboutSpecVersion[Artefact*SpecVersion]
+    , "aboutSkosConcept"  : aboutSkosConcept[Artefact*SkosConcept]
+    ]
+  , "Attachments"         : issueAttachment
+  , "Solution"            : solution <SolutionMD>
+  , "Discussion"          : crpConcerns~ BOX <TABLE sortable sortBy="Date" order="asc">
+    [ "Date"              : crpDateCreated
+    , "By"                : crpSubmitter
+    , "Comment"           : crpPost <PostMD>
+    ]
+  , "Reply"               : newCrp cRUd <PostMD>
+  ]
+
+--[Beheerder INTERFACES]---------------------------------------------------------------------------
+INTERFACE "Edit issue" FOR "Beheerder" : I[Issue] cRuD BOX <TABS showNavMenu>
+  [ "Issue" : I BOX <FORM>
+    [ "Id"                   : iid                     cRud
+    , "Is open"              : isOpen                  cRUd
+    , "Title"                : title                   cRUd
+    , "Submitter"            : submitter               cRud -- (temporary) no update rights, because in FIT environment external users have "Beheerder" role. They can see list of all accounts with this API
+    , "Project"              : I                       cRud BOX <SELECT>
+      [ "selectFrom"         : V[Issue*Project] cRud <ProjectName>  -- population from which the user can make a selection.
+      , "setRelation"        : project                 cRUd                -- If the relation is [UNI], a newly selected object will replace the existing population.
+      , "emptyOption"        : TXT "- Add project -"                        -- Text that shows when nothing is selected yet.
+      , "noOptionsTxt"       : TXT "No projects specified to select from"   -- Text shown when there are no options to select
+      ]
+    , "Labels"               : I                       cRUd BOX <SELECT>
+      [ "selectFrom"         : project;project[LabelObject*Project]~ cRud <LabelObject> -- population from which the user can make a selection.
+      , "setRelation"        : issueLabel              cRUd           -- If the relation is [UNI], a newly selected object will replace the existing population.
+      , "emptyOption"        : TXT "- Add label -"                     -- Text that shows when nothing is selected yet.
+      , "noOptionsTxt"       : TXT "No project labels specified to select from"   -- Text shown when there are no options to select
+      ]
+    , "Supported by"         : issueSupportedBy        cRUd
+    , "Assigned to"          : assignedTo              cRUd
+    , "Request"              : request                 cRUd <RequestMD>
+    , "References"           : issueAbout              cRUd
+    , "Attachments"          : issueAttachment         CRuD -- don't allow to select existing FileObjects here
+    , "(Proposed) solution"  : solution                cRUd <SolutionMD>
+    , "Datum indiening"      : dateCreated             cRUd
+    ]
+  , "Discussion" : crpConcerns~ cRuD BOX <TABLE>
+    [ "Date"           : crpDateCreated
+    , "By"             : crpSubmitter
+    , "Post"           : crpPost
+    ]
+  ]
+
+ENDCONTEXT

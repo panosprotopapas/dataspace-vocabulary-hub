@@ -1,0 +1,49 @@
+CONTEXT "SemanticTreehouse"
+
+    {-
+        The idea of message mappings is documented in issue #584
+        The first implementation only includes mapping specifications between two messages that are in the same STH environment; we call this local targets
+        Later we'll add functionality to map to external messages/elements by means of LinkObject (label + URI). This can be message specifications that
+        are published in other STH environments. Two relations for those target linked objects are already part of the model (targetMessageLink and tgtOfMapping), but
+        these are not used yet.
+        The source of a element/message mapping is always local; i.e. the source message and mapping specifications must be part of the same STH environment
+    -}
+
+    CONCEPT MessageMapping "A group of mappings between two message models"
+    CONCEPT ElementMapping "A link between two related elements from different message models"
+    CONCEPT MappingAnnotation "An semantic specification defining the mapping by means of semantic correspondence and differences between the elements, e.g. in terms of multiplicity, naming, definition and value restrictions"
+
+    RELATION mappingFor[MessageMapping*Message] [UNI,TOT] MEANING "Specification of the subject of the comparison, the message model referred to as 'this'."
+    RELATION targetMessageLocal[MessageMapping*Message] [UNI] MEANING "Reference to a target message that is available in the same (local) STH environment"
+    RELATION targetMessageLink[MessageMapping*LinkObject] [UNI] MEANING "Specification of URL and label where target message model can be found, referred to as 'the other' in a comparison."
+    RELATION description[MessageMapping*Description] [UNI] MEANING "A description, note or other annotation for the mapping as a whole"
+
+    RELATION partOfMessageMapping[ElementMapping*MessageMapping] [UNI,TOT]
+        RULE "Every ElementMapping must belong to a MessageMapping" : I[ElementMapping] |- partOfMessageMapping;partOfMessageMapping~
+        MESSAGE "Please create a message mapping first: Edit message model version > Message model"
+    RELATION srcOfMapping[ElementMapping*Element] [UNI,TOT] MEANING "The element referred to as 'this' in the comparison."
+    RELATION tgtOfMappingLocal[ElementMapping*Element] [UNI] MEANING "Reference to a target element that is available in the same (local) STH environment"
+        RULE "Element mapping target element integrity" : tgtOfMappingLocal |- partOfMessageMapping;targetMessageLocal;elmIsPartOf~
+        MESSAGE "The target element must be part of the target message"
+    RELATION tgtOfMapping[ElementMapping*LinkObject] [UNI] MEANING "A link object for the element referred to as 'the other' in the comparison."
+
+    RELATION hasAnnotation[ElementMapping*MappingAnnotation] MEANING "Object details how 'this' message model element differ from 'the other'."
+    
+    RELATION description[MappingAnnotation*Description] [UNI] MEANING "Description of the Mapping Annotation. Eg., 'this' is more strict than 'the other'."
+
+    VIEW "MessageMappingDefault" : MessageMapping DEFAULT
+        { spec    : mappingFor;rootNode~;isVersionOf;specName
+        , txt1    : TXT " v"
+        , ver     : mappingFor;rootNode~;versionId
+        , txt2    : TXT " | "
+        , src1    : mappingFor;elmName
+        , txt3    : TXT " --> "
+        , tgt1    : targetMessageLocal;elmName
+        } ENDVIEW
+
+    VIEW "ElementMappingDefault" : ElementMapping DEFAULT
+        { src : srcOfMapping;elmName
+        , txt2 : TXT " to "
+        , target : tgtOfMappingLocal;elmName
+        } ENDVIEW
+ENDCONTEXT

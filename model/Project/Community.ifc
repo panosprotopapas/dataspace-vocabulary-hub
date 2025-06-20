@@ -1,0 +1,19 @@
+CONTEXT "SemanticTreehouse"
+
+INTERFACE "List all communities" FOR "Administrator" : "_SESSION";V[SESSION*Community] CRuD BOX <TABLE>
+  [ "Community"   : I               cRud
+  , "Name"        : name            cRUd
+  ]
+
+INTERFACE "Edit community" FOR "Administrator" : I[Community] cRuD BOX <FORM showNavMenu>
+  [ "Name"                  : name                  cRUd
+  , "Subscription types"    : community~            CRuD BOX <TABLE>
+    [ "Subscription type"   : I                     cRud
+    , "Identifier"          : id                    cRUd
+    , "Label"               : label                 cRUd
+    , "Role"                : subscriptionTypeRole  cRUd
+    , "Groups"              : subscriptionTypeGroup cRUd
+    ]
+  ]
+
+ENDCONTEXT

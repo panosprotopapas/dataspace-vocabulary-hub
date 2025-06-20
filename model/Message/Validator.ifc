@@ -1,0 +1,101 @@
+CONTEXT "SemanticTreehouse"
+
+--[SYSTEM INTERFACES]------------------------------------------------------------------------------
+API "EvalidatorInfo" FOR "SYSTEM" : I[SyntaxBinding] BOX
+  [ "validatorEnabled"  : validatorEnabled
+  , "syntaxType"        : syntaxType
+  , "validateSchema"    : validateSchema
+  , "includeGeneratedSchema": includeGeneratedSchema
+  , "rootNodeId"          : bindingFor;rootNode
+  , "schemaLocation"    : rootSchema;filePath
+  , "validateBRs"       : validateBRs
+  , "businessRules"     : bindingFor;rootNode;elmIsPartOf~;elmBR BOX
+    [ "id"          : I
+    , "brid"        : brId
+    , "description" : brNatLang
+    , "phase"       : brCategory
+    , "flag"        : brFlag
+    , "schematron"  : srBR~ BOX
+      [ "context"   : srContext
+      , "assert"    : saRule~ BOX
+        [ "test"    : saTest
+        , "message" : saMessage
+        ]
+      ]
+    ]
+  , "namespaces"        : bindingFor;rootNode;nsMessage~ BOX
+    [ "prefix"     : nsAbbr
+    , "uri"        : nsURI
+    ]
+  , "validateCodelists" : validateCodelists
+  , "codelists"         : bindingFor;rootNode;elmIsPartOf~;elmCodelist BOX
+    [ "id"   : I
+    , "name" : clName
+    , "validate" : (I-clIsExternal) \/ clIsSubset -- validate when codelist is not external or codelist is subset of external codelist
+    , "codes" : (I \/ clIsUnionOf);cleCodelist~;(I-(cleDateRemoved;cleDateRemoved~)) BOX
+      [ "code" : cleCode
+      ]
+    ]
+  , "codelistElements"  : bindingFor;rootNode;elmIsPartOf~;(I /\ elmCodelist;elmCodelist~) BOX -- elements for which a codelist is specified
+    [ "elementId" : I
+    , "xpath" : elmXPath
+    , "codelists" : elmCodelist
+    ]
+  , "schematronObjects" : syntaxSchematronObject BOX
+    [ "filePath"        : fileRef;filePath
+    , "content"         : content
+    ]
+  , "jsonSchemaSpecVersions" : schemaFromJsonSchemaSpecVersion BOX
+    [ "content" : localContent
+    ]
+  ]
+
+API "EValidatorMessages" FOR "User" : "_SESSION";sessionProjects INTERFACE "EValidatorProject"
+
+API "EValidatorProjects" FOR "SYSTEM" : "_SESSION";V[SESSION*Project] INTERFACE "EValidatorProject"
+
+API "EValidatorProject" FOR "SYSTEM" : I[Project]
+  BOX
+  [ "id"                    : I
+  , "name"                  : projectName
+  , "seqNr"                 : projectSeqNr
+  , "specifications"        : specProject~;I[MessageModel] BOX -- ;isVersionOf~;bindingFor~;validatorEnabled;bindingFor;isVersionOf
+    [ "id"                  : I
+    , "label"               : specName
+    , "seqNr"               : specSeqNr
+    , "project"             : specProject
+    , "versions"            : isVersionOf~ BOX
+      [ "id"                : I[MessageModelVersion]
+      , "versionId"         : versionId
+      , "versionStatus"     : versionStatus
+      , "rootNode"          : rootNode
+      , "syntaxBindings"    : bindingFor~ BOX
+        [ "id"              : I
+        , "name"            : name
+        , "syntaxType"      : syntaxType
+        , "enabled"         : validatorEnabled
+        , "validateSchema"    : validateSchema 
+        , "validateBRs"       : validateBRs
+        , "validateCodelists" : validateCodelists
+        , "schema"            : rootSchema
+        , "includeGeneratedSchema" : includeGeneratedSchema
+        , "schematron"        : syntaxSchematronObject BOX
+          [ "id"                : I
+          , "name"              : name
+          , "selectedByDefault" : selectedByDefault
+          , "fileRef"           : fileRef
+          ]
+        , "examples"          : (syntax~ /\ bindingFor;rootNode;elmExampleObject) \/ syntaxExampleObject BOX
+          [ "id"              : I
+          , "name"            : exampleObjectName
+          ]
+        ]
+      ]
+    ]
+  ]
+
+API "ExampleObject" FOR "SYSTEM" : I[SyntaxBinding];(syntax~ \/ syntaxExampleObject) BOX
+  [ "content" : content
+  ]
+
+ENDCONTEXT

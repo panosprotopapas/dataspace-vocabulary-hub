@@ -1,0 +1,42 @@
+<h4 i18n>New issue</h4>
+
+<span class="new-comment-title p-float-label">
+    <input
+        pInputText
+        type="text"
+        [(ngModel)]="title"
+        [class]="{ 'ng-invalid': !!titleError, 'ng-dirty': !!titleError }"
+    />
+    <label for="float-input" i18n>Title</label>
+</span>
+
+@if (titleError) {
+    <div class="error">{{ titleError }}</div>
+}
+
+<!-- TODO: autocomplete projects/specs/elements -->
+<!-- <span class="new-comment-title p-float-label">
+    <input pInputText type="text" />
+    <label for="float-input">Scope</label>
+</span> -->
+
+<app-ckeditor class="ckeditor" [(value)]="body"></app-ckeditor>
+
+@if (bodyError) {
+    <div class="error">{{ bodyError }}</div>
+}
+
+@if (!loading) {
+    <button
+        type="button"
+        pButton
+        i18n-label
+        label="Submit"
+        class="p-button-rounded"
+        (click)="submitIssue()"
+    ></button>
+}
+
+@if (loading) {
+    <div class="spinner"></div>
+}

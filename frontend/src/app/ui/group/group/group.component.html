@@ -1,0 +1,196 @@
+@if (group) {
+    <div class="top">
+        <div class="type" i18n>Group</div>
+        <div class="header">
+            <h1>{{ group._label_ }}</h1>
+            <app-ifcs-dropdown size="small" [resource]="group"></app-ifcs-dropdown>
+        </div>
+    </div>
+
+    @if (group.Info.Projects.length) {
+        <div class="projects">
+            <div class="label" i18n>Projects</div>
+
+            @for (project of group.Info.Projects; track project) {
+                <div>
+                    {{ project._label_ }}
+                </div>
+            }
+        </div>
+    }
+
+    @if (group.Info.Open_32_action_32_points.length) {
+        <p-table
+            [value]="group.Info.Open_32_action_32_points"
+            [tableStyle]="{ 'max-width': '100%' }"
+        >
+            <ng-template pTemplate="header">
+                <tr>
+                    <th i18n>Open action points</th>
+                    <th i18n>Due date</th>
+                    <th i18n>Owner</th>
+                    <th i18n>For all</th>
+                    <th i18n>Done</th>
+                    <th></th>
+                </tr>
+            </ng-template>
+
+            <ng-template
+                pTemplate="body"
+                let-point
+                [appTypedTableRow]="group.Info.Open_32_action_32_points"
+            >
+                <tr>
+                    <td>{{ point.Action_32_point }}</td>
+                    <td>{{ point.Due_32_date }}</td>
+                    <td>
+                        @for (owner of point.Owner; track owner) {
+                            <div>
+                                {{ owner._label_ }}
+                            </div>
+                        }
+                    </td>
+                    <td>
+                        @if (point.For_32_all) {
+                            <i class="pi pi-check"></i>
+                        }
+                    </td>
+                    <td>
+                        @if (point.Done) {
+                            <i class="pi pi-check"></i>
+                        }
+                    </td>
+                    <td>
+                        <app-ifcs-dropdown [resource]="point"></app-ifcs-dropdown>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    }
+
+    <!-- Meetings -->
+    <p-tabView>
+        <p-tabPanel i18n-header header="Meetings">
+            @if (showAddMeeting) {
+                <a
+                    [routerLink]="['/edit-group', group._id_]"
+                    pButton
+                    class="p-button-rounded p-button-sm"
+                    icon="pi pi-plus"
+                    i18n-label
+                    label="Add meeting"
+                ></a>
+            }
+
+            <p-table
+                [value]="group.Tabs.Meetings"
+                [tableStyle]="{
+                    'max-width': '100%',
+                }"
+                sortField="Date"
+                [sortOrder]="-1"
+            >
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="_label_">
+                            <ng-container i18n>Meeting</ng-container>
+                            <p-sortIcon field="_label_" />
+                        </th>
+                        <th pSortableColumn="Date">
+                            <ng-container i18n>Date</ng-container>
+                            <p-sortIcon field="Date" />
+                        </th>
+                        <th i18n>Location</th>
+                        <th i18n>Documents</th>
+                        <th i18n>Issues</th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+
+                <ng-template pTemplate="body" let-meeting [appTypedTableRow]="group.Tabs.Meetings">
+                    <tr>
+                        <td>
+                            @if (isUpcoming(meeting.Date)) {
+                                <div class="upcoming-meeting" i18n>Upcoming meeting</div>
+                            }
+                            {{ meeting._label_ }}
+                        </td>
+                        <td>{{ meeting.Date }}</td>
+                        <td>{{ meeting.Location }}</td>
+                        <td>
+                            <div class="documents">
+                                @for (file of meeting.Documents; track file) {
+                                    <app-file-object-view
+                                        [fileObject]="file"
+                                    ></app-file-object-view>
+                                }
+                            </div>
+                        </td>
+                        <td>
+                            <div class="issues">
+                                @for (issue of meeting.Issues; track issue) {
+                                    <app-issue-link [issue]="issue" />
+                                }
+                            </div>
+                        </td>
+
+                        <td>
+                            <app-ifcs-dropdown
+                                size="small"
+                                [resource]="meeting"
+                            ></app-ifcs-dropdown>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </p-tabPanel>
+
+        <p-tabPanel i18n-header header="Group members">
+            <p-table [value]="group.Tabs.Group_32_members" [tableStyle]="{ 'max-width': '100%' }">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th i18n>Organization</th>
+                        <th></th>
+                        <th i18n>Name</th>
+                        <th></th>
+                        <th i18n>Email</th>
+                        <th i18n>Role</th>
+                    </tr>
+                </ng-template>
+
+                <ng-template
+                    pTemplate="body"
+                    let-member
+                    [appTypedTableRow]="group.Tabs.Group_32_members"
+                >
+                    <tr>
+                        <td>
+                            {{ member.Organization._label_ }}
+                        </td>
+                        <td>
+                            <app-ifcs-dropdown
+                                size="small"
+                                [resource]="member.Organization"
+                            ></app-ifcs-dropdown>
+                        </td>
+                        <td>
+                            {{ member.Name._label_ }}
+                        </td>
+                        <td>
+                            <app-ifcs-dropdown
+                                size="small"
+                                [resource]="member.Name"
+                            ></app-ifcs-dropdown>
+                        </td>
+                        <td>
+                            {{ member.Email }}
+                        </td>
+                        <td>
+                            {{ member.Role }}
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </p-tabPanel>
+    </p-tabView>
+}

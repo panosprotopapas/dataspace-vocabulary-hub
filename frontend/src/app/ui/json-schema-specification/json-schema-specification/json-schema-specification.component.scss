@@ -1,0 +1,54 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(50px);
+  max-width: max-content;
+}
+
+.versions {
+  .version-cell {
+    @include flex-col(5px);
+
+    .status {
+      color: var(--grey-700);
+      font-size: 12px;
+    }
+  }
+
+  tr.deprecated {
+    opacity: 0.5;
+  }
+
+  tr.not-published {
+    background-color: var(--grey-300);
+  }
+}
+
+.links {
+  @include flex-col;
+
+  a {
+    img {
+      max-height: 20px;
+    }
+  }
+}
+
+.files {
+  @include flex-col;
+}
+
+.acknowledgements {
+  @include flex-col;
+}
+
+table {
+  th,
+  td {
+    padding: 5px;
+  }
+}
+
+.see-also {
+  @include flex-col(5px);
+}

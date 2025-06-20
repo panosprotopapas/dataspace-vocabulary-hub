@@ -1,0 +1,7 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(20px);
+  padding-bottom: 40px;
+  max-width: 1000px;
+}

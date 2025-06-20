@@ -1,0 +1,221 @@
+volumes:
+  sth-app-data:
+    external: true # prevent volume being prefixed with project name (defaults to folder)
+  sth-db-data:
+    external: true # prevent volume being prefixed with project name (defaults to folder)
+
+services:
+  sth-db:
+    container_name: sth-db
+    image: mariadb:10.6
+    restart: unless-stopped
+    command: ["--lower-case-table-names=1", "--sql-mode=ANSI,TRADITIONAL"]
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD} # from .env file
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD} # from .env file
+    volumes:
+      - "sth-db-data:/var/lib/mysql"
+    ports:
+      - 3306:3306
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "200k"
+        max-file: "100"
+    profiles:
+      - '' # default profile
+      - dev
+      - tools
+
+  flyway:
+    image: europe-west4-docker.pkg.dev/sacred-sol-99413/sth-public/sth-flyway-db-migration
+    build:
+      context: migrations/flyway
+    environment:
+      - FLYWAY_URL=jdbc:mariadb://sth-db:3306
+      - FLYWAY_USER=root
+      - FLYWAY_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - FLYWAY_SCHEMAS=${DATABASE_NAME:?} # todo, configure from var/env
+      - FLYWAY_OUT_OF_ORDER=true
+    volumes:
+      - ./migrations/flyway/conf:/flyway/conf
+      - ./migrations/flyway/sql:/flyway/sql
+    profiles:
+      - tools
+
+  sth-base:
+    image: europe-west4-docker.pkg.dev/sacred-sol-99413/sth-public/semantic-treehouse
+    build:
+      context: .
+      args:
+        AMPERSAND_VERSION: ${AMPERSAND_VERSION}
+        STH_FRONTEND_CONFIG: ${STH_FRONTEND_CONFIG} # set this build arg (here or command line arg) to pick a sth environment
+    restart: unless-stopped
+    environment:
+      - AMPERSAND_LOG_CONFIG=logging.debug.yaml
+      - AMPERSAND_DEBUG_MODE=true
+      - AMPERSAND_PRODUCTION_MODE=false
+      - AMPERSAND_DBHOST=sth-db:3306 # refers to sth-db service above
+      - AMPERSAND_DBUSER=${MYSQL_USER}
+      - AMPERSAND_DBPASS=${MYSQL_PASSWORD} # from .env file
+      - AMPERSAND_DBNAME=${DATABASE_NAME:?}
+      - AMPERSAND_SERVER_URL=${SERVER_HOST_NAME} # from .env file
+      - STH_WEBVOWL_ENDPOINT=http://localhost:8080 # refers to webvowl service with port below
+      - MAILER_DSN=${MAILER_DSN} # from .env file
+      - STH_NOTIFICATIONS_ENABLED=${STH_NOTIFICATIONS_ENABLED} # from .env file
+      # To test validator functionality, the easiest way is to connect to our validator service in the kubecluster
+      # use `kubectl port-forward -n staging service/validator-service 8081:80` to port forward 8080 to validator in staging environment
+      # configure validator endpoint in STH:
+      - STH_VALIDATOR_ENDPOINT=${STH_VALIDATOR_ENDPOINT} # host.docker.internal refers to host machine
+      # - STH_GCS_ENABLED=1 # enable Google Cloud Storage for local development
+      - STH_JSCHEMA_PREPROCESSOR_ENDPOINT=http://jschema-preprocessor:5000 # refers to jschema-preprocessor service below
+      - STH_JSON_VALIDATOR_ENDPOINT=${STH_JSON_VALIDATOR_ENDPOINT}
+      # - GOOGLE_APPLICATION_CREDENTIALS=/var/secrets/google/key.json
+    volumes:
+      - "sth-app-data:/var/www/data"
+      # - ./customizations.yaml:/var/www/config/customizations.yaml # overwrite template customizations config file
+      # - ./gcs/gcs-key.json:/var/secrets/google/key.json:ro
+      # - ./php.ini:/usr/local/etc/php/php.ini
+    depends_on:
+      - sth-db
+    ports:
+      - 80:80
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "200k"
+        max-file: "100"
+    profiles:
+      - do-not-start # Should never have to be run standalone.
+
+  sth:
+    container_name: semantic-treehouse
+    extends: sth-base
+    profiles:
+      - '' # base profile
+  
+  messenger-consume:
+    extends: sth-base
+    container_name: sth-messenger-consume
+    ports: !override
+      []
+    working_dir: /var/www
+    command: php bin/console messenger:consume async
+    profiles: !override
+      - 'tools'
+
+  messenger-consume-dev:
+    extends: backend-dev
+    depends_on:
+      - mailcatcher-dev
+    container_name: sth-messenger-consume-dev
+    ports: !override
+      []
+    working_dir: /var/www
+    command: php bin/console messenger:consume async -vvv --limit=1 --time-limit=10
+    restart: unless-stopped
+    profiles: !override
+      - 'tools'
+  
+  # Mailcatcher can receive and render emails during dev by setting in env:
+  # MAILER_DSN=smtp://mailcatcher-dev:1025
+  # and browsing to: http://localhost:1080/
+  mailcatcher-dev:
+    image: dockage/mailcatcher
+    ports:
+      - 1080:1080
+      - 1025:1025
+    profiles:
+      - tools
+  
+  webvowl:
+    container_name: webvowl
+    image:  europe-west4-docker.pkg.dev/sacred-sol-99413/eu.gcr.io/sacred-sol-99413/webvowl:1.1.7 # Not publicly available yet.
+    ports:
+      - 8080:8080
+    profiles:
+      - tools
+
+  jschema-preprocessor:
+    container_name: jschema-preprocessor
+    image:  europe-west4-docker.pkg.dev/sacred-sol-99413/eu.gcr.io/sacred-sol-99413/jschema-preprocessor:v0.9.0 # Not publicly available yet.
+    ports:
+      - 5000:5000
+    profiles:
+      - tools
+
+  json-validator:
+    container_name: json-validator
+    image: eu.gcr.io/sacred-sol-99413/json-validator@sha256:4926dda3829d8b7352143f514511940eea49d807fa871c4b538037b28f5ac231 # Not publicly available yet.
+    ports:
+      - 3000:3000
+    profiles:
+      - tools
+
+  php-devtools:
+    build:
+      context: .
+      dockerfile: .devcontainer/php-container/Dockerfile
+      args:
+        - PHP_VERSION=${DEV_PHP_VERSION}
+    volumes:
+      - ./backend:/usr/src
+    profiles:
+      - tools
+
+  backend-dev:
+    extends: sth-base
+    depends_on:
+      - sth-db
+    container_name: sth-backend-dev
+    ports:
+      - 8080:80
+    volumes:
+      - ./backend/src:/var/www/src
+      - ./backend/config:/var/www/config
+      - ./backend/composer.json:/var/www/composer.json
+      - ./backend/composer.lock:/var/www/composer.lock
+      - ./backend/bin:/var/www/bin
+      - ./backend/lib:/var/www/lib
+    profiles:
+      - dev
+
+  frontend-dev:
+    image: node:${DEV_NODE_VERSION}
+    container_name: sth-frontend-dev
+    working_dir: /usr/src
+    command: npx ng serve -c ${STH_FRONTEND_CONFIG} --host 0.0.0.0 --proxy-config dc-proxy.conf.js
+    ports:
+      - 4200:4200
+    volumes:
+      - ./frontend:/usr/src
+    profiles:
+      - dev
+
+  ampersand-backend:
+    image: ampersandtarski/prototype-framework:${AMPERSAND_VERSION}
+    volumes:
+      - .:/src
+    working_dir: /src
+    command: >
+      ampersand proto model/STH.adl
+        --no-frontend
+        --proto-dir backend/src
+        --crud-default cRud
+    profiles:
+      - tools
+
+  ampersand-frontend:
+    image: ampersandtarski/prototype-framework:${AMPERSAND_VERSION}
+    volumes:
+      - .:/src
+    working_dir: /src
+    command: >
+      ampersand proto model/STH.adl
+        --no-backend
+        --frontend-version Angular
+        --crud-defaults cRud
+        --proto-dir frontend/src/app/generated
+    profiles:
+      - tools

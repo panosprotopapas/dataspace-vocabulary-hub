@@ -1,0 +1,60 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col(10px);
+}
+
+.header {
+  @include flex-row($center-y: true);
+  h1 {
+    flex: 1;
+    margin-bottom: 20px;
+  }
+}
+
+.group {
+  @include flex-row($center-y: true);
+  row-gap: 5px;
+  flex-wrap: wrap;
+
+  .name {
+    flex: 1;
+    font-weight: bold;
+  }
+
+  .meetings,
+  .members {
+    color: var(--text-secondary);
+    min-width: 90px;
+    text-align: right;
+  }
+
+  .upcoming-meeting {
+    color: var(--sth-accent);
+    width: 100%;
+    @include flex-row(5px, $wrap: true);
+    span:not(:first-child)::before {
+      content: " - ";
+    }
+  }
+}
+
+.divider {
+  position: relative;
+
+  &::before {
+    content: "";
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    border-top: 1px solid var(--grey-200);
+  }
+
+  span {
+    position: relative;
+    background: white;
+    margin-left: 20px;
+    padding: 0 5px;
+    color: var(--text-secondary);
+  }
+}

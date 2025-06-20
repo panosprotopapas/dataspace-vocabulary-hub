@@ -1,0 +1,139 @@
+@if (!spec) {
+    <div class="spinner"></div>
+}
+
+@if (spec) {
+    <app-spec-header [specification]="spec" specType="Json schema specification">
+        <app-ifcs-dropdown more size="small" [resource]="spec"></app-ifcs-dropdown>
+    </app-spec-header>
+
+    <p-table [value]="getVersions(spec)" [tableStyle]="{ 'min-width': '50rem' }" class="versions">
+        <ng-template pTemplate="header">
+            <tr>
+                <th i18n>Version</th>
+                <th i18n>Documentation</th>
+                <th i18n>Publication date</th>
+                <th i18n>See also</th>
+                <th></th>
+            </tr>
+        </ng-template>
+
+        <ng-template
+            pTemplate="body"
+            [appTypedTableRow]="spec.Versions"
+            let-version
+            let-rowIndex="rowIndex"
+        >
+            <tr
+                [class.deprecated]="specHelper.isDeprecated(version.Status)"
+                [class.not-published]="!version.Published"
+            >
+                <td>
+                    <div class="version-cell">
+                        <span>
+                            {{ version.Version._label_ }}
+                        </span>
+
+                        <span class="status">
+                            {{ version.Status }}
+                        </span>
+                    </div>
+                </td>
+
+                <td>
+                    <div class="documentation">
+                        @for (doc of version.Documentation; track doc) {
+                            <app-file-object-view [fileObject]="doc" />
+                        }
+                    </div>
+                </td>
+
+                <td>{{ version.Publication_32_date }}</td>
+
+                <td>
+                    <div class="see-also">
+                        @for (also of version.See_32_also; track also) {
+                            <a appSpecOverviewLink [specVersion]="also._view_">
+                                {{ also._view_.specName }}
+                                @if (also._view_.versionId !== null) {
+                                    <span>v{{ also._view_.versionId }}</span>
+                                }
+                            </a>
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <app-ifcs-dropdown size="small" [resource]="version"></app-ifcs-dropdown>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+    <p-tabView>
+        @if (spec.More.Related_32_documents.length) {
+            <p-tabPanel i18n-header header="Related documents">
+                <app-spec-related-documents [spec]="spec"></app-spec-related-documents>
+            </p-tabPanel>
+        }
+
+        <!-- Release notes -->
+        <p-tabPanel i18n-header header="Release notes">
+            <p-accordion [activeIndex]="0">
+                @for (version of getVersions(spec); track version) {
+                    @if (version.Release_32_notes) {
+                        <p-accordionTab
+                            [header]="version.Version_32_id"
+                            class="description user-text"
+                        >
+                            @if (version.Release_32_notes) {
+                                <div [appMarkdown]="version.Release_32_notes"></div>
+                            }
+                        </p-accordionTab>
+                    }
+                }
+            </p-accordion>
+        </p-tabPanel>
+
+        @if (specHelper.hasAcknowledgements(spec)) {
+            <p-tabPanel i18n-header header="Acknowledgements">
+                <app-spec-acknowledgements [spec]="spec"></app-spec-acknowledgements>
+            </p-tabPanel>
+        }
+
+        <!-- Used by -->
+        @if (spec.More.Used_32_by.length) {
+            <p-tabPanel i18n-header header="Used by">
+                <table>
+                    <thead>
+                        <th i18n>Project</th>
+                        <th i18n>Message model</th>
+                    </thead>
+
+                    <tbody>
+                        @for (usedBy of spec.More.Used_32_by; track usedBy) {
+                            <tr>
+                                <td>
+                                    <a [routerLink]="['/project', usedBy.Project._id_]">
+                                        {{ usedBy.Project._label_ }}
+                                    </a>
+                                </td>
+
+                                <td>
+                                    <a
+                                        [routerLink]="[
+                                            '/message-model',
+                                            usedBy.Message_32_model._id_,
+                                        ]"
+                                    >
+                                        {{ usedBy.Message_32_model._label_ }}
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </p-tabPanel>
+        }
+    </p-tabView>
+}

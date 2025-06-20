@@ -1,0 +1,83 @@
+<div class="header-row">
+    <h4>Values</h4>
+
+    <app-search-input
+        class="search"
+        [(query)]="searchQuery"
+        i18n-placeholder
+        placeholder="Search"
+    ></app-search-input>
+</div>
+
+<p-table
+    [value]="filteredEntries()"
+    [tableStyle]="{
+        'max-width': '100%',
+        'font-size': '14px',
+    }"
+    sortField="Code"
+>
+    <ng-template pTemplate="header">
+        <tr>
+            <th class="code-cell" pSortableColumn="Code">
+                <ng-container i18n>Code</ng-container>
+                <p-sortIcon field="Code" />
+            </th>
+            <th pSortableColumn="Description">
+                <ng-container i18n>Description</ng-container>
+                <p-sortIcon field="Description" />
+            </th>
+            @if (styleIsExtended()) {
+                <th pSortableColumn="Added">
+                    <ng-container i18n>Date added</ng-container>
+                    <p-sortIcon field="Added" />
+                </th>
+            }
+            @if (styleIsExtended()) {
+                <th pSortableColumn="Removed">
+                    <ng-container i18n>Date removed</ng-container>
+                    <p-sortIcon field="Removed" />
+                </th>
+            }
+            <th></th>
+        </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-entry [appTypedTableRow]="list">
+        <tr [ngClass]="{ 'entry-removed': entryIsRemoved(entry) }">
+            <td class="code-cell">
+                <span class="maybe-faded maybe-strike-through">
+                    {{ entry.Code }}
+                </span>
+            </td>
+            <td>
+                <div class="description-wrap maybe-faded maybe-strike-through">
+                    <div class="description">
+                        {{ entry.Description }}
+                    </div>
+                    @if (entry.Note) {
+                        <div>{{ entry.Note }}</div>
+                    }
+                    @if (entry.Status?._label_) {
+                        <div>
+                            <div class="pill">{{ entry.Status?._label_ }}</div>
+                        </div>
+                    }
+                </div>
+            </td>
+            @if (styleIsExtended()) {
+                <td>
+                    <span class="maybe-faded">{{ entry.Added }}</span>
+                </td>
+            }
+            @if (styleIsExtended()) {
+                <td>
+                    <span class="maybe-faded">{{ entry.Removed }}</span>
+                </td>
+            }
+            <td>
+                <app-ifcs-dropdown size="small" [resource]="entry"></app-ifcs-dropdown>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>

@@ -1,0 +1,61 @@
+CONTEXT "SemanticTreehouse"
+  META "authors" "Michiel Stornebrink (michiel.stornebrink@tno.nl)"
+
+  INCLUDE "./Issue/Issue.adl"
+  INCLUDE "./Issue/Issue.ifc"
+
+  INCLUDE "./Message/ExampleObject.adl"
+  INCLUDE "./Message/SchematronObject.adl"
+  INCLUDE "./Message/SyntaxBinding.adl"
+  INCLUDE "./Message/SyntaxBinding.ifc"
+  INCLUDE "./Message/Mapping.adl"
+  INCLUDE "./Message/Mapping.ifc"
+  INCLUDE "./Message/Validator.ifc"
+
+  INCLUDE "./Notification/Notification.adl"
+
+  INCLUDE "./Project/Community.adl"
+  INCLUDE "./Project/Community.ifc"
+  INCLUDE "./Project/Project.adl"
+  INCLUDE "./Project/Project.ifc"
+  INCLUDE "./Project/Subscription.adl"
+  INCLUDE "./Project/Subscription.ifc"
+
+  INCLUDE "./SIAM/SIAM.adl"                                   -- SIAM = Session Identity and Access Management
+
+  INCLUDE "./Specification/Specification.adl"
+  INCLUDE "./Specification/Specification.ifc"
+  INCLUDE "./Specification/MessageModel.adl"                  -- MessageModel ISA Specification
+  INCLUDE "./Specification/MessageModel.ifc"
+  INCLUDE "./Specification/Ontology.adl"                      -- Ontology ISA Specification
+  INCLUDE "./Specification/Ontology.ifc"
+  INCLUDE "./Specification/TechnicalStandard.adl"             -- TechnicalStandard ISA Specification
+  INCLUDE "./Specification/TechnicalStandard.ifc"
+  INCLUDE "./Specification/ExternalSpecification.adl"         -- ExternalSpecification ISA Specification
+  INCLUDE "./Specification/ExternalSpecification.ifc"
+  INCLUDE "./Specification/Taxonomy.adl"                      -- SKOS Taxonomy
+  INCLUDE "./Specification/Taxonomy.ifc"
+  INCLUDE "./Specification/JsonSchemaSpecification.adl"       -- Json Schema Specification
+  INCLUDE "./Specification/JsonSchemaSpecification.ifc"
+
+  INCLUDE "./Utils/FileObject.adl"
+  INCLUDE "./Utils/FileObjectEdit.ifc"
+
+  INCLUDE "Admin.ifc"
+  INCLUDE "Artefact.adl"
+  INCLUDE "Artefact.ifc"
+  INCLUDE "BusinessRule.adl"
+  INCLUDE "BusinessRule.ifc"
+  INCLUDE "Codelist.adl"
+  INCLUDE "Codelist.ifc"
+  INCLUDE "Community.adl"
+  INCLUDE "Community.ifc"
+  INCLUDE "Core.adl"
+  INCLUDE "Core.ifc"
+  INCLUDE "Messages.adl"
+  INCLUDE "Messages.ifc"
+  INCLUDE "Metadata.adl"
+  INCLUDE "Review.adl"
+  INCLUDE "Review.ifc"
+
+ENDCONTEXT

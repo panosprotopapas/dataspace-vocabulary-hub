@@ -1,0 +1,42 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  max-width: 600px;
+  @include flex-col(30px);
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+}
+
+.header {
+  @include flex-col(5px);
+}
+
+.explanation {
+  color: var(--text-secondary);
+}
+
+.form-row {
+  @include flex-col(5px);
+  align-items: flex-start;
+}
+
+.projects {
+  @include flex-col(0px);
+  align-self: stretch;
+
+  .project {
+    @include flex-row(0, $center-y: true);
+    padding: 5px;
+    border-radius: 5px;
+
+    &:nth-child(even) {
+      background: var(--grey-100);
+    }
+
+    .label {
+      flex: 1;
+    }
+  }
+}

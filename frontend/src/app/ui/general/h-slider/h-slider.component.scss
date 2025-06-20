@@ -1,0 +1,57 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  position: relative;
+  overflow-x: hidden;
+
+  .slider {
+    @include flex-row($gap: 20px);
+
+    /* Desktop scrolling via JS */
+    transition: transform 0.3s;
+  }
+
+  .left-gradient,
+  .right-gradient {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+
+    z-index: 1;
+
+    &.right-gradient {
+      right: 0;
+      @include flex-row($center-y: true, $justify-content: flex-end);
+      background: linear-gradient(
+        to right,
+        rgba(white, 0) 0px,
+        rgba(white, 1) 40px
+      );
+    }
+    &.left-gradient {
+      left: 0;
+      @include flex-row($center-y: true, $justify-content: flex-start);
+      background: linear-gradient(
+        to left,
+        rgba(white, 0) 0px,
+        rgba(white, 1) 40px
+      );
+    }
+
+    .prev-button,
+    .next-button {
+      width: 40px;
+      height: 40px;
+      background: white;
+      border: 1px solid var(--primary-color-500);
+      border-radius: 50%;
+      color: var(--primary-color-600);
+      cursor: pointer;
+
+      &:hover {
+        background: var(--primary-color-100);
+      }
+    }
+  }
+}

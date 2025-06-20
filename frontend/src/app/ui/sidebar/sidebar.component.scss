@@ -1,0 +1,85 @@
+@use "../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col($gap: 20px);
+  background: var(--menu-background);
+  color: white;
+
+  @include desktop {
+    padding: 20px 0;
+    width: 230px;
+  }
+
+  @include mobile {
+    padding: 5px 0;
+
+    &.sidebar-open {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: $z-mobile-menu;
+      overscroll-behavior: contain;
+    }
+  }
+}
+
+.mobile-menu-button {
+  color: white;
+
+  @include desktop {
+    display: none;
+  }
+  @include mobile {
+    align-self: stretch;
+    @include center-children;
+
+    // Increase hit area
+    padding: 5px 10px;
+    margin: -5px -10px;
+  }
+}
+
+.logo-row {
+  @include flex-row($center-y: true);
+  padding: 0 20px;
+
+  img {
+    @include desktop {
+      height: 54px;
+    }
+    @include mobile {
+      height: 22px;
+    }
+  }
+
+  .title {
+    font-family: "Roboto Condensed";
+    font-weight: bold;
+    font-size: 20px;
+    line-height: 24px;
+  }
+}
+
+.menus {
+  flex: 1;
+  overflow: auto;
+
+  @include mobile {
+    :host.sidebar-closed & {
+      display: none;
+    }
+  }
+}
+
+.sidebar-bottom {
+  padding: 0 20px;
+  @include flex-col;
+
+  @include mobile {
+    :host.sidebar-closed & {
+      display: none;
+    }
+  }
+}

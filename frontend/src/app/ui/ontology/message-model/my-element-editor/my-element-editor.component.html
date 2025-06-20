@@ -1,0 +1,15 @@
+<app-edit-element
+    #editElement
+    class="element-editor"
+    [resourceId]="elementId"
+    (patched)="patched.emit($event)"
+>
+</app-edit-element>
+
+<button
+    type="button"
+    pButton
+    class="close-btn p-button-rounded p-button-text p-button-icon-only p-button-sm"
+    icon="pi pi-times-circle"
+    (click)="closeClicked.emit()"
+></button>

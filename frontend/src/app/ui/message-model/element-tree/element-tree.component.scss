@@ -1,0 +1,121 @@
+@use "../../../../styles/abstracts" as *;
+
+:host {
+  @include flex-col();
+  height: 100%;
+  width: 300px;
+  border: 1px solid var(--grey-400);
+  overflow: hidden; // prevent header background going over border
+  border-radius: 5px;
+  position: relative;
+}
+
+.header {
+  @include flex-row($center-y: true);
+  padding: 10px 30px 10px 20px;
+  border-bottom: 1px solid var(--grey-400);
+  min-height: 60px;
+  position: relative;
+
+  .spinner {
+    height: 20px;
+    width: 20px;
+    position: absolute;
+    right: 10px;
+  }
+
+  .label {
+    font-weight: bold;
+  }
+
+  &.primary {
+    background: var(--primary-color-50);
+
+    .label {
+      flex: 1;
+    }
+  }
+
+  .buttons {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    @include flex-row(0);
+
+    button {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+    }
+  }
+}
+
+.filter-row {
+  @include flex-row(5px, $center-y: true);
+  padding: 0 20px;
+
+  .more-btn {
+    margin-right: -20px;
+  }
+}
+
+.dropdown {
+  @include flex-col;
+
+  button,
+  label,
+  a {
+    @include flex-row(5px);
+    color: var(--primary-color-800);
+
+    img,
+    input[type="checkbox"],
+    .pi {
+      width: 14px;
+      height: 14px;
+    }
+
+    .pi {
+      color: var(--primary-color-500);
+      font-size: 14px;
+    }
+  }
+
+  .labels-button {
+    padding: 5px 0;
+    span {
+      flex-grow: 1;
+      text-align: left;
+    }
+
+    &:hover {
+      background: var(--grey-100);
+    }
+  }
+
+  p-overlayPanel {
+    display: none;
+  }
+}
+
+.labels {
+  @include flex-col;
+
+  .label {
+    @include flex-row(5px);
+    .pill {
+      display: block;
+      color: white;
+      padding: 2px 7px 3px;
+      border-radius: 20px;
+      font-size: 11px;
+    }
+  }
+}
+
+.elements {
+  margin-left: -9px;
+  font-size: 14px;
+  flex: 1;
+  overflow: auto;
+}

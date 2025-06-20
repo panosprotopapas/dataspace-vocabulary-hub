@@ -1,0 +1,67 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        list-all-uploads/list-all-uploads.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>List all uploads</h3>
+<!-- Box-TABLE.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-table
+        isRootBox
+        crud="cRud"
+        [interfaceComponent]="this"
+        [resource]="resource"
+        propertyName="List_32_all_32_uploads"
+        [data]="resource.data"
+        tgtResourceType="FileObject"
+        placeholder="Add existing FileObject"
+        sortable sortBy="_sortValues_.Filepath" sortOrder="asc"
+        
+    >
+        <ng-template boxTableHeader>
+            <th pSortableColumn="_sortValues_.Filepath">
+                <span>Filepath</span>
+                <p-sortIcon field="_sortValues_.Filepath"></p-sortIcon>
+            </th>
+            <th pSortableColumn="_sortValues_.File_32_object">
+                <span>File object</span>
+                <p-sortIcon field="_sortValues_.File_32_object"></p-sortIcon>
+            </th>
+        </ng-template>
+        <ng-template [boxTableRow]="resource.data" let-resource>
+            <td>
+                <!-- Atomic-ALPHANUMERIC.html -->
+                <app-atomic-alphanumeric
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.Filepath"
+                    propertyName="Filepath"
+                    label="Filepath"
+                    crud="cRud"
+                    isUni
+                    isTot
+                ></app-atomic-alphanumeric>
+            </td>
+            <td>
+                <!-- View-FILEOBJECT.html -->
+                <app-atomic-fileobject
+                    [resource]="resource"
+                    [interfaceComponent]="this"
+                    [property]="resource.File_32_object"
+                    propertyName="File_32_object"
+                    label="File object"
+                    crud="cRud"
+                    placeholder="Add FileObject"
+                    tgtResourceType="FileObject"
+                    isUni
+                    isTot
+                ></app-atomic-fileobject>
+            </td>
+        </ng-template>
+    </app-box-table>
+</div>
+
+<ng-template #loading>
+    <app-box-table-loading [nrOfRows]="10"></app-box-table-loading>
+</ng-template>

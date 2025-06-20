@@ -1,0 +1,101 @@
+CONTEXT "SemanticTreehouse"
+
+--[TAXONOMY SPECIFICATIONS]---------------------------------------------------------------------------------
+  CONCEPT Taxonomy "A taxonomy is a way of expressing concepts in a hierarchical way. This notion is equivalent to a SKOS concept scheme. Specifically we aim to use a SKOS representation."
+    CLASSIFY Taxonomy ISA Specification
+
+  RELATION taxonomyURI [Taxonomy*URI] [UNI,TOT]
+  MEANING "The URI of the taxonomy that will be used to generate the URIs of the concepts."
+
+  RELATION taxonomyExternalUrl [Taxonomy*URL] [UNI]
+  RELATION taxonomyIsExternal [Taxonomy] [PROP]
+  RELATION taxonomyIsSubset [Taxonomy] [PROP]
+  RELATION taxonomyIsUnionOf [Taxonomy] [IRF]
+
+  RULE "Taxonomy union integrity": (I /\ taxonomyIsUnionOf;taxonomyIsUnionOf~) |- -(I /\ skosInScheme~;skosInScheme)
+  MESSAGE "Taxonomy that is a union of other taxonomies can not have concepts. Remove concepts of this taxonomy or remove the union specification"
+  VIOLATION (TXT "Taxonomy: '", SRC specName, TXT "'")
+
+  RULE "External taxonomy integrity" : taxonomyIsExternal |- taxonomyExternalUrl;taxonomyExternalUrl~
+  MESSAGE "A taxonomy flagged as 'external' must have a link specified to an external location"
+  VIOLATION (SRC specName, TXT " has no link specified to an external location")
+  
+--[TAXONOMY SPECIFICATION VERSIONS]-------------------------------------------------------------------------
+  CONCEPT TaxonomyVersion ""
+    CLASSIFY TaxonomyVersion ISA SpecVersion
+  
+  RELATION taxonomyVersionURI [TaxonomyVersion*URI] [UNI]
+    MEANING "The URI of the specific taxonomy version."
+
+  RELATION autoAdd [TaxonomyVersion] [PROP] MEANING "Automatically add (new) concepts to this version"
+
+  RULE "Auto add integrity" : autoAdd[TaxonomyVersion] |- I[SpecVersion]-isLocked[SpecVersion]
+  MESSAGE "Cannot automatically add concepts to locked taxonomy version. Unset auto add"
+
+  ROLE ExecEngine MAINTAINS "Auto add concepts to taxonomy version"
+  RULE "Auto add concepts to taxonomy version": 
+    autoAdd;isVersionOf;skosInScheme~;(I-(dateRemoved;dateRemoved~)) |- taxonomyVersionContainsSkosConcept
+  VIOLATION ( TXT "{EX}InsPair;taxonomyVersionContainsSkosConcept;TaxonomyVersion;", SRC I, TXT ";SkosConcept;", TGT I
+            )
+
+  RELATION hideTreeExport [TaxonomyVersion] [PROP]
+    MEANING "Hide the tree export option for this taxonomy version, some taxonomies are too large."
+
+--[IMPORTS]----------------------------------------------------------------------------------------
+ 
+
+--[CONTENT]----------------------------------------------------------------------------------------
+
+  RELATION skosInScheme [SkosConcept*Taxonomy] [UNI,TOT]
+
+  -- A skos concept that does not change over versions, may stay the same concept.
+  RELATION taxonomyVersionContainsSkosConcept [TaxonomyVersion*SkosConcept]
+
+  -- Top level concepts can be specified explicitly
+  -- When relation is empty for a given taxonomy, the top level concepts are those that don't have a broader concept defined
+  RELATION taxonomyVersionHasTopConcept[TaxonomyVersion*SkosConcept]
+
+    RULE "TopConcept integrity 1": taxonomyVersionHasTopConcept |- taxonomyVersionContainsSkosConcept
+    MESSAGE "All taxonomy top concepts for a version must be part of that version"
+
+  CONCEPT SkosConcept "A skos concept is an entry in a skos concept scheme."
+
+  -- Use to generate the unique identifier of the concept: that is equal to the full IRI (namespace + localname)
+  RELATION conceptLocalName [SkosConcept*Name] [UNI,TOT]
+    REPRESENT Name TYPE ALPHANUMERIC
+  PURPOSE RELATION conceptLocalName {+ Used for generating URIs for taxonomy represented in SKOS. +}
+
+  RELATION skosPrefLabel [SkosConcept*Label] [UNI]
+    REPRESENT Label TYPE ALPHANUMERIC 
+
+  RELATION skosAltLabel [SkosConcept*Label]
+    REPRESENT Label TYPE ALPHANUMERIC 
+
+  RELATION skosDefinition[SkosConcept * Definition] [UNI]
+    REPRESENT Definition TYPE BIGALPHANUMERIC
+
+  RELATION conceptNote[SkosConcept*Note]
+
+  RELATION dctReferences[SkosConcept * URL] [UNI]
+    REPRESENT URL TYPE BIGALPHANUMERIC
+
+  RELATION dateAdded[SkosConcept*Date] [UNI]
+  RELATION dateRemoved[SkosConcept*Date] [UNI]
+
+  RELATION skosBroader[SkosConcept * SkosConcept] [IRF] MEANING "Concept A has broader concept B"
+
+  RELATION skosNarrower[SkosConcept * SkosConcept] [IRF] MEANING "Concept A has narrower concept B"
+
+  RELATION conceptSeqNr[SkosConcept * SeqNr] [UNI]
+
+  RELATION hideTreeExport[SkosConcept] [PROP]
+    MEANING "Show or hide the export to CSV & Spreadsheet options in the UI for this concept."
+
+  ROLE "ExecEngine" MAINTAINS "SkosBroaderInverse"
+  RULE "SkosBroaderInverse" : skosBroader |- skosNarrower~
+  VIOLATION (TXT "{EX} InsPair;skosNarrower;SkosConcept;" , TGT I , TXT ";SkosConcept;" , SRC I)
+
+--  ROLE "ExecEngine" MAINTAINS "SkosNarrowerInverse"
+--  RULE "SkosNarrowerInverse" : skosNarrower |- skosBroader~
+
+ENDCONTEXT

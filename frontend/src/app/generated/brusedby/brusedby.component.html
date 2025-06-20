@@ -1,0 +1,87 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        brusedby/brusedby.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>BrUsedBy</h3>
+<!-- Box-RAW.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-raw
+        isRootBox
+        crud="cRud"
+        [interfaceComponent]="this"
+        [resource]="resource"
+        propertyName="BrUsedBy"
+        [data]="[resource.data]"
+        tgtResourceType="BusinessRule"
+        isUni
+        isTot
+    >
+        <ng-template [boxRawTemplate]="[resource.data]" let-resource>
+            <div>
+                 <!-- Box-TABLE.html -->
+                 <div >
+                     <app-box-table
+                         crud="cRud"
+                         [interfaceComponent]="this"
+                         [resource]="resource"
+                         propertyName="messageModels"
+                         [data]="resource.messageModels"
+                         tgtResourceType="Element"
+                         placeholder="Add existing Element"
+                         sortable sortBy="_sortValues_.Element" sortOrder="asc"
+                         
+                     >
+                         <ng-template boxTableHeader>
+                             <th pSortableColumn="_sortValues_.Element">
+                                 <span>Element</span>
+                                 <p-sortIcon field="_sortValues_.Element"></p-sortIcon>
+                             </th>
+                             <th pSortableColumn="_sortValues_.Part_32_of_32_message">
+                                 <span>Part of message</span>
+                                 <p-sortIcon field="_sortValues_.Part_32_of_32_message"></p-sortIcon>
+                             </th>
+                         </ng-template>
+                         <ng-template [boxTableRow]="resource.messageModels" let-resource>
+                             <td>
+                                 <!-- Atomic-OBJECT.html -->
+                                 <app-atomic-object
+                                     [resource]="resource"
+                                     [interfaceComponent]="this"
+                                     [property]="resource.Element"
+                                     propertyName="Element"
+                                     label="Element"
+                                     crud="cRud"
+                                     placeholder="Add Element"
+                                     tgtResourceType="Element"
+                                     isUni
+                                     isTot
+                                 ></app-atomic-object>
+                             </td>
+                             <td>
+                                 <!-- Atomic-OBJECT.html -->
+                                 <app-atomic-object
+                                     [resource]="resource"
+                                     [interfaceComponent]="this"
+                                     [property]="resource.Part_32_of_32_message"
+                                     propertyName="Part_32_of_32_message"
+                                     label="Part of message"
+                                     crud="cRud"
+                                     placeholder="Add Message"
+                                     tgtResourceType="Message"
+                                     isUni
+                                     isTot
+                                 ></app-atomic-object>
+                             </td>
+                         </ng-template>
+                     </app-box-table>
+                 </div>
+            </div>
+        </ng-template>
+    </app-box-raw>
+</div>
+
+<ng-template #loading>
+    <app-box-form-loading></app-box-form-loading>
+</ng-template>

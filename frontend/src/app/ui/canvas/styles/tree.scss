@@ -1,0 +1,71 @@
+$height: 24px;
+
+.tree-item-row {
+  @include flex-row($gap: 0, $align-items: stretch);
+  height: $height;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--grey-100);
+  }
+
+  &.selected {
+    .label-wrap {
+      background: var(--primary-color-500);
+      color: white;
+    }
+  }
+
+  &.bold-label {
+    .label {
+      font-weight: bold;
+    }
+  }
+
+  &.fade-out {
+    opacity: 0.5;
+  }
+
+  &.related {
+    .label-wrap {
+      background: var(--grey-600);
+      color: white;
+    }
+  }
+
+  .pi {
+    font-size: 11px;
+    align-self: stretch;
+    @include center-children;
+    border-radius: 50%;
+    height: $height;
+    width: $height;
+    opacity: 0.6;
+  }
+
+  .label-wrap {
+    flex: 1;
+    @include flex-row($gap: 5px, $center-y: true);
+    padding-left: 2px;
+    cursor: pointer;
+
+    .label {
+      flex: 1;
+      @include ellipsis;
+    }
+  }
+}
+
+.tree-item-children {
+  @include flex-col(0px);
+  margin-left: 24px;
+
+  .divider {
+    span {
+      width: 100%;
+      font-size: 0.7em;
+      opacity: 0.6;
+      padding-left: 27px;
+    }
+  }
+}

@@ -1,0 +1,118 @@
+<!-- 
+    Generated code by Ampersand compiler
+    File:        br-category/br-category.component.html
+    Template:    component.html
+    Context:     SemanticTreehouse
+-->
+<h3>BR Category</h3>
+<!-- Box-FORM.html -->
+<div *ngIf="resource?.data; else loading">
+    <app-box-form
+        isRootBox
+        crud="cRud" 
+        [interfaceComponent]="this" 
+        [resource]="resource"
+        propertyName="BR_32_Category"
+        [data]="[resource.data]"
+        tgtResourceType="BRCategory"
+        placeholder="Add existing BRCategory"
+        isUni
+        isTot
+    >
+        <ng-template [boxFormTemplate]="[resource.data]" let-resource>
+            <div class="formgrid grid">
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Category</label>
+                    <div class="box-form-value">
+                        <!-- Atomic-OBJECT.html -->
+                        <app-atomic-object
+                            [resource]="resource"
+                            [interfaceComponent]="this"
+                            [property]="resource.Category"
+                            propertyName="Category"
+                            label="Category"
+                            crud="cRud"
+                            placeholder="Add BRCategory"
+                            tgtResourceType="BRCategory"
+                            isUni
+                            isTot
+                        ></app-atomic-object>
+                    </div>
+                </div>
+                <div class="field col-12 box-form-field">
+                    <label class="box-form-label">Business rules</label>
+                    <div class="box-form-value">
+                        <!-- Box-TABLE.html -->
+                        <div >
+                            <app-box-table
+                                crud="cRud"
+                                [interfaceComponent]="this"
+                                [resource]="resource"
+                                propertyName="Business_32_rules"
+                                [data]="resource.Business_32_rules"
+                                tgtResourceType="BusinessRule"
+                                placeholder="Add existing BusinessRule"
+                                
+                            >
+                                <ng-template boxTableHeader>
+                                    <th>BR identifier</th>
+                                    <th>Rule text</th>
+                                    <th>Flag</th>
+                                </ng-template>
+                                <ng-template [boxTableRow]="resource.Business_32_rules" let-resource>
+                                    <td>
+                                        <!-- Atomic-OBJECT.html -->
+                                        <app-atomic-object
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.BR_32_identifier"
+                                            propertyName="BR_32_identifier"
+                                            label="BR identifier"
+                                            crud="cRud"
+                                            placeholder="Add BusinessRule"
+                                            tgtResourceType="BusinessRule"
+                                            isUni
+                                            isTot
+                                        ></app-atomic-object>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-BIGALPHANUMERIC.html -->
+                                        <app-atomic-bigalphanumeric
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Rule_32_text"
+                                            propertyName="Rule_32_text"
+                                            label="Rule text"
+                                            crud="cRud"
+                                            isUni
+                                            
+                                        ></app-atomic-bigalphanumeric>
+                                    </td>
+                                    <td>
+                                        <!-- Atomic-OBJECT.html -->
+                                        <app-atomic-object
+                                            [resource]="resource"
+                                            [interfaceComponent]="this"
+                                            [property]="resource.Flag"
+                                            propertyName="Flag"
+                                            label="Flag"
+                                            crud="cRud"
+                                            placeholder="Add BRFlag"
+                                            tgtResourceType="BRFlag"
+                                            isUni
+                                            
+                                        ></app-atomic-object>
+                                    </td>
+                                </ng-template>
+                            </app-box-table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </app-box-form>
+</div>
+
+<ng-template #loading>
+    <app-box-form-loading></app-box-form-loading>
+</ng-template>

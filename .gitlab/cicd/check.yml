@@ -1,0 +1,126 @@
+# Check if change log is updated for merge request
+changelog:
+  stage: check
+  allow_failure: false
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  needs: [] # empty allows this job to start before the stage is reached
+  image:
+    name: alpine/git
+    entrypoint: [""] # overriding entrypoint is needed to run script below on Gitlab managed runner; not needed on K8s runner
+  script:
+    - git diff --name-only origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME...HEAD | grep "changelog.md"
+
+backend-linting:
+  stage: check
+  allow_failure: false
+  image: jakzal/phpqa:php8.3-alpine
+  script:
+    - cd backend
+    - phpcs -v --standard=.phpcs.xml --colors -s
+
+backend-dependencies:
+  stage: check
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - backend/composer.lock
+      allow_failure: true
+  needs: [] # empty allows this job to start before the stage is reached
+  image: php:8.3
+  before_script:
+    - apt-get update && apt-get install -y wget unzip libzip-dev
+    - docker-php-ext-install zip
+    - wget https://composer.github.io/installer.sig -O - -q | tr -d '\n' > installer.sig
+    - php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+    - php -r "if (hash_file('SHA384', 'composer-setup.php') === file_get_contents('installer.sig')) { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+    - php composer-setup.php
+    - php -r "unlink('composer-setup.php'); unlink('installer.sig');"
+    - mv composer.phar /usr/local/bin/composer
+  script:
+    - cd backend
+    - composer outdated --minor-only --strict --locked --ignore-platform-reqs --ignore spatie/data-transfer-object
+
+# Check if frontend files need to be regenerated
+generated-frontend:
+  stage: check
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      allow_failure: true
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      allow_failure: true
+  needs: [] # empty allows this job to start before the stage is reached
+  image: ubuntu
+  before_script:
+    - apt update
+    - apt install -y wget unzip git
+    - wget https://github.com/AmpersandTarski/Ampersand/releases/download/v4.7.6/ampersand-4.7.6-Linux-binaries.zip
+    - unzip ampersand-4.7.6-Linux-binaries.zip
+    - chmod +x ampersand
+  script:
+    - ./ampersand proto --no-backend --frontend-version Angular model/STH.adl --crud-defaults cRud --proto-dir frontend/src/app/generated
+    # git add needed to also have new/untracked files in the git diff
+    - git add -A
+    - git diff --name-only HEAD | ( ! grep "frontend/src/app/generated/")
+
+# Check if initial database structure needs to be regenerated
+generated-database:
+  stage: check
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      allow_failure: false
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      allow_failure: true
+  needs: [] # empty allows this job to start before the stage is reached
+  image: ubuntu
+  before_script:
+    - apt update
+    - apt install -y wget unzip git
+    - wget https://github.com/AmpersandTarski/Ampersand/releases/download/v4.7.6/ampersand-4.7.6-Linux-binaries.zip
+    - unzip ampersand-4.7.6-Linux-binaries.zip
+    - chmod +x ampersand
+  script:
+    - mkdir -p .proto/generics
+    - ./ampersand proto --no-frontend model/STH.adl --crud-defaults cRud --proto-dir .proto
+    - cp .proto/generics/database.sql migrations/database-structure.sql
+    - sed -i -E "s/.*Ampersand-v.*/Ampersand compiler version is removed for CI check to work/" migrations/database-structure.sql
+    - cat migrations/database-structure.sql
+    - git diff --name-only HEAD | ( ! grep "migrations/database-structure.sql")
+
+frontend-linting:
+  stage: check
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      allow_failure: false
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      allow_failure: true
+  needs: [] # empty allows this job to start before the stage is reached
+  image: node:lts-alpine
+  before_script:
+    - cd frontend
+    # devDependencies are needed
+    - npm install
+  script:
+    - npm run prettier:check
+
+# Check if i18n translation files need to be updated
+frontend-i18n:
+  stage: check
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      allow_failure: false
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      allow_failure: true
+  needs: [] # empty allows this job to start before the stage is reached
+  image: node:lts-alpine
+  before_script:
+    - apk --no-cache add git
+    - npm install -g @angular/cli
+    - cd frontend
+    # devDependencies are needed
+    - npm install
+  script:
+    - ng extract-i18n --format xlf --output-path src/locale
+    - git diff --name-only HEAD | ( ! grep "frontend/src/locale/")

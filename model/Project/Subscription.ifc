@@ -1,0 +1,16 @@
+CONTEXT "SemanticTreehouse"
+
+INTERFACE "Edit subscription type" FOR "Account manager" : I[SubscriptionType] cRuD BOX <FORM showNavMenu>
+  [ "Community"           : community                   cRud
+  , "Identifier"          : id                          cRUd
+  , "Label"               : label                       cRUd
+  , "Role"                : subscriptionTypeRole        cRUd
+  , "Groups"              : subscriptionTypeGroup       cRUd
+  , "Subscriptions"       : type~                       cRuD BOX <TABLE sortable sortBy="Account" order="desc">
+    [ "Account"           : account                     cRud
+    , "Start datetime"    : startDateTime               cRud
+    , "End datetime"      : endDateTime                 cRud
+    ]
+  ]
+
+ENDCONTEXT

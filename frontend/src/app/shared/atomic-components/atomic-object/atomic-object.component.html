@@ -1,0 +1,48 @@
+@for (object of data; track object; let i = $index) {
+    <div class="item">
+        @if (canUpdate()) {
+            <div
+                class="pi pi-fw pi-minus"
+                (click)="removeItem(i)"
+                pTooltip="Remove"
+                tooltipPosition="left"
+            ></div>
+        }
+
+        @if (canDelete()) {
+            <div
+                class="pi pi-fw pi-trash"
+                (click)="deleteItem(i)"
+                pTooltip="Delete"
+                tooltipPosition="left"
+            ></div>
+        }
+
+        <span>
+            {{ object._label_ }}
+        </span>
+
+        <app-ifcs-dropdown size="small" [resource]="object" />
+    </div>
+}
+
+@if (filteredMenuObjects && !isDropdownHidden()) {
+    <p-dropdown
+        [options]="filteredMenuObjects"
+        [(ngModel)]="newValue"
+        optionLabel="_label_"
+        [filter]="true"
+        filterBy="_label_"
+        [showClear]="false"
+        [placeholder]="placeholder"
+        (onFocus)="applyFilter()"
+        (onChange)="addValue()"
+        [required]="isNewItemInputRequired()"
+        [disabled]="isNewItemInputDisabled()"
+        [virtualScroll]="true"
+        [virtualScrollItemSize]="38"
+        styleClass="atomic-object-dropdown"
+        appendTo="body"
+    >
+    </p-dropdown>
+}

@@ -1,0 +1,56 @@
+CONTEXT "SemanticTreehouse"
+
+---Metadata is used for specific data fields that don't apply globally, eg. customer-specific element annotations."
+----[META DATA]------------------------------------------------------------------------------------
+    CONCEPT Metadata "The key value pair of the metadata"
+    
+    RELATION value[Metadata*MetaValue] [UNI]
+    REPRESENT MetaValue TYPE BIGALPHANUMERIC
+
+    RELATION key[Metadata*MetaKey] [UNI,TOT]
+    REPRESENT MetaKey TYPE ALPHANUMERIC
+    
+    RELATION type[Metadata*MetadataType] [UNI]
+
+----[META DATA TYPES]------------------------------------------------------------------------------
+    CONCEPT MetadataType "A template of metadata instances"
+    VIEW MetadataType : MetadataType DEFAULT { key : key } ENDVIEW
+    IDENT MetadataType : MetadataType (project, key)
+
+    RELATION project[MetadataType*Project] [UNI,TOT]
+    MEANING "The scope to which this metadata type applies. Artefacts in other projects cannot use this type"
+    
+    RELATION key[MetadataType*MetaKey] [UNI,TOT]
+    REPRESENT MetaKey TYPE ALPHANUMERIC
+
+    RELATION label[MetadataType*Label] [UNI]
+    MEANING "UI can use this label to display to the user"
+
+        ROLE ExecEngine MAINTAINS "Add key as default label for MetadataTypes"
+        RULE "Add key as default label for MetadataTypes": I[MetadataType] /\ key;key~ |- label;label~
+        VIOLATION ( TXT "{EX}_;InsPair_;label_;MetadataType_;", SRC I, TXT "_;Label_;", SRC key )
+    
+    RELATION description[MetadataType*Description] [UNI]
+    MEANING "The sequence number within the metadata block of the artefact UI representation"
+    REPRESENT Description TYPE BIGALPHANUMERIC
+
+    RELATION seqNr[MetadataType*SeqNr] [UNI]
+    MEANING "The sequence number within the metadata block of the artefact UI representation"
+    REPRESENT SeqNr TYPE INTEGER
+
+----[META DATA USAGE]------------------------------------------------------------------------------
+    ROLE ExecEngine MAINTAINS "Add key for binded types"
+    RULE "Add key for binded types": type;key |- key
+    VIOLATION ( TXT "{EX}_;InsPair_;key_;Metadata_;", SRC I, TXT "_;MetaKey_;", TGT I )
+
+    ROLE ExecEngine MAINTAINS "Add type for known keys"
+    RULE "Add type for known keys": key[Metadata*MetaKey];key[MetadataType*MetaKey]~ 
+                                        /\ artefactMetadata~;artefactProject[Artefact*Project];project[MetadataType*Project]~ 
+                                |- type[Metadata*MetadataType]
+    VIOLATION ( TXT "{EX}InsPair;type;Metadata;", SRC I, TXT ";MetadataType;", TGT I)
+
+    RULE "Metadata type integrity" : artefactMetadata;type |- artefactProject;project[MetadataType*Project]~
+    MESSAGE "You can only use metadata types that are defined in the project"
+    VIOLATION (TXT "Metedata type '", TGT key, TXT "' is not defined in project ", SRC artefactProject;projectName)
+
+ENDCONTEXT

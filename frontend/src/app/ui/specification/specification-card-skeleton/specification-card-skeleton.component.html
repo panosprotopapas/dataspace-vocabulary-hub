@@ -1,0 +1,29 @@
+<div class="specification-card" [ngClass]="size">
+    <div class="spec-type"></div>
+
+    <div class="title-row">
+        <p-skeleton size="2rem" styleClass="mr-2"></p-skeleton>
+
+        <div class="title-wrap">
+            <div class="title"><p-skeleton height="2rem" styleClass="mb-2"></p-skeleton></div>
+        </div>
+    </div>
+
+    <div class="description-row">
+        @if (size === "small") {
+            <p-skeleton width="10rem" styleClass="mb-2"></p-skeleton>
+        }
+
+        @if (size === "medium") {
+            <p-skeleton height="4rem"></p-skeleton>
+        }
+    </div>
+
+    <div class="version-row">
+        <p-skeleton width="10rem" height="2rem"></p-skeleton>
+    </div>
+
+    @if (size === "medium") {
+        <div class="actions-row"></div>
+    }
+</div>

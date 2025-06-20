@@ -1,0 +1,42 @@
+@use "../../../styles/abstracts" as *;
+
+$maxWidth: 600px; // max width for blocks below with lines of text that shouldn't be too long
+
+:host {
+  @include flex-col($gap: 50px);
+}
+
+.intro {
+  @include flex-col();
+  max-width: $maxWidth;
+}
+
+.specs {
+  @include flex-col;
+  .spec-card {
+    align-self: stretch;
+  }
+}
+
+.recent {
+  @include flex-col;
+  max-width: $maxWidth;
+
+  .recent-rows {
+    @include flex-col(10px);
+
+    > div {
+      @include flex-row;
+
+      .label {
+        color: var(--text-secondary);
+        width: 140px;
+      }
+
+      a {
+        flex: 1;
+        @include ellipsis();
+      }
+    }
+  }
+}
