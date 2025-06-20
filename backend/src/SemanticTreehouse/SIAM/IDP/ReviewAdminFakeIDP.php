@@ -33,19 +33,19 @@ class ReviewAdminFakeIDP implements IDPInterface
 
     public function getName(): string
     {
-        return "Admin";
+        return "UFDS";
     }
 
     public function getLogoUrl(): string
     {
-        return "assets/images/logo-sth-dark.svg";
+        return "assets/images/disco.jpg";
     }
 
     public function getOAuthProvider(): AbstractProvider
     {
         $settings = $this->app->getSettings();
         $loginUrl = makeValidURL(
-            'api/v1/admin/test/login/admin',
+            'api/v1/admin/test/login/ufds',
             $settings->get('global.serverURL')
         );
 
