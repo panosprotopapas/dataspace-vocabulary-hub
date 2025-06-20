@@ -1,0 +1,3251 @@
+{
+    "atoms": [
+        {
+            "atoms": [
+                "admin",
+                "ufds"
+            ],
+            "concept": "Account"
+        },
+        {
+            "atoms": [],
+            "concept": "ActionPoint"
+        },
+        {
+            "atoms": [],
+            "concept": "Artefact"
+        },
+        {
+            "atoms": [],
+            "concept": "BRCategory"
+        },
+        {
+            "atoms": [
+                "debug",
+                "error",
+                "warning",
+                "notice",
+                "info"
+            ],
+            "concept": "BRFlag"
+        },
+        {
+            "atoms": [],
+            "concept": "BRID"
+        },
+        {
+            "atoms": [],
+            "concept": "BusinessRule"
+        },
+        {
+            "atoms": [],
+            "concept": "CLEStatus"
+        },
+        {
+            "atoms": [],
+            "concept": "CLName"
+        },
+        {
+            "atoms": [],
+            "concept": "CRPost"
+        },
+        {
+            "atoms": [],
+            "concept": "Code"
+        },
+        {
+            "atoms": [],
+            "concept": "CodeBlock"
+        },
+        {
+            "atoms": [],
+            "concept": "Codelist"
+        },
+        {
+            "atoms": [],
+            "concept": "CodelistEntry"
+        },
+        {
+            "atoms": [],
+            "concept": "Color"
+        },
+        {
+            "atoms": [],
+            "concept": "Community"
+        },
+        {
+            "atoms": [],
+            "concept": "Content"
+        },
+        {
+            "atoms": [],
+            "concept": "DPID__AI"
+        },
+        {
+            "atoms": [],
+            "concept": "Date"
+        },
+        {
+            "atoms": [],
+            "concept": "DateTime"
+        },
+        {
+            "atoms": [],
+            "concept": "Definition"
+        },
+        {
+            "atoms": [],
+            "concept": "Description"
+        },
+        {
+            "atoms": [
+                "never",
+                "instant",
+                "daily",
+                "weekly"
+            ],
+            "concept": "DigestType"
+        },
+        {
+            "atoms": [],
+            "concept": "DiscussionPost"
+        },
+        {
+            "atoms": [],
+            "concept": "Domain"
+        },
+        {
+            "atoms": [],
+            "concept": "Element"
+        },
+        {
+            "atoms": [],
+            "concept": "ElementMapping"
+        },
+        {
+            "atoms": [],
+            "concept": "Emailaddress"
+        },
+        {
+            "atoms": [
+                "issue-new"
+            ],
+            "concept": "EventType"
+        },
+        {
+            "atoms": [],
+            "concept": "ExampleObject"
+        },
+        {
+            "atoms": [],
+            "concept": "ExternalSpecification"
+        },
+        {
+            "atoms": [],
+            "concept": "ExternalSpecificationVersion"
+        },
+        {
+            "atoms": [],
+            "concept": "FileName"
+        },
+        {
+            "atoms": [],
+            "concept": "FileObject"
+        },
+        {
+            "atoms": [],
+            "concept": "FilePath"
+        },
+        {
+            "atoms": [],
+            "concept": "FirstName"
+        },
+        {
+            "atoms": [],
+            "concept": "Float"
+        },
+        {
+            "atoms": [],
+            "concept": "FunctionTitle"
+        },
+        {
+            "atoms": [],
+            "concept": "Group"
+        },
+        {
+            "atoms": [],
+            "concept": "GroupMembership"
+        },
+        {
+            "atoms": [],
+            "concept": "GroupName"
+        },
+        {
+            "atoms": [],
+            "concept": "HugeContent"
+        },
+        {
+            "atoms": [],
+            "concept": "Identifier"
+        },
+        {
+            "atoms": [],
+            "concept": "Initials"
+        },
+        {
+            "atoms": [],
+            "concept": "Integer"
+        },
+        {
+            "atoms": [],
+            "concept": "Issue"
+        },
+        {
+            "atoms": [],
+            "concept": "IssueIID__AI"
+        },
+        {
+            "atoms": [],
+            "concept": "JsonSchemaSpecVersion"
+        },
+        {
+            "atoms": [],
+            "concept": "JsonSchemaSpecification"
+        },
+        {
+            "atoms": [],
+            "concept": "Label"
+        },
+        {
+            "atoms": [],
+            "concept": "LabelObject"
+        },
+        {
+            "atoms": [
+                "nl",
+                "en"
+            ],
+            "concept": "Language"
+        },
+        {
+            "atoms": [],
+            "concept": "LastName"
+        },
+        {
+            "atoms": [],
+            "concept": "LinkObject"
+        },
+        {
+            "atoms": [],
+            "concept": "Location"
+        },
+        {
+            "atoms": [],
+            "concept": "MappingAnnotation"
+        },
+        {
+            "atoms": [],
+            "concept": "Meeting"
+        },
+        {
+            "atoms": [],
+            "concept": "MeetingMember"
+        },
+        {
+            "atoms": [],
+            "concept": "Message"
+        },
+        {
+            "atoms": [],
+            "concept": "MessageMapping"
+        },
+        {
+            "atoms": [],
+            "concept": "MessageModel"
+        },
+        {
+            "atoms": [],
+            "concept": "MessageModelVersion"
+        },
+        {
+            "atoms": [],
+            "concept": "MessageNS"
+        },
+        {
+            "atoms": [],
+            "concept": "MetaKey"
+        },
+        {
+            "atoms": [],
+            "concept": "MetaValue"
+        },
+        {
+            "atoms": [],
+            "concept": "Metadata"
+        },
+        {
+            "atoms": [],
+            "concept": "MetadataType"
+        },
+        {
+            "atoms": [
+                "?",
+                "0",
+                "1",
+                "2",
+                "n"
+            ],
+            "concept": "Multiplicity"
+        },
+        {
+            "atoms": [],
+            "concept": "Name"
+        },
+        {
+            "atoms": [],
+            "concept": "Namespace"
+        },
+        {
+            "atoms": [],
+            "concept": "Note"
+        },
+        {
+            "atoms": [],
+            "concept": "NotificationChannel"
+        },
+        {
+            "atoms": [
+                "email"
+            ],
+            "concept": "NotificationChannelType"
+        },
+        {
+            "atoms": [],
+            "concept": "NotificationConfig"
+        },
+        {
+            "atoms": [
+                "all",
+                "none",
+                "mention",
+                "participate"
+            ],
+            "concept": "NotificationLevelPreset"
+        },
+        {
+            "atoms": [],
+            "concept": "NsAbbr"
+        },
+        {
+            "atoms": [],
+            "concept": "Ontology"
+        },
+        {
+            "atoms": [],
+            "concept": "OntologyVersion"
+        },
+        {
+            "atoms": [],
+            "concept": "OrgAbbrName"
+        },
+        {
+            "atoms": [],
+            "concept": "OrgFullName"
+        },
+        {
+            "atoms": [],
+            "concept": "Organization"
+        },
+        {
+            "atoms": [
+                "Edit_32_external_32_spec_32_version",
+                "EValidatorMessages",
+                "Edit_32_navigation_32_menu",
+                "List_32_all_32_uploads",
+                "Message_32_model",
+                "List_32_all_32_message_32_mappings",
+                "Message_32_mapping",
+                "Issue",
+                "ontologyVersion",
+                "Json_32_Schema_32_Specification_32_version",
+                "People",
+                "EValidatorProjects",
+                "DomainOrgs",
+                "TaxonomyData",
+                "Edit_32_issue",
+                "Organizations",
+                "Edit_32_interface",
+                "Json_32_Schema_32_Specification",
+                "AllSpecifications",
+                "Taxonomy",
+                "Edit_32_group",
+                "Edit_32_element",
+                "UpdateTree",
+                "Edit_32_message_32_model_32_version",
+                "Edit_32_artefact",
+                "AccountForUserid",
+                "settings",
+                "Business_32_rule",
+                "TreeView",
+                "ConceptView",
+                "View_32_organization",
+                "Edit_32_upload",
+                "NewDiscussionPost",
+                "ExampleObject",
+                "Codelist",
+                "New_47_edit_32_organization",
+                "TaxonomyTree",
+                "Group",
+                "Accounts",
+                "BrUsedBy",
+                "Groups",
+                "TreeViewTree",
+                "MoveElement",
+                "New_47_edit_32_codelist",
+                "Edit_32_meeting",
+                "Projects",
+                "Edit_32_technical_32_standard",
+                "List_32_all_32_interfaces",
+                "Edit_32_review_32_comment",
+                "Edit_32_message_32_model",
+                "NewIssue",
+                "Ontology_32_model",
+                "List_32_all_32_communities",
+                "Edit_32_external_32_specification",
+                "Edit_32_community",
+                "Login_32_history",
+                "Role",
+                "Edit_32_codelist_32_entry",
+                "Edit_32_taxonomy_32_version",
+                "MessageMappingInfo",
+                "View_32_review_32_comments",
+                "EValidatorProject",
+                "Technical_32_standard",
+                "Element",
+                "Edit_32_Concept",
+                "View_32_account",
+                "Edit_32_syntax_32_binding",
+                "New_47_edit_32_account",
+                "External_32_specification",
+                "AccessibleInterfaces",
+                "Edit_32_menu_32_item",
+                "My_32_account",
+                "PF__MenuItems",
+                "Codelists",
+                "Edit_32_ontology_32_version",
+                "MessageSpecificationData",
+                "Edit_32_Json_32_Schema_32_Specification_32_version",
+                "Issues",
+                "Edit_32_ontology_32_model",
+                "List_32_all_32_roles",
+                "Edit_32_project",
+                "SessionVars",
+                "CodelistData",
+                "Edit_32_subscription_32_type",
+                "EditSpecVersionInfo",
+                "Community_32_portal",
+                "EvalidatorInfo",
+                "BR_32_Category",
+                "Review_32_comment",
+                "Edit_32_BR",
+                "ReleaseNotes",
+                "Business_32_rules",
+                "List_32_all_32_specifications",
+                "Edit_32_Taxonomy",
+                "Edit_32_Json_32_Schema_32_Specification",
+                "ProjectsCatalog",
+                "PF__AllRoles",
+                "List_32_all_32_projects",
+                "Edit_32_technical_32_standard_32_version",
+                "Project",
+                "New_47_edit_32_person"
+            ],
+            "concept": "PF__Interface"
+        },
+        {
+            "atoms": [
+                "Helpdesk",
+                "Edit ontology version",
+                "Ontology model",
+                "EValidatorMessages",
+                "Business rules",
+                "Edit upload",
+                "Edit Json Schema Specification",
+                "New/edit codelist",
+                "List all communities",
+                "Message mapping",
+                "Json Schema Specification version",
+                "Reviewer",
+                "Anonymous",
+                "Login history",
+                "Edit message model",
+                "Issue",
+                "ontologyVersion",
+                "Edit menu item",
+                "Business rule",
+                "PF_MenuItems",
+                "People",
+                "EValidatorProjects",
+                "DomainOrgs",
+                "Edit group",
+                "TaxonomyData",
+                "Organizations",
+                "Edit interface",
+                "AllSpecifications",
+                "Edit issue",
+                "Taxonomy",
+                "UpdateTree",
+                "View review comments",
+                "AccountForUserid",
+                "settings",
+                "Edit codelist entry",
+                "TreeView",
+                "ConceptView",
+                "Account manager",
+                "Technical standard",
+                "Json Schema Specification",
+                "New/edit organization",
+                "NewDiscussionPost",
+                "Edit Taxonomy",
+                "Edit navigation menu",
+                "ExampleObject",
+                "Codelist",
+                "Edit project",
+                "List all specifications",
+                "My account",
+                "List all projects",
+                "TaxonomyTree",
+                "Group",
+                "Accounts",
+                "BrUsedBy",
+                "Edit review comment",
+                "Edit syntax binding",
+                "List all roles",
+                "PF_AllRoles",
+                "Edit Concept",
+                "Groups",
+                "Beheerder",
+                "TreeViewTree",
+                "MoveElement",
+                "ExecEngine",
+                "Edit BR",
+                "New/edit person",
+                "Projects",
+                "Edit community",
+                "New/edit account",
+                "Administrator",
+                "Edit Json Schema Specification version",
+                "NewIssue",
+                "Edit artefact",
+                "Edit external specification",
+                "Role",
+                "MessageMappingInfo",
+                "EValidatorProject",
+                "Edit external spec version",
+                "Element",
+                "Edit technical standard version",
+                "External specification",
+                "View account",
+                "AccessibleInterfaces",
+                "Edit ontology model",
+                "List all message mappings",
+                "Codelists",
+                "Edit subscription type",
+                "Edit message model version",
+                "Edit taxonomy version",
+                "MessageSpecificationData",
+                "List all interfaces",
+                "Issues",
+                "Community portal",
+                "List all uploads",
+                "SessionVars",
+                "CodelistData",
+                "Edit element",
+                "EditSpecVersionInfo",
+                "View organization",
+                "Message model",
+                "SYSTEM",
+                "EvalidatorInfo",
+                "Edit technical standard",
+                "ReleaseNotes",
+                "Review comment",
+                "Edit meeting",
+                "BR Category",
+                "ProjectsCatalog",
+                "User",
+                "Project"
+            ],
+            "concept": "PF__Label"
+        },
+        {
+            "atoms": [],
+            "concept": "PF__NavMenu"
+        },
+        {
+            "atoms": [],
+            "concept": "PF__NavMenuItem"
+        },
+        {
+            "atoms": [],
+            "concept": "PF__SeqNr"
+        },
+        {
+            "atoms": [],
+            "concept": "PF__URL"
+        },
+        {
+            "atoms": [],
+            "concept": "Party"
+        },
+        {
+            "atoms": [],
+            "concept": "Password"
+        },
+        {
+            "atoms": [],
+            "concept": "Path"
+        },
+        {
+            "atoms": [],
+            "concept": "Person"
+        },
+        {
+            "atoms": [],
+            "concept": "PhoneNumber"
+        },
+        {
+            "atoms": [],
+            "concept": "Post"
+        },
+        {
+            "atoms": [
+                "default"
+            ],
+            "concept": "Project"
+        },
+        {
+            "atoms": [],
+            "concept": "ProjectMembership"
+        },
+        {
+            "atoms": [
+                "Default project"
+            ],
+            "concept": "ProjectName"
+        },
+        {
+            "atoms": [],
+            "concept": "Regex"
+        },
+        {
+            "atoms": [],
+            "concept": "Representative"
+        },
+        {
+            "atoms": [],
+            "concept": "Request"
+        },
+        {
+            "atoms": [],
+            "concept": "Restriction"
+        },
+        {
+            "atoms": [
+                "Helpdesk",
+                "Reviewer",
+                "Anonymous",
+                "Beheerder",
+                "ExecEngine",
+                "Administrator",
+                "Account_32_manager",
+                "SYSTEM",
+                "User"
+            ],
+            "concept": "Role"
+        },
+        {
+            "atoms": [],
+            "concept": "SESSION"
+        },
+        {
+            "atoms": [],
+            "concept": "SchematronAssert"
+        },
+        {
+            "atoms": [],
+            "concept": "SchematronObject"
+        },
+        {
+            "atoms": [],
+            "concept": "SchematronRule"
+        },
+        {
+            "atoms": [],
+            "concept": "SeqNr"
+        },
+        {
+            "atoms": [],
+            "concept": "SkosConcept"
+        },
+        {
+            "atoms": [],
+            "concept": "Solution"
+        },
+        {
+            "atoms": [],
+            "concept": "SpecVersion"
+        },
+        {
+            "atoms": [],
+            "concept": "Specification"
+        },
+        {
+            "atoms": [],
+            "concept": "Subscription"
+        },
+        {
+            "atoms": [],
+            "concept": "SubscriptionType"
+        },
+        {
+            "atoms": [],
+            "concept": "SyntaxBinding"
+        },
+        {
+            "atoms": [
+                "XML",
+                "JSON"
+            ],
+            "concept": "SyntaxType"
+        },
+        {
+            "atoms": [],
+            "concept": "Taxonomy"
+        },
+        {
+            "atoms": [],
+            "concept": "TaxonomyVersion"
+        },
+        {
+            "atoms": [],
+            "concept": "TechStandardVersion"
+        },
+        {
+            "atoms": [],
+            "concept": "TechnicalStandard"
+        },
+        {
+            "atoms": [],
+            "concept": "Title"
+        },
+        {
+            "atoms": [],
+            "concept": "URI"
+        },
+        {
+            "atoms": [],
+            "concept": "URL"
+        },
+        {
+            "atoms": [
+                "admin",
+                "ufds"
+            ],
+            "concept": "UserID"
+        },
+        {
+            "atoms": [],
+            "concept": "Value"
+        },
+        {
+            "atoms": [],
+            "concept": "VersionId"
+        },
+        {
+            "atoms": [],
+            "concept": "VersionStatus"
+        },
+        {
+            "atoms": [],
+            "concept": "XMLPath"
+        },
+        {
+            "atoms": [],
+            "concept": "XSDFile"
+        },
+        {
+            "atoms": [],
+            "concept": "XSLTPattern"
+        },
+        {
+            "atoms": [
+                "1"
+            ],
+            "concept": "ONE"
+        }
+    ],
+    "links": [
+        {
+            "links": [],
+            "relation": "aboutCodelist[Artefact*Codelist]"
+        },
+        {
+            "links": [],
+            "relation": "aboutElement[Artefact*Element]"
+        },
+        {
+            "links": [],
+            "relation": "aboutSkosConcept[Artefact*SkosConcept]"
+        },
+        {
+            "links": [],
+            "relation": "aboutSpecVersion[Artefact*SpecVersion]"
+        },
+        {
+            "links": [],
+            "relation": "aboutSpecification[Artefact*Specification]"
+        },
+        {
+            "links": [
+                {
+                    "src": "admin",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "admin",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "admin",
+                    "tgt": "Account_32_manager"
+                }
+            ],
+            "relation": "accAllowedRoles[Account*Role]"
+        },
+        {
+            "links": [],
+            "relation": "accDefaultRoles[Account*Role]"
+        },
+        {
+            "links": [
+                {
+                    "src": "admin",
+                    "tgt": "admin"
+                },
+                {
+                    "src": "ufds",
+                    "tgt": "ufds"
+                }
+            ],
+            "relation": "accDisplayName[Account*UserID]"
+        },
+        {
+            "links": [],
+            "relation": "accLoginTimestamps[Account*DateTime]"
+        },
+        {
+            "links": [],
+            "relation": "accMostRecentLogin[Account*DateTime]"
+        },
+        {
+            "links": [],
+            "relation": "accOrg[Account*Organization]"
+        },
+        {
+            "links": [],
+            "relation": "accPassword[Account*Password]"
+        },
+        {
+            "links": [],
+            "relation": "accPerson[Account*Person]"
+        },
+        {
+            "links": [
+                {
+                    "src": "admin",
+                    "tgt": "admin"
+                },
+                {
+                    "src": "ufds",
+                    "tgt": "ufds"
+                }
+            ],
+            "relation": "accUserid[Account*UserID]"
+        },
+        {
+            "links": [],
+            "relation": "account[ProjectMembership*Account]"
+        },
+        {
+            "links": [],
+            "relation": "account[Subscription*Account]"
+        },
+        {
+            "links": [],
+            "relation": "accountProcessedByExecEngine[Account*Account]"
+        },
+        {
+            "links": [],
+            "relation": "accountSubscription[Account*Identifier]"
+        },
+        {
+            "links": [],
+            "relation": "active[GroupMembership*GroupMembership]"
+        },
+        {
+            "links": [],
+            "relation": "active[Representative*Representative]"
+        },
+        {
+            "links": [],
+            "relation": "addAllGroupMembers[Meeting*Meeting]"
+        },
+        {
+            "links": [],
+            "relation": "addGroupMember[Group*Representative]"
+        },
+        {
+            "links": [],
+            "relation": "addMeetingMember[Meeting*Representative]"
+        },
+        {
+            "links": [],
+            "relation": "apDateCreated[ActionPoint*Date]"
+        },
+        {
+            "links": [],
+            "relation": "apDescription[ActionPoint*Description]"
+        },
+        {
+            "links": [],
+            "relation": "apDone[ActionPoint*ActionPoint]"
+        },
+        {
+            "links": [],
+            "relation": "apDueDate[ActionPoint*Date]"
+        },
+        {
+            "links": [],
+            "relation": "apForAllGrpMembers[ActionPoint*ActionPoint]"
+        },
+        {
+            "links": [],
+            "relation": "apMeeting[ActionPoint*Meeting]"
+        },
+        {
+            "links": [],
+            "relation": "apOwner[ActionPoint*Representative]"
+        },
+        {
+            "links": [],
+            "relation": "artefactLabel[Artefact*LabelObject]"
+        },
+        {
+            "links": [],
+            "relation": "artefactMetadata[Artefact*Metadata]"
+        },
+        {
+            "links": [],
+            "relation": "artefactProject[Artefact*Project]"
+        },
+        {
+            "links": [],
+            "relation": "assignedTo[Issue*Account]"
+        },
+        {
+            "links": [],
+            "relation": "autoAdd[TaxonomyVersion*TaxonomyVersion]"
+        },
+        {
+            "links": [],
+            "relation": "bindingFor[SyntaxBinding*MessageModelVersion]"
+        },
+        {
+            "links": [],
+            "relation": "brCategory[BusinessRule*BRCategory]"
+        },
+        {
+            "links": [],
+            "relation": "brFlag[BusinessRule*BRFlag]"
+        },
+        {
+            "links": [],
+            "relation": "brId[BusinessRule*BRID]"
+        },
+        {
+            "links": [],
+            "relation": "brNatLang[BusinessRule*Description]"
+        },
+        {
+            "links": [],
+            "relation": "brPurpose[BusinessRule*Description]"
+        },
+        {
+            "links": [],
+            "relation": "channel[NotificationConfig*NotificationChannel]"
+        },
+        {
+            "links": [],
+            "relation": "channelForAccount[NotificationChannel*Account]"
+        },
+        {
+            "links": [],
+            "relation": "channelType[NotificationChannel*NotificationChannelType]"
+        },
+        {
+            "links": [],
+            "relation": "clExternalUrl[Codelist*URL]"
+        },
+        {
+            "links": [],
+            "relation": "clGovOrg[Codelist*Organization]"
+        },
+        {
+            "links": [],
+            "relation": "clIsExternal[Codelist*Codelist]"
+        },
+        {
+            "links": [],
+            "relation": "clIsSubset[Codelist*Codelist]"
+        },
+        {
+            "links": [],
+            "relation": "clIsUnionOf[Codelist*Codelist]"
+        },
+        {
+            "links": [],
+            "relation": "clLastUpdate[Codelist*Date]"
+        },
+        {
+            "links": [],
+            "relation": "clName[Codelist*CLName]"
+        },
+        {
+            "links": [],
+            "relation": "clNote[Codelist*Note]"
+        },
+        {
+            "links": [],
+            "relation": "cleCode[CodelistEntry*Code]"
+        },
+        {
+            "links": [],
+            "relation": "cleCodelist[CodelistEntry*Codelist]"
+        },
+        {
+            "links": [],
+            "relation": "cleDateAdded[CodelistEntry*Date]"
+        },
+        {
+            "links": [],
+            "relation": "cleDateRemoved[CodelistEntry*Date]"
+        },
+        {
+            "links": [],
+            "relation": "cleDescription[CodelistEntry*Description]"
+        },
+        {
+            "links": [],
+            "relation": "cleNote[CodelistEntry*Note]"
+        },
+        {
+            "links": [],
+            "relation": "cleReportedBy[CodelistEntry*Organization]"
+        },
+        {
+            "links": [],
+            "relation": "cleStatus[CodelistEntry*CLEStatus]"
+        },
+        {
+            "links": [],
+            "relation": "color[LabelObject*Color]"
+        },
+        {
+            "links": [],
+            "relation": "community[SubscriptionType*Community]"
+        },
+        {
+            "links": [],
+            "relation": "conceptLocalName[SkosConcept*Name]"
+        },
+        {
+            "links": [],
+            "relation": "conceptNote[SkosConcept*Note]"
+        },
+        {
+            "links": [],
+            "relation": "conceptSeqNr[SkosConcept*SeqNr]"
+        },
+        {
+            "links": [],
+            "relation": "content[ExampleObject*CodeBlock]"
+        },
+        {
+            "links": [],
+            "relation": "content[OntologyVersion*HugeContent]"
+        },
+        {
+            "links": [],
+            "relation": "content[SchematronObject*CodeBlock]"
+        },
+        {
+            "links": [],
+            "relation": "cpExampleFromPred[Element*Element]"
+        },
+        {
+            "links": [],
+            "relation": "cpFromPredProcessed[Element*Element]"
+        },
+        {
+            "links": [],
+            "relation": "cpMetadataFromPred[Element*Element]"
+        },
+        {
+            "links": [],
+            "relation": "cpNotesFromPred[Element*Element]"
+        },
+        {
+            "links": [],
+            "relation": "createdAt[Artefact*DateTime]"
+        },
+        {
+            "links": [],
+            "relation": "createdBy[Artefact*Account]"
+        },
+        {
+            "links": [],
+            "relation": "crpConcerns[CRPost*Issue]"
+        },
+        {
+            "links": [],
+            "relation": "crpDateCreated[CRPost*Date]"
+        },
+        {
+            "links": [],
+            "relation": "crpPost[CRPost*Post]"
+        },
+        {
+            "links": [],
+            "relation": "crpSubmitter[CRPost*Account]"
+        },
+        {
+            "links": [],
+            "relation": "dateAdded[SkosConcept*Date]"
+        },
+        {
+            "links": [],
+            "relation": "dateCreated[Issue*Date]"
+        },
+        {
+            "links": [],
+            "relation": "dateRemoved[SkosConcept*Date]"
+        },
+        {
+            "links": [],
+            "relation": "dctReferences[SkosConcept*URL]"
+        },
+        {
+            "links": [],
+            "relation": "defaultNotifConfig[Account*NotificationConfig]"
+        },
+        {
+            "links": [],
+            "relation": "description[LabelObject*Description]"
+        },
+        {
+            "links": [],
+            "relation": "description[MappingAnnotation*Description]"
+        },
+        {
+            "links": [],
+            "relation": "description[MessageMapping*Description]"
+        },
+        {
+            "links": [],
+            "relation": "description[MetadataType*Description]"
+        },
+        {
+            "links": [],
+            "relation": "digest[NotificationConfig*DigestType]"
+        },
+        {
+            "links": [],
+            "relation": "displayName[FileObject*Label]"
+        },
+        {
+            "links": [],
+            "relation": "dpAbout[DiscussionPost*Artefact]"
+        },
+        {
+            "links": [],
+            "relation": "dpClosed[DiscussionPost*DiscussionPost]"
+        },
+        {
+            "links": [],
+            "relation": "dpContent[DiscussionPost*Content]"
+        },
+        {
+            "links": [],
+            "relation": "dpDateCreated[DiscussionPost*Date]"
+        },
+        {
+            "links": [],
+            "relation": "dpId[DiscussionPost*DPID_AI]"
+        },
+        {
+            "links": [],
+            "relation": "dpLabel[DiscussionPost*Label]"
+        },
+        {
+            "links": [],
+            "relation": "dpProcessedByExecEngine[DiscussionPost*DiscussionPost]"
+        },
+        {
+            "links": [],
+            "relation": "dpReplyOf[DiscussionPost*DiscussionPost]"
+        },
+        {
+            "links": [],
+            "relation": "dpSubmitter[DiscussionPost*Account]"
+        },
+        {
+            "links": [],
+            "relation": "elmAllowAdditionalProperties[Element*Element]"
+        },
+        {
+            "links": [],
+            "relation": "elmAllowedValues[Element*Value]"
+        },
+        {
+            "links": [],
+            "relation": "elmBR[Element*BusinessRule]"
+        },
+        {
+            "links": [],
+            "relation": "elmBaseDatatypeUri[Element*URI]"
+        },
+        {
+            "links": [],
+            "relation": "elmClassUri[Element*URI]"
+        },
+        {
+            "links": [],
+            "relation": "elmCodelist[Element*Codelist]"
+        },
+        {
+            "links": [],
+            "relation": "elmDefinition[Element*Definition]"
+        },
+        {
+            "links": [],
+            "relation": "elmExactLength[Element*Integer]"
+        },
+        {
+            "links": [],
+            "relation": "elmExampleObject[Element*ExampleObject]"
+        },
+        {
+            "links": [],
+            "relation": "elmExampleValue[Element*Value]"
+        },
+        {
+            "links": [],
+            "relation": "elmFixedValue[Element*Value]"
+        },
+        {
+            "links": [],
+            "relation": "elmFractionDigits[Element*Integer]"
+        },
+        {
+            "links": [],
+            "relation": "elmGDPRFlag[Element*Element]"
+        },
+        {
+            "links": [],
+            "relation": "elmGDPRNote[Element*Note]"
+        },
+        {
+            "links": [],
+            "relation": "elmHasPred[Element*Element]"
+        },
+        {
+            "links": [],
+            "relation": "elmIsAttribute[Element*Element]"
+        },
+        {
+            "links": [],
+            "relation": "elmIsLocked[Element*Element]"
+        },
+        {
+            "links": [],
+            "relation": "elmIsPartOf[Element*Message]"
+        },
+        {
+            "links": [],
+            "relation": "elmIsRef[Element*Element]"
+        },
+        {
+            "links": [],
+            "relation": "elmIsSubOf[Element*Element]"
+        },
+        {
+            "links": [],
+            "relation": "elmIsVisible[Element*Element]"
+        },
+        {
+            "links": [],
+            "relation": "elmJsonPointer[Element*Path]"
+        },
+        {
+            "links": [],
+            "relation": "elmLabel[Element*Name]"
+        },
+        {
+            "links": [],
+            "relation": "elmMaxExclusive[Element*Float]"
+        },
+        {
+            "links": [],
+            "relation": "elmMaxInclusive[Element*Float]"
+        },
+        {
+            "links": [],
+            "relation": "elmMaxLength[Element*Integer]"
+        },
+        {
+            "links": [],
+            "relation": "elmMinExclusive[Element*Float]"
+        },
+        {
+            "links": [],
+            "relation": "elmMinInclusive[Element*Float]"
+        },
+        {
+            "links": [],
+            "relation": "elmMinLength[Element*Integer]"
+        },
+        {
+            "links": [],
+            "relation": "elmMultMax[Element*Multiplicity]"
+        },
+        {
+            "links": [],
+            "relation": "elmMultMin[Element*Multiplicity]"
+        },
+        {
+            "links": [],
+            "relation": "elmName[Element*Name]"
+        },
+        {
+            "links": [],
+            "relation": "elmNamespace[Element*URI]"
+        },
+        {
+            "links": [],
+            "relation": "elmNote[Element*Note]"
+        },
+        {
+            "links": [],
+            "relation": "elmPropertyUri[Element*URI]"
+        },
+        {
+            "links": [],
+            "relation": "elmRefTo[Element*Message]"
+        },
+        {
+            "links": [],
+            "relation": "elmRestriction[Element*Restriction]"
+        },
+        {
+            "links": [],
+            "relation": "elmSeqNr[Element*SeqNr]"
+        },
+        {
+            "links": [],
+            "relation": "elmTextPattern[Element*Regex]"
+        },
+        {
+            "links": [],
+            "relation": "elmTotalDigits[Element*Integer]"
+        },
+        {
+            "links": [],
+            "relation": "elmXPath[Element*XMLPath]"
+        },
+        {
+            "links": [],
+            "relation": "email[NotificationChannel*Emailaddress]"
+        },
+        {
+            "links": [],
+            "relation": "endDateTime[Subscription*DateTime]"
+        },
+        {
+            "links": [],
+            "relation": "exampleObjectName[ExampleObject*Name]"
+        },
+        {
+            "links": [],
+            "relation": "expirationDate[ProjectMembership*Date]"
+        },
+        {
+            "links": [],
+            "relation": "externalSpecLinks[ExternalSpecificationVersion*LinkObject]"
+        },
+        {
+            "links": [],
+            "relation": "externalUrl[JsonSchemaSpecVersion*URL]"
+        },
+        {
+            "links": [],
+            "relation": "filePath[FileObject*FilePath]"
+        },
+        {
+            "links": [],
+            "relation": "fileRef[SchematronObject*FileObject]"
+        },
+        {
+            "links": [],
+            "relation": "firstSessionAccount[SESSION*Account]"
+        },
+        {
+            "links": [],
+            "relation": "forAccount[NotificationConfig*Account]"
+        },
+        {
+            "links": [],
+            "relation": "forProject[NotificationConfig*Project]"
+        },
+        {
+            "links": [
+                {
+                    "src": "0",
+                    "tgt": "?"
+                },
+                {
+                    "src": "0",
+                    "tgt": "0"
+                },
+                {
+                    "src": "1",
+                    "tgt": "?"
+                },
+                {
+                    "src": "1",
+                    "tgt": "0"
+                },
+                {
+                    "src": "1",
+                    "tgt": "1"
+                },
+                {
+                    "src": "2",
+                    "tgt": "?"
+                },
+                {
+                    "src": "2",
+                    "tgt": "0"
+                },
+                {
+                    "src": "2",
+                    "tgt": "1"
+                },
+                {
+                    "src": "2",
+                    "tgt": "2"
+                },
+                {
+                    "src": "n",
+                    "tgt": "?"
+                },
+                {
+                    "src": "n",
+                    "tgt": "0"
+                },
+                {
+                    "src": "n",
+                    "tgt": "1"
+                },
+                {
+                    "src": "n",
+                    "tgt": "2"
+                },
+                {
+                    "src": "n",
+                    "tgt": "n"
+                }
+            ],
+            "relation": "getMultiplicity[Multiplicity*Multiplicity]"
+        },
+        {
+            "links": [],
+            "relation": "group[GroupMembership*Group]"
+        },
+        {
+            "links": [],
+            "relation": "groupMembershipRoles[GroupMembership*Role]"
+        },
+        {
+            "links": [],
+            "relation": "grpActive[Group*Group]"
+        },
+        {
+            "links": [],
+            "relation": "grpName[Group*GroupName]"
+        },
+        {
+            "links": [],
+            "relation": "grpProject[Group*Project]"
+        },
+        {
+            "links": [],
+            "relation": "hasAnnotation[ElementMapping*MappingAnnotation]"
+        },
+        {
+            "links": [],
+            "relation": "hasPredecessor[SpecVersion*SpecVersion]"
+        },
+        {
+            "links": [],
+            "relation": "hideTreeExport[SkosConcept*SkosConcept]"
+        },
+        {
+            "links": [],
+            "relation": "hideTreeExport[TaxonomyVersion*TaxonomyVersion]"
+        },
+        {
+            "links": [],
+            "relation": "id[SubscriptionType*Identifier]"
+        },
+        {
+            "links": [],
+            "relation": "ifc[PF_NavMenuItem*PF_Interface]"
+        },
+        {
+            "links": [],
+            "relation": "iid[Issue*IssueIID_AI]"
+        },
+        {
+            "links": [],
+            "relation": "includeGeneratedSchema[SyntaxBinding*SyntaxBinding]"
+        },
+        {
+            "links": [
+                {
+                    "src": "EValidatorMessages",
+                    "tgt": "EValidatorMessages"
+                },
+                {
+                    "src": "Issue",
+                    "tgt": "Issue"
+                },
+                {
+                    "src": "ontologyVersion",
+                    "tgt": "ontologyVersion"
+                },
+                {
+                    "src": "EValidatorProjects",
+                    "tgt": "EValidatorProjects"
+                },
+                {
+                    "src": "DomainOrgs",
+                    "tgt": "DomainOrgs"
+                },
+                {
+                    "src": "TaxonomyData",
+                    "tgt": "TaxonomyData"
+                },
+                {
+                    "src": "AllSpecifications",
+                    "tgt": "AllSpecifications"
+                },
+                {
+                    "src": "UpdateTree",
+                    "tgt": "UpdateTree"
+                },
+                {
+                    "src": "Edit_32_artefact",
+                    "tgt": "Edit_32_artefact"
+                },
+                {
+                    "src": "AccountForUserid",
+                    "tgt": "AccountForUserid"
+                },
+                {
+                    "src": "NewDiscussionPost",
+                    "tgt": "NewDiscussionPost"
+                },
+                {
+                    "src": "ExampleObject",
+                    "tgt": "ExampleObject"
+                },
+                {
+                    "src": "TaxonomyTree",
+                    "tgt": "TaxonomyTree"
+                },
+                {
+                    "src": "TreeViewTree",
+                    "tgt": "TreeViewTree"
+                },
+                {
+                    "src": "MoveElement",
+                    "tgt": "MoveElement"
+                },
+                {
+                    "src": "NewIssue",
+                    "tgt": "NewIssue"
+                },
+                {
+                    "src": "MessageMappingInfo",
+                    "tgt": "MessageMappingInfo"
+                },
+                {
+                    "src": "EValidatorProject",
+                    "tgt": "EValidatorProject"
+                },
+                {
+                    "src": "Element",
+                    "tgt": "Element"
+                },
+                {
+                    "src": "AccessibleInterfaces",
+                    "tgt": "AccessibleInterfaces"
+                },
+                {
+                    "src": "PF__MenuItems",
+                    "tgt": "PF__MenuItems"
+                },
+                {
+                    "src": "MessageSpecificationData",
+                    "tgt": "MessageSpecificationData"
+                },
+                {
+                    "src": "Issues",
+                    "tgt": "Issues"
+                },
+                {
+                    "src": "SessionVars",
+                    "tgt": "SessionVars"
+                },
+                {
+                    "src": "CodelistData",
+                    "tgt": "CodelistData"
+                },
+                {
+                    "src": "EditSpecVersionInfo",
+                    "tgt": "EditSpecVersionInfo"
+                },
+                {
+                    "src": "EvalidatorInfo",
+                    "tgt": "EvalidatorInfo"
+                },
+                {
+                    "src": "Review_32_comment",
+                    "tgt": "Review_32_comment"
+                },
+                {
+                    "src": "ReleaseNotes",
+                    "tgt": "ReleaseNotes"
+                },
+                {
+                    "src": "ProjectsCatalog",
+                    "tgt": "ProjectsCatalog"
+                },
+                {
+                    "src": "PF__AllRoles",
+                    "tgt": "PF__AllRoles"
+                },
+                {
+                    "src": "Project",
+                    "tgt": "Project"
+                }
+            ],
+            "relation": "isAPI[PF_Interface*PF_Interface]"
+        },
+        {
+            "links": [],
+            "relation": "isBackwardsCompatible[SpecVersion*SpecVersion]"
+        },
+        {
+            "links": [],
+            "relation": "isHighlighted[SpecVersion*SpecVersion]"
+        },
+        {
+            "links": [],
+            "relation": "isHighlighted[Specification*Specification]"
+        },
+        {
+            "links": [],
+            "relation": "isLocked[SpecVersion*SpecVersion]"
+        },
+        {
+            "links": [],
+            "relation": "isOpen[Issue*Issue]"
+        },
+        {
+            "links": [],
+            "relation": "isPartOf[PF_NavMenuItem*PF_NavMenu]"
+        },
+        {
+            "links": [],
+            "relation": "isProcessedByExecEngine[Issue*Issue]"
+        },
+        {
+            "links": [
+                {
+                    "src": "Project",
+                    "tgt": "Project"
+                }
+            ],
+            "relation": "isPublic[PF_Interface*PF_Interface]"
+        },
+        {
+            "links": [],
+            "relation": "isPublished[SpecVersion*SpecVersion]"
+        },
+        {
+            "links": [],
+            "relation": "isSubItemOf[PF_NavMenuItem*PF_NavMenuItem]"
+        },
+        {
+            "links": [],
+            "relation": "isVersionOf[SpecVersion*Specification]"
+        },
+        {
+            "links": [],
+            "relation": "isVisible[PF_NavMenuItem*PF_NavMenuItem]"
+        },
+        {
+            "links": [],
+            "relation": "issueAbout[Issue*Artefact]"
+        },
+        {
+            "links": [],
+            "relation": "issueAttachment[Issue*FileObject]"
+        },
+        {
+            "links": [],
+            "relation": "issueLabel[Issue*LabelObject]"
+        },
+        {
+            "links": [],
+            "relation": "issueSupportedBy[Issue*Organization]"
+        },
+        {
+            "links": [],
+            "relation": "key[Metadata*MetaKey]"
+        },
+        {
+            "links": [],
+            "relation": "key[MetadataType*MetaKey]"
+        },
+        {
+            "links": [],
+            "relation": "label[LabelObject*Label]"
+        },
+        {
+            "links": [],
+            "relation": "label[MetadataType*Label]"
+        },
+        {
+            "links": [
+                {
+                    "src": "Edit_32_external_32_spec_32_version",
+                    "tgt": "Edit external spec version"
+                },
+                {
+                    "src": "EValidatorMessages",
+                    "tgt": "EValidatorMessages"
+                },
+                {
+                    "src": "Edit_32_navigation_32_menu",
+                    "tgt": "Edit navigation menu"
+                },
+                {
+                    "src": "List_32_all_32_uploads",
+                    "tgt": "List all uploads"
+                },
+                {
+                    "src": "Message_32_model",
+                    "tgt": "Message model"
+                },
+                {
+                    "src": "List_32_all_32_message_32_mappings",
+                    "tgt": "List all message mappings"
+                },
+                {
+                    "src": "Message_32_mapping",
+                    "tgt": "Message mapping"
+                },
+                {
+                    "src": "Issue",
+                    "tgt": "Issue"
+                },
+                {
+                    "src": "ontologyVersion",
+                    "tgt": "ontologyVersion"
+                },
+                {
+                    "src": "Json_32_Schema_32_Specification_32_version",
+                    "tgt": "Json Schema Specification version"
+                },
+                {
+                    "src": "People",
+                    "tgt": "People"
+                },
+                {
+                    "src": "EValidatorProjects",
+                    "tgt": "EValidatorProjects"
+                },
+                {
+                    "src": "DomainOrgs",
+                    "tgt": "DomainOrgs"
+                },
+                {
+                    "src": "TaxonomyData",
+                    "tgt": "TaxonomyData"
+                },
+                {
+                    "src": "Edit_32_issue",
+                    "tgt": "Edit issue"
+                },
+                {
+                    "src": "Organizations",
+                    "tgt": "Organizations"
+                },
+                {
+                    "src": "Edit_32_interface",
+                    "tgt": "Edit interface"
+                },
+                {
+                    "src": "Json_32_Schema_32_Specification",
+                    "tgt": "Json Schema Specification"
+                },
+                {
+                    "src": "AllSpecifications",
+                    "tgt": "AllSpecifications"
+                },
+                {
+                    "src": "Taxonomy",
+                    "tgt": "Taxonomy"
+                },
+                {
+                    "src": "Edit_32_group",
+                    "tgt": "Edit group"
+                },
+                {
+                    "src": "Edit_32_element",
+                    "tgt": "Edit element"
+                },
+                {
+                    "src": "UpdateTree",
+                    "tgt": "UpdateTree"
+                },
+                {
+                    "src": "Edit_32_message_32_model_32_version",
+                    "tgt": "Edit message model version"
+                },
+                {
+                    "src": "Edit_32_artefact",
+                    "tgt": "Edit artefact"
+                },
+                {
+                    "src": "AccountForUserid",
+                    "tgt": "AccountForUserid"
+                },
+                {
+                    "src": "settings",
+                    "tgt": "settings"
+                },
+                {
+                    "src": "Business_32_rule",
+                    "tgt": "Business rule"
+                },
+                {
+                    "src": "TreeView",
+                    "tgt": "TreeView"
+                },
+                {
+                    "src": "ConceptView",
+                    "tgt": "ConceptView"
+                },
+                {
+                    "src": "View_32_organization",
+                    "tgt": "View organization"
+                },
+                {
+                    "src": "Edit_32_upload",
+                    "tgt": "Edit upload"
+                },
+                {
+                    "src": "NewDiscussionPost",
+                    "tgt": "NewDiscussionPost"
+                },
+                {
+                    "src": "ExampleObject",
+                    "tgt": "ExampleObject"
+                },
+                {
+                    "src": "Codelist",
+                    "tgt": "Codelist"
+                },
+                {
+                    "src": "New_47_edit_32_organization",
+                    "tgt": "New/edit organization"
+                },
+                {
+                    "src": "TaxonomyTree",
+                    "tgt": "TaxonomyTree"
+                },
+                {
+                    "src": "Group",
+                    "tgt": "Group"
+                },
+                {
+                    "src": "Accounts",
+                    "tgt": "Accounts"
+                },
+                {
+                    "src": "BrUsedBy",
+                    "tgt": "BrUsedBy"
+                },
+                {
+                    "src": "Groups",
+                    "tgt": "Groups"
+                },
+                {
+                    "src": "TreeViewTree",
+                    "tgt": "TreeViewTree"
+                },
+                {
+                    "src": "MoveElement",
+                    "tgt": "MoveElement"
+                },
+                {
+                    "src": "New_47_edit_32_codelist",
+                    "tgt": "New/edit codelist"
+                },
+                {
+                    "src": "Edit_32_meeting",
+                    "tgt": "Edit meeting"
+                },
+                {
+                    "src": "Projects",
+                    "tgt": "Projects"
+                },
+                {
+                    "src": "Edit_32_technical_32_standard",
+                    "tgt": "Edit technical standard"
+                },
+                {
+                    "src": "List_32_all_32_interfaces",
+                    "tgt": "List all interfaces"
+                },
+                {
+                    "src": "Edit_32_review_32_comment",
+                    "tgt": "Edit review comment"
+                },
+                {
+                    "src": "Edit_32_message_32_model",
+                    "tgt": "Edit message model"
+                },
+                {
+                    "src": "NewIssue",
+                    "tgt": "NewIssue"
+                },
+                {
+                    "src": "Ontology_32_model",
+                    "tgt": "Ontology model"
+                },
+                {
+                    "src": "List_32_all_32_communities",
+                    "tgt": "List all communities"
+                },
+                {
+                    "src": "Edit_32_external_32_specification",
+                    "tgt": "Edit external specification"
+                },
+                {
+                    "src": "Edit_32_community",
+                    "tgt": "Edit community"
+                },
+                {
+                    "src": "Login_32_history",
+                    "tgt": "Login history"
+                },
+                {
+                    "src": "Role",
+                    "tgt": "Role"
+                },
+                {
+                    "src": "Edit_32_codelist_32_entry",
+                    "tgt": "Edit codelist entry"
+                },
+                {
+                    "src": "Edit_32_taxonomy_32_version",
+                    "tgt": "Edit taxonomy version"
+                },
+                {
+                    "src": "MessageMappingInfo",
+                    "tgt": "MessageMappingInfo"
+                },
+                {
+                    "src": "View_32_review_32_comments",
+                    "tgt": "View review comments"
+                },
+                {
+                    "src": "EValidatorProject",
+                    "tgt": "EValidatorProject"
+                },
+                {
+                    "src": "Technical_32_standard",
+                    "tgt": "Technical standard"
+                },
+                {
+                    "src": "Element",
+                    "tgt": "Element"
+                },
+                {
+                    "src": "Edit_32_Concept",
+                    "tgt": "Edit Concept"
+                },
+                {
+                    "src": "View_32_account",
+                    "tgt": "View account"
+                },
+                {
+                    "src": "Edit_32_syntax_32_binding",
+                    "tgt": "Edit syntax binding"
+                },
+                {
+                    "src": "New_47_edit_32_account",
+                    "tgt": "New/edit account"
+                },
+                {
+                    "src": "External_32_specification",
+                    "tgt": "External specification"
+                },
+                {
+                    "src": "AccessibleInterfaces",
+                    "tgt": "AccessibleInterfaces"
+                },
+                {
+                    "src": "Edit_32_menu_32_item",
+                    "tgt": "Edit menu item"
+                },
+                {
+                    "src": "My_32_account",
+                    "tgt": "My account"
+                },
+                {
+                    "src": "PF__MenuItems",
+                    "tgt": "PF_MenuItems"
+                },
+                {
+                    "src": "Codelists",
+                    "tgt": "Codelists"
+                },
+                {
+                    "src": "Edit_32_ontology_32_version",
+                    "tgt": "Edit ontology version"
+                },
+                {
+                    "src": "MessageSpecificationData",
+                    "tgt": "MessageSpecificationData"
+                },
+                {
+                    "src": "Edit_32_Json_32_Schema_32_Specification_32_version",
+                    "tgt": "Edit Json Schema Specification version"
+                },
+                {
+                    "src": "Issues",
+                    "tgt": "Issues"
+                },
+                {
+                    "src": "Edit_32_ontology_32_model",
+                    "tgt": "Edit ontology model"
+                },
+                {
+                    "src": "List_32_all_32_roles",
+                    "tgt": "List all roles"
+                },
+                {
+                    "src": "Edit_32_project",
+                    "tgt": "Edit project"
+                },
+                {
+                    "src": "SessionVars",
+                    "tgt": "SessionVars"
+                },
+                {
+                    "src": "CodelistData",
+                    "tgt": "CodelistData"
+                },
+                {
+                    "src": "Edit_32_subscription_32_type",
+                    "tgt": "Edit subscription type"
+                },
+                {
+                    "src": "EditSpecVersionInfo",
+                    "tgt": "EditSpecVersionInfo"
+                },
+                {
+                    "src": "Community_32_portal",
+                    "tgt": "Community portal"
+                },
+                {
+                    "src": "EvalidatorInfo",
+                    "tgt": "EvalidatorInfo"
+                },
+                {
+                    "src": "BR_32_Category",
+                    "tgt": "BR Category"
+                },
+                {
+                    "src": "Review_32_comment",
+                    "tgt": "Review comment"
+                },
+                {
+                    "src": "Edit_32_BR",
+                    "tgt": "Edit BR"
+                },
+                {
+                    "src": "ReleaseNotes",
+                    "tgt": "ReleaseNotes"
+                },
+                {
+                    "src": "Business_32_rules",
+                    "tgt": "Business rules"
+                },
+                {
+                    "src": "List_32_all_32_specifications",
+                    "tgt": "List all specifications"
+                },
+                {
+                    "src": "Edit_32_Taxonomy",
+                    "tgt": "Edit Taxonomy"
+                },
+                {
+                    "src": "Edit_32_Json_32_Schema_32_Specification",
+                    "tgt": "Edit Json Schema Specification"
+                },
+                {
+                    "src": "ProjectsCatalog",
+                    "tgt": "ProjectsCatalog"
+                },
+                {
+                    "src": "PF__AllRoles",
+                    "tgt": "PF_AllRoles"
+                },
+                {
+                    "src": "List_32_all_32_projects",
+                    "tgt": "List all projects"
+                },
+                {
+                    "src": "Edit_32_technical_32_standard_32_version",
+                    "tgt": "Edit technical standard version"
+                },
+                {
+                    "src": "Project",
+                    "tgt": "Project"
+                },
+                {
+                    "src": "New_47_edit_32_person",
+                    "tgt": "New/edit person"
+                }
+            ],
+            "relation": "label[PF_Interface*PF_Label]"
+        },
+        {
+            "links": [],
+            "relation": "label[PF_NavMenuItem*PF_Label]"
+        },
+        {
+            "links": [
+                {
+                    "src": "Helpdesk",
+                    "tgt": "Helpdesk"
+                },
+                {
+                    "src": "Reviewer",
+                    "tgt": "Reviewer"
+                },
+                {
+                    "src": "Anonymous",
+                    "tgt": "Anonymous"
+                },
+                {
+                    "src": "Beheerder",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "ExecEngine",
+                    "tgt": "ExecEngine"
+                },
+                {
+                    "src": "Administrator",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "Account_32_manager",
+                    "tgt": "Account manager"
+                },
+                {
+                    "src": "SYSTEM",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "User",
+                    "tgt": "User"
+                }
+            ],
+            "relation": "label[Role*PF_Label]"
+        },
+        {
+            "links": [],
+            "relation": "label[SubscriptionType*Label]"
+        },
+        {
+            "links": [],
+            "relation": "lastAccess[SESSION*DateTime]"
+        },
+        {
+            "links": [],
+            "relation": "level[NotificationConfig*NotificationLevelPreset]"
+        },
+        {
+            "links": [],
+            "relation": "linkIconFile[LinkObject*FilePath]"
+        },
+        {
+            "links": [],
+            "relation": "linkLabel[LinkObject*Label]"
+        },
+        {
+            "links": [],
+            "relation": "linkURL[LinkObject*URL]"
+        },
+        {
+            "links": [],
+            "relation": "localContent[JsonSchemaSpecVersion*HugeContent]"
+        },
+        {
+            "links": [],
+            "relation": "locked[BusinessRule*BusinessRule]"
+        },
+        {
+            "links": [],
+            "relation": "loginPassword[SESSION*Password]"
+        },
+        {
+            "links": [],
+            "relation": "loginUserid[SESSION*UserID]"
+        },
+        {
+            "links": [],
+            "relation": "logoutRequest[SESSION*SESSION]"
+        },
+        {
+            "links": [],
+            "relation": "mappingFor[MessageMapping*Message]"
+        },
+        {
+            "links": [],
+            "relation": "meeting[MeetingMember*Meeting]"
+        },
+        {
+            "links": [],
+            "relation": "meetingAgenda[Meeting*FileObject]"
+        },
+        {
+            "links": [],
+            "relation": "meetingDate[Meeting*Date]"
+        },
+        {
+            "links": [],
+            "relation": "meetingGrp[Meeting*Group]"
+        },
+        {
+            "links": [],
+            "relation": "meetingIssue[Meeting*Issue]"
+        },
+        {
+            "links": [],
+            "relation": "meetingLocation[Meeting*Location]"
+        },
+        {
+            "links": [],
+            "relation": "meetingMinutes[Meeting*FileObject]"
+        },
+        {
+            "links": [],
+            "relation": "meetingSeqNr[Meeting*SeqNr]"
+        },
+        {
+            "links": [],
+            "relation": "member[GroupMembership*Representative]"
+        },
+        {
+            "links": [],
+            "relation": "member[MeetingMember*Representative]"
+        },
+        {
+            "links": [],
+            "relation": "memberFirstName[GroupMembership*Name]"
+        },
+        {
+            "links": [],
+            "relation": "memberFirstName[MeetingMember*Name]"
+        },
+        {
+            "links": [],
+            "relation": "memberLastName[GroupMembership*Name]"
+        },
+        {
+            "links": [],
+            "relation": "memberLastName[MeetingMember*Name]"
+        },
+        {
+            "links": [],
+            "relation": "memberOrgAbbrName[GroupMembership*Name]"
+        },
+        {
+            "links": [],
+            "relation": "memberOrgAbbrName[MeetingMember*Name]"
+        },
+        {
+            "links": [],
+            "relation": "migrateToTaxonomy[Codelist*Codelist]"
+        },
+        {
+            "links": [],
+            "relation": "mngmtNote[Artefact*Note]"
+        },
+        {
+            "links": [],
+            "relation": "name[Community*Name]"
+        },
+        {
+            "links": [],
+            "relation": "name[SchematronObject*Name]"
+        },
+        {
+            "links": [],
+            "relation": "name[SyntaxBinding*Name]"
+        },
+        {
+            "links": [],
+            "relation": "newCrp[Issue*Post]"
+        },
+        {
+            "links": [],
+            "relation": "notifConfigEventTypes[NotificationConfig*EventType]"
+        },
+        {
+            "links": [],
+            "relation": "notifLevelEventTypes[NotificationLevelPreset*EventType]"
+        },
+        {
+            "links": [],
+            "relation": "nsAbbr[Namespace*NsAbbr]"
+        },
+        {
+            "links": [],
+            "relation": "nsMessage[MessageNS*Message]"
+        },
+        {
+            "links": [],
+            "relation": "nsURI[Namespace*URI]"
+        },
+        {
+            "links": [],
+            "relation": "orgAbbrName[Organization*OrgAbbrName]"
+        },
+        {
+            "links": [],
+            "relation": "orgDomain[Organization*Domain]"
+        },
+        {
+            "links": [],
+            "relation": "orgExternalIdentifier[Organization*Identifier]"
+        },
+        {
+            "links": [],
+            "relation": "orgFullName[Organization*OrgFullName]"
+        },
+        {
+            "links": [],
+            "relation": "orgRole[Organization*Role]"
+        },
+        {
+            "links": [],
+            "relation": "originalFileName[FileObject*FileName]"
+        },
+        {
+            "links": [],
+            "relation": "partOfMessageMapping[ElementMapping*MessageMapping]"
+        },
+        {
+            "links": [],
+            "relation": "personEmailaddress[Person*Emailaddress]"
+        },
+        {
+            "links": [],
+            "relation": "personFirstName[Person*FirstName]"
+        },
+        {
+            "links": [],
+            "relation": "personInitials[Person*Initials]"
+        },
+        {
+            "links": [],
+            "relation": "personLastName[Person*LastName]"
+        },
+        {
+            "links": [],
+            "relation": "personPhoneNumber[Person*PhoneNumber]"
+        },
+        {
+            "links": [
+                {
+                    "src": "Edit_32_external_32_spec_32_version",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "EValidatorMessages",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Edit_32_navigation_32_menu",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "List_32_all_32_uploads",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "Message_32_model",
+                    "tgt": "User"
+                },
+                {
+                    "src": "List_32_all_32_message_32_mappings",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "List_32_all_32_message_32_mappings",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "Message_32_mapping",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Message_32_mapping",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "Issue",
+                    "tgt": "User"
+                },
+                {
+                    "src": "ontologyVersion",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Json_32_Schema_32_Specification_32_version",
+                    "tgt": "User"
+                },
+                {
+                    "src": "People",
+                    "tgt": "Account_32_manager"
+                },
+                {
+                    "src": "EValidatorProjects",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "DomainOrgs",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "TaxonomyData",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "Edit_32_issue",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Organizations",
+                    "tgt": "Account_32_manager"
+                },
+                {
+                    "src": "Edit_32_interface",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "Json_32_Schema_32_Specification",
+                    "tgt": "User"
+                },
+                {
+                    "src": "AllSpecifications",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Taxonomy",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Edit_32_group",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Edit_32_element",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "UpdateTree",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Edit_32_message_32_model_32_version",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Edit_32_artefact",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "AccountForUserid",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "settings",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Business_32_rule",
+                    "tgt": "User"
+                },
+                {
+                    "src": "TreeView",
+                    "tgt": "User"
+                },
+                {
+                    "src": "ConceptView",
+                    "tgt": "User"
+                },
+                {
+                    "src": "View_32_organization",
+                    "tgt": "Helpdesk"
+                },
+                {
+                    "src": "View_32_organization",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Edit_32_upload",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "NewDiscussionPost",
+                    "tgt": "User"
+                },
+                {
+                    "src": "ExampleObject",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "Codelist",
+                    "tgt": "User"
+                },
+                {
+                    "src": "New_47_edit_32_organization",
+                    "tgt": "Account_32_manager"
+                },
+                {
+                    "src": "TaxonomyTree",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Group",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Accounts",
+                    "tgt": "Account_32_manager"
+                },
+                {
+                    "src": "BrUsedBy",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "Groups",
+                    "tgt": "User"
+                },
+                {
+                    "src": "TreeViewTree",
+                    "tgt": "User"
+                },
+                {
+                    "src": "MoveElement",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "New_47_edit_32_codelist",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Edit_32_meeting",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Projects",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Edit_32_technical_32_standard",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "List_32_all_32_interfaces",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "Edit_32_review_32_comment",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Edit_32_message_32_model",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "NewIssue",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Ontology_32_model",
+                    "tgt": "User"
+                },
+                {
+                    "src": "List_32_all_32_communities",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "Edit_32_external_32_specification",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Edit_32_community",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "Login_32_history",
+                    "tgt": "Account_32_manager"
+                },
+                {
+                    "src": "Role",
+                    "tgt": "Account_32_manager"
+                },
+                {
+                    "src": "Edit_32_codelist_32_entry",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Edit_32_taxonomy_32_version",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "MessageMappingInfo",
+                    "tgt": "User"
+                },
+                {
+                    "src": "View_32_review_32_comments",
+                    "tgt": "Reviewer"
+                },
+                {
+                    "src": "EValidatorProject",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "Technical_32_standard",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Element",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Edit_32_Concept",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "View_32_account",
+                    "tgt": "Helpdesk"
+                },
+                {
+                    "src": "View_32_account",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Edit_32_syntax_32_binding",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "New_47_edit_32_account",
+                    "tgt": "Account_32_manager"
+                },
+                {
+                    "src": "External_32_specification",
+                    "tgt": "User"
+                },
+                {
+                    "src": "AccessibleInterfaces",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "Edit_32_menu_32_item",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "My_32_account",
+                    "tgt": "User"
+                },
+                {
+                    "src": "PF__MenuItems",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "Codelists",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Edit_32_ontology_32_version",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "MessageSpecificationData",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "Edit_32_Json_32_Schema_32_Specification_32_version",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Issues",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Edit_32_ontology_32_model",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "List_32_all_32_roles",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "Edit_32_project",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "SessionVars",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "CodelistData",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "Edit_32_subscription_32_type",
+                    "tgt": "Account_32_manager"
+                },
+                {
+                    "src": "EditSpecVersionInfo",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "Community_32_portal",
+                    "tgt": "User"
+                },
+                {
+                    "src": "EvalidatorInfo",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "BR_32_Category",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Review_32_comment",
+                    "tgt": "Reviewer"
+                },
+                {
+                    "src": "Edit_32_BR",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "ReleaseNotes",
+                    "tgt": "User"
+                },
+                {
+                    "src": "Business_32_rules",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "List_32_all_32_specifications",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "Edit_32_Taxonomy",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "Edit_32_Json_32_Schema_32_Specification",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "ProjectsCatalog",
+                    "tgt": "User"
+                },
+                {
+                    "src": "PF__AllRoles",
+                    "tgt": "SYSTEM"
+                },
+                {
+                    "src": "List_32_all_32_projects",
+                    "tgt": "Administrator"
+                },
+                {
+                    "src": "Edit_32_technical_32_standard_32_version",
+                    "tgt": "Beheerder"
+                },
+                {
+                    "src": "New_47_edit_32_person",
+                    "tgt": "Account_32_manager"
+                }
+            ],
+            "relation": "pf_ifcRoles[PF_Interface*Role]"
+        },
+        {
+            "links": [],
+            "relation": "pf_navItemRoles[PF_NavMenuItem*Role]"
+        },
+        {
+            "links": [],
+            "relation": "prefLanguage[SpecVersion*Language]"
+        },
+        {
+            "links": [],
+            "relation": "present[MeetingMember*MeetingMember]"
+        },
+        {
+            "links": [],
+            "relation": "project[Issue*Project]"
+        },
+        {
+            "links": [],
+            "relation": "project[LabelObject*Project]"
+        },
+        {
+            "links": [],
+            "relation": "project[MetadataType*Project]"
+        },
+        {
+            "links": [],
+            "relation": "project[ProjectMembership*Project]"
+        },
+        {
+            "links": [],
+            "relation": "projectAccount[Project*Account]"
+        },
+        {
+            "links": [],
+            "relation": "projectGroup[Project*Group]"
+        },
+        {
+            "links": [],
+            "relation": "projectIsPublic[Project*Project]"
+        },
+        {
+            "links": [
+                {
+                    "src": "default",
+                    "tgt": "Default project"
+                }
+            ],
+            "relation": "projectName[Project*ProjectName]"
+        },
+        {
+            "links": [],
+            "relation": "projectSeqNr[Project*SeqNr]"
+        },
+        {
+            "links": [],
+            "relation": "publicationDate[SpecVersion*Date]"
+        },
+        {
+            "links": [],
+            "relation": "relatedSpecVersion[SpecVersion*SpecVersion]"
+        },
+        {
+            "links": [],
+            "relation": "releaseNotes[SpecVersion*Note]"
+        },
+        {
+            "links": [],
+            "relation": "removeRequest[GroupMembership*GroupMembership]"
+        },
+        {
+            "links": [],
+            "relation": "removeRequest[Representative*Representative]"
+        },
+        {
+            "links": [],
+            "relation": "repAccount[Representative*Account]"
+        },
+        {
+            "links": [],
+            "relation": "repOrg[Representative*Organization]"
+        },
+        {
+            "links": [],
+            "relation": "repRole[Representative*FunctionTitle]"
+        },
+        {
+            "links": [],
+            "relation": "request[Issue*Request]"
+        },
+        {
+            "links": [],
+            "relation": "role[GroupMembership*FunctionTitle]"
+        },
+        {
+            "links": [],
+            "relation": "role[ProjectMembership*Role]"
+        },
+        {
+            "links": [],
+            "relation": "rootNode[MessageModelVersion*Message]"
+        },
+        {
+            "links": [],
+            "relation": "rootSchema[Message*XSDFile]"
+        },
+        {
+            "links": [],
+            "relation": "rootSchema[SyntaxBinding*XSDFile]"
+        },
+        {
+            "links": [],
+            "relation": "saMessage[SchematronAssert*Description]"
+        },
+        {
+            "links": [],
+            "relation": "saRule[SchematronAssert*SchematronRule]"
+        },
+        {
+            "links": [],
+            "relation": "saTest[SchematronAssert*XSLTPattern]"
+        },
+        {
+            "links": [],
+            "relation": "schemaFromJsonSchemaSpecVersion[SyntaxBinding*JsonSchemaSpecVersion]"
+        },
+        {
+            "links": [],
+            "relation": "selectedByDefault[SchematronObject*SchematronObject]"
+        },
+        {
+            "links": [],
+            "relation": "seqNr[FileObject*SeqNr]"
+        },
+        {
+            "links": [],
+            "relation": "seqNr[MetadataType*SeqNr]"
+        },
+        {
+            "links": [],
+            "relation": "seqNr[PF_NavMenuItem*PF_SeqNr]"
+        },
+        {
+            "links": [],
+            "relation": "sessionAccount[SESSION*Account]"
+        },
+        {
+            "links": [],
+            "relation": "sessionActiveRoles[SESSION*Role]"
+        },
+        {
+            "links": [],
+            "relation": "sessionAllowedRoles[SESSION*Role]"
+        },
+        {
+            "links": [],
+            "relation": "sessionLoginTimestamp[SESSION*DateTime]"
+        },
+        {
+            "links": [],
+            "relation": "sessionProjects[SESSION*Project]"
+        },
+        {
+            "links": [],
+            "relation": "sessionUserid[SESSION*UserID]"
+        },
+        {
+            "links": [],
+            "relation": "skosAltLabel[SkosConcept*Label]"
+        },
+        {
+            "links": [],
+            "relation": "skosBroader[SkosConcept*SkosConcept]"
+        },
+        {
+            "links": [],
+            "relation": "skosDefinition[SkosConcept*Definition]"
+        },
+        {
+            "links": [],
+            "relation": "skosInScheme[SkosConcept*Taxonomy]"
+        },
+        {
+            "links": [],
+            "relation": "skosNarrower[SkosConcept*SkosConcept]"
+        },
+        {
+            "links": [],
+            "relation": "skosPrefLabel[SkosConcept*Label]"
+        },
+        {
+            "links": [],
+            "relation": "solution[Issue*Solution]"
+        },
+        {
+            "links": [],
+            "relation": "specCreatedByOrg[Specification*Organization]"
+        },
+        {
+            "links": [],
+            "relation": "specDescription[Specification*Description]"
+        },
+        {
+            "links": [],
+            "relation": "specDocumentation[Specification*FileObject]"
+        },
+        {
+            "links": [],
+            "relation": "specIconFile[Specification*FilePath]"
+        },
+        {
+            "links": [],
+            "relation": "specIconFileObject[Specification*FileObject]"
+        },
+        {
+            "links": [],
+            "relation": "specId[Specification*Identifier]"
+        },
+        {
+            "links": [],
+            "relation": "specName[Specification*Name]"
+        },
+        {
+            "links": [],
+            "relation": "specProject[Specification*Project]"
+        },
+        {
+            "links": [],
+            "relation": "specSeqNr[Specification*SeqNr]"
+        },
+        {
+            "links": [],
+            "relation": "specShortDescription[Specification*Description]"
+        },
+        {
+            "links": [],
+            "relation": "specVersionAuthor[SpecVersion*Person]"
+        },
+        {
+            "links": [],
+            "relation": "specVersionContributor[SpecVersion*Person]"
+        },
+        {
+            "links": [],
+            "relation": "specVersionDocumentation[SpecVersion*FileObject]"
+        },
+        {
+            "links": [],
+            "relation": "srBR[SchematronRule*BusinessRule]"
+        },
+        {
+            "links": [],
+            "relation": "srContext[SchematronRule*XMLPath]"
+        },
+        {
+            "links": [],
+            "relation": "srcOfMapping[ElementMapping*Element]"
+        },
+        {
+            "links": [],
+            "relation": "startDateTime[Subscription*DateTime]"
+        },
+        {
+            "links": [],
+            "relation": "submitter[Issue*Account]"
+        },
+        {
+            "links": [],
+            "relation": "subscriptionTypeGroup[SubscriptionType*Group]"
+        },
+        {
+            "links": [],
+            "relation": "subscriptionTypeRole[SubscriptionType*Role]"
+        },
+        {
+            "links": [],
+            "relation": "syntax[ExampleObject*SyntaxBinding]"
+        },
+        {
+            "links": [],
+            "relation": "syntaxExampleObject[SyntaxBinding*ExampleObject]"
+        },
+        {
+            "links": [],
+            "relation": "syntaxSchematronObject[SyntaxBinding*SchematronObject]"
+        },
+        {
+            "links": [],
+            "relation": "syntaxType[SyntaxBinding*SyntaxType]"
+        },
+        {
+            "links": [],
+            "relation": "targetMessageLink[MessageMapping*LinkObject]"
+        },
+        {
+            "links": [],
+            "relation": "targetMessageLocal[MessageMapping*Message]"
+        },
+        {
+            "links": [],
+            "relation": "taxonomyExternalUrl[Taxonomy*URL]"
+        },
+        {
+            "links": [],
+            "relation": "taxonomyIsExternal[Taxonomy*Taxonomy]"
+        },
+        {
+            "links": [],
+            "relation": "taxonomyIsSubset[Taxonomy*Taxonomy]"
+        },
+        {
+            "links": [],
+            "relation": "taxonomyIsUnionOf[Taxonomy*Taxonomy]"
+        },
+        {
+            "links": [],
+            "relation": "taxonomyURI[Taxonomy*URI]"
+        },
+        {
+            "links": [],
+            "relation": "taxonomyVersionContainsSkosConcept[TaxonomyVersion*SkosConcept]"
+        },
+        {
+            "links": [],
+            "relation": "taxonomyVersionHasTopConcept[TaxonomyVersion*SkosConcept]"
+        },
+        {
+            "links": [],
+            "relation": "taxonomyVersionURI[TaxonomyVersion*URI]"
+        },
+        {
+            "links": [],
+            "relation": "tgtOfMapping[ElementMapping*LinkObject]"
+        },
+        {
+            "links": [],
+            "relation": "tgtOfMappingLocal[ElementMapping*Element]"
+        },
+        {
+            "links": [],
+            "relation": "title[Issue*Title]"
+        },
+        {
+            "links": [],
+            "relation": "tmpCLEConcept[CodelistEntry*SkosConcept]"
+        },
+        {
+            "links": [],
+            "relation": "tmpCodelistTaxonomy[Codelist*Taxonomy]"
+        },
+        {
+            "links": [],
+            "relation": "tsAdded[GroupMembership*DateTime]"
+        },
+        {
+            "links": [],
+            "relation": "tsAdded[ProjectMembership*DateTime]"
+        },
+        {
+            "links": [],
+            "relation": "tsAdded[Representative*DateTime]"
+        },
+        {
+            "links": [],
+            "relation": "tsRemoved[GroupMembership*DateTime]"
+        },
+        {
+            "links": [],
+            "relation": "tsRemoved[Representative*DateTime]"
+        },
+        {
+            "links": [],
+            "relation": "type[Metadata*MetadataType]"
+        },
+        {
+            "links": [],
+            "relation": "type[Subscription*SubscriptionType]"
+        },
+        {
+            "links": [],
+            "relation": "url[PF_NavMenuItem*PF_URL]"
+        },
+        {
+            "links": [],
+            "relation": "useMessageNsAsElmNs[Message*Message]"
+        },
+        {
+            "links": [],
+            "relation": "usesDefinitionsFrom[MessageModelVersion*OntologyVersion]"
+        },
+        {
+            "links": [],
+            "relation": "usesJsonSchemaDefinitionsFrom[MessageModelVersion*JsonSchemaSpecVersion]"
+        },
+        {
+            "links": [],
+            "relation": "validateBRs[SyntaxBinding*SyntaxBinding]"
+        },
+        {
+            "links": [],
+            "relation": "validateCodelists[SyntaxBinding*SyntaxBinding]"
+        },
+        {
+            "links": [],
+            "relation": "validateSchema[SyntaxBinding*SyntaxBinding]"
+        },
+        {
+            "links": [],
+            "relation": "validatorEnabled[SyntaxBinding*SyntaxBinding]"
+        },
+        {
+            "links": [],
+            "relation": "value[Metadata*MetaValue]"
+        },
+        {
+            "links": [],
+            "relation": "versionId[SpecVersion*VersionId]"
+        },
+        {
+            "links": [],
+            "relation": "versionStatus[SpecVersion*VersionStatus]"
+        }
+    ]
+}
