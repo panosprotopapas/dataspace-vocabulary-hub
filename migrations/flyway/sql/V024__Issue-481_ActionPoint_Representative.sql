@@ -1,1 +1,0 @@
-ALTER TABLE apOwner CHANGE COLUMN Person Representative VARCHAR(255) NOT NULL;

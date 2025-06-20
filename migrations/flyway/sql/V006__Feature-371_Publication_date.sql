@@ -1,1 +1,0 @@
-ALTER TABLE SpecVersion ADD publicationDate DATE DEFAULT NULL AFTER isPublished;

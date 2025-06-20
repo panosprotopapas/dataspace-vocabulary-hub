@@ -1,1 +1,0 @@
-ALTER TABLE FileObject ADD seqNr INT DEFAULT NULL AFTER displayName;

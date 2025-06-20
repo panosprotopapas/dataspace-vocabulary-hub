@@ -1,1 +1,0 @@
-UPDATE SpecVersion SET "externalUrl" = NULL;

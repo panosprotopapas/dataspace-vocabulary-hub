@@ -1,2 +1,0 @@
-# Deployment runner image
-This directory contains the necessary files for building a Helm/Kubernetes deployment runner image. This image is used in deploying all Helm-environments in the CI/CD pipelines, from production environments to ephemeral review/MR environments.

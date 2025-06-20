@@ -1,9 +1,0 @@
-{
-    "recommendations": [
-        "ampersandtarski.language-ampersand",
-        "neilbrayfield.php-docblocker",
-        "bmewburn.vscode-intelephense-client",
-        "mehedidracula.php-namespace-resolver",
-        "ikappas.phpcs"
-    ]
-}
