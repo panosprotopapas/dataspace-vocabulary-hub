@@ -33,7 +33,7 @@ class ReviewAdminFakeIDP implements IDPInterface
 
     public function getName(): string
     {
-        return "UFDS";
+        return "USER";
     }
 
     public function getLogoUrl(): string
@@ -45,7 +45,7 @@ class ReviewAdminFakeIDP implements IDPInterface
     {
         $settings = $this->app->getSettings();
         $loginUrl = makeValidURL(
-            'api/v1/admin/test/login/ufds',
+            'api/v1/admin/test/login/user',
             $settings->get('global.serverURL')
         );
 

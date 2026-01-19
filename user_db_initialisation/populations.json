@@ -3,7 +3,7 @@
         {
             "atoms": [
                 "admin",
-                "ufds"
+                "user"
             ],
             "concept": "Account"
         },
@@ -749,7 +749,7 @@
         {
             "atoms": [
                 "admin",
-                "ufds"
+                "user"
             ],
             "concept": "UserID"
         },
@@ -833,8 +833,8 @@
                     "tgt": "admin"
                 },
                 {
-                    "src": "ufds",
-                    "tgt": "ufds"
+                    "src": "user",
+                    "tgt": "user"
                 }
             ],
             "relation": "accDisplayName[Account*UserID]"
@@ -866,8 +866,8 @@
                     "tgt": "admin"
                 },
                 {
-                    "src": "ufds",
-                    "tgt": "ufds"
+                    "src": "user",
+                    "tgt": "user"
                 }
             ],
             "relation": "accUserid[Account*UserID]"

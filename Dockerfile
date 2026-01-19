@@ -96,5 +96,5 @@ RUN mkdir -p /var/www/data \
  && chown -R www-data:www-data /var/www/log /var/www/data /var/www/var
 
  # Copy the custom populations.json file
- COPY ufds_db_initialisation/populations.json /var/www/generics/populations.json
+ COPY user_db_initialisation/populations.json /var/www/generics/populations.json
  
